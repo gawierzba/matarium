@@ -3,6 +3,10 @@
 'use strict';
 const DAY=86400000, KEY='matarium-core-v1', OLD='matarium-fractions-v1';
 const graph={
+ 'roman.read':{name:'Odczyt liczb rzymskich',group:'Liczby',url:'rzymskie/#trening',choice:'read',requires:[]},
+ 'roman.write':{name:'Zapis liczb rzymskich',group:'Liczby',url:'rzymskie/#trening',choice:'write',requires:['roman.read']},
+ 'roman.rules':{name:'Reguły zapisu rzymskiego',group:'Liczby',url:'rzymskie/#trening',choice:'rules',requires:['roman.write']},
+ 'roman.use':{name:'Rzymskie daty i zastosowania',group:'Liczby',url:'rzymskie/#trening',choice:'use',requires:['roman.read']},
  'num.int':{name:'Liczby całkowite',group:'Liczby',url:'liczby/#trening',choice:'int',requires:[]},
  'num.order':{name:'Kolejność działań',group:'Liczby',url:'liczby/#trening',choice:'order',requires:['num.int']},
  'num.div':{name:'Podzielność i liczby pierwsze',group:'Liczby',url:'liczby/#trening',choice:'div',requires:[]},

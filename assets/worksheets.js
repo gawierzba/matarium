@@ -5,6 +5,7 @@ const E=root.MatariumExam,S=root.MatariumSimulator,T=root.MatariumTutor,D=root.M
 const rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[rand(0,a.length-1)];
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=rand(0,i);[a[i],a[j]]=[a[j],a[i]]}return a}
 const extra={
+ romanWrite:{name:'Zapis rzymski',skill:'roman.write',make(){let R=root.MatariumRoman,n=rand(1,3000);return {question:'Zapisz liczbę '+n+' w systemie rzymskim.',answer:R.encode(n),why:R.groups(n).filter(x=>x.value).map(x=>x.value+' = '+x.roman).join('; ')+'. Zapis: '+R.encode(n)+'.'}}},
  integers:{name:'Liczby całkowite',skill:'num.int',make(){let a=rand(4,30),b=rand(2,20),c=rand(2,15);return {question:'Oblicz: (−'+a+') + '+b+' − ('+(-c)+').',answer:-a+b+c,why:'Odejmowanie liczby ujemnej jest dodawaniem: −'+a+' + '+b+' + '+c+' = '+(-a+b+c)+'.'}}},
  order:{name:'Kolejność działań',skill:'num.order',make(){let a=rand(2,12),b=rand(2,9),c=rand(2,8),d=rand(2,7);return {question:'Oblicz: '+a+' + '+b+' · ('+c+' − '+d+')².',answer:a+b*(c-d)**2,why:'Najpierw nawias, następnie potęga, mnożenie i dodawanie: '+a+' + '+b+' · '+(c-d)**2+' = '+(a+b*(c-d)**2)+'.'}}},
  gcd:{name:'NWD',skill:'num.gcd',make(){let a=rand(2,12),b=pick([3,5,7]),c=b+1;return {question:'Wyznacz największy wspólny dzielnik liczb '+a*b+' i '+a*c+'.',answer:a,why:'Liczby '+b+' i '+c+' są względnie pierwsze, a obie podane liczby zawierają wspólny czynnik '+a+'.'}}},
