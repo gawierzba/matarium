@@ -43,8 +43,11 @@ const graph={
  'coord.distance':{name:'Odległość i środek odcinka',group:'Geometria',url:'wspolrzedne/#trening',choice:'distance',requires:['coord.base','geo.pyth']},
  'coord.polygon':{name:'Figury w układzie współrzędnych',group:'Geometria',url:'wspolrzedne/#trening',choice:'polygon',requires:['coord.base','geo.plane']},
  'coord.sym':{name:'Symetrie (uzupełnienie)',group:'Geometria',url:'wspolrzedne/#trening',choice:'sym',requires:['coord.base']},
- 'stats.base':{name:'Statystyka',group:'Dane i losowość',requires:['frac.div']},
- 'prob.base':{name:'Prawdopodobieństwo',group:'Dane i losowość',requires:['frac.cmp','frac.div']}
+ 'stats.base':{name:'Średnia i dane',group:'Dane i losowość',url:'statystyka/#trening',choice:'base',requires:['frac.div']},
+ 'stats.chart':{name:'Wykresy i tabele',group:'Dane i losowość',url:'statystyka/#trening',choice:'chart',requires:['stats.base','percent.base']},
+ 'prob.base':{name:'Prawdopodobieństwo',group:'Dane i losowość',url:'statystyka/#trening',choice:'prob',requires:['frac.cmp','frac.div']},
+ 'prob.count':{name:'Zliczanie możliwości',group:'Dane i losowość',url:'statystyka/#trening',choice:'count',requires:['num.order']},
+ 'prob.multi':{name:'Zdarzenia wieloetapowe (uzupełnienie)',group:'Dane i losowość',url:'statystyka/#trening',choice:'multi',requires:['prob.base','prob.count']}
 };
 const active=Object.keys(graph).filter(k=>graph[k].url);
 const fresh=()=>({tries:0,correct:0,independent:0,hints:0,level:1,streak:0,review:0,due:0,last:0,errors:{}});
