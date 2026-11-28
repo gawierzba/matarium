@@ -34,7 +34,11 @@ const graph={
  'geo.converse':{name:'Odwrotność twierdzenia Pitagorasa',group:'Geometria',url:'pitagoras/#trening',choice:'converse',requires:['geo.pyth','geo.angles']},
  'geo.special':{name:'Trójkąty szczególne',group:'Geometria',url:'pitagoras/#trening',choice:'special',requires:['geo.pyth','power.simp']},
  'geo.diag':{name:'Przekątne i zastosowania Pitagorasa',group:'Geometria',url:'pitagoras/#trening',choice:'diag',requires:['geo.pyth','geo.quad']},
- 'geo.solid':{name:'Geometria przestrzenna',group:'Geometria',requires:['geo.plane','power.exp']},
+ 'geo.solid':{name:'Graniastosłupy',group:'Geometria',url:'bryly/#trening',choice:'solid',requires:['geo.plane','power.exp']},
+ 'geo.pyramid':{name:'Ostrosłupy',group:'Geometria',url:'bryly/#trening',choice:'pyramid',requires:['geo.solid','geo.pyth']},
+ 'geo.net':{name:'Siatki i pola brył',group:'Geometria',url:'bryly/#trening',choice:'net',requires:['geo.solid','geo.plane']},
+ 'geo.spacediag':{name:'Przekątne przestrzenne',group:'Geometria',url:'bryly/#trening',choice:'spacediag',requires:['geo.diag','geo.solid']},
+ 'geo.volume':{name:'Objętość i jednostki',group:'Geometria',url:'bryly/#trening',choice:'volume',requires:['geo.solid','ratio.scale']},
  'coord.base':{name:'Układ współrzędnych',group:'Geometria',requires:['num.int']},
  'stats.base':{name:'Statystyka',group:'Dane i losowość',requires:['frac.div']},
  'prob.base':{name:'Prawdopodobieństwo',group:'Dane i losowość',requires:['frac.cmp','frac.div']}
