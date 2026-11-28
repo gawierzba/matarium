@@ -32,7 +32,7 @@ function build({mode='mixed',group='frac',count=10,format=20,now=Date.now()}={})
  if(repairs.length){let pool=repairs.flatMap(r=>shuffle(Array.from({length:25},(_,i)=>i)).map(i=>repairTask(r,i)));let quota=Math.ceil(count*.6);for(let q of shuffle(pool)){if(tasks.length>=quota)break;add(q)}}
  if(candidates.length)ids=candidates;personal=!!repairs.length||C.summary().tries>0||T.examWeak().length>0;description=personal?'Zestaw indywidualny · dobrany do profilu i powtórek':'Zestaw rozpoznawczy · brak historii odpowiedzi';
  }else description=mode==='topic'?'Dział: '+T.groups[group]:'Zestaw przekrojowy · różne działy';
- let order=shuffle(ids),round=0;while(tasks.length<count&&round<300){if(!order.length)order=shuffle(ids);let id=order.shift();add(buildTask(id,3));round++}
+ let order=shuffle(ids),round=0;while(tasks.length<count&&round<300){if(mode==='personal'&&round===100){ids=Object.keys(families);order=shuffle(ids);description+=' · uzupełniony zadaniami przekrojowymi'}if(!order.length)order=shuffle(ids);let id=order.shift();add(buildTask(id,3));round++}
  if(tasks.length!==count)throw Error('Nie udało się dobrać wystarczającej liczby różnych zadań. Wybierz krótszy zestaw.');
  }
  return {version:1,id:'W-'+now.toString(36).toUpperCase()+'-'+rand(1000,9999),created:now,mode,description,personal,tasks};
