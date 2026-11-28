@@ -3,7 +3,7 @@
 'use strict';
 const rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[rand(0,a.length-1)];
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=rand(0,i);[a[i],a[j]]=[a[j],a[i]]}return a}
-const rules={definition:'Definicja / zapis liczby',algebra:'Przekształcenie algebraiczne',divisibility:'Definicja podzielności',angles:'Suma kątów / kąty przyległe',equal:'Równość / podstawienie',geometry:'Własność figury',arithmetic:'Działania na liczbach',conclusion:'Wniosek z ustalonych zależności'};
+const rules={definition:'Definicja / zapis liczby',algebra:'Przekształcenie algebraiczne',divisibility:'Definicja podzielności',angles:'Suma kątów / kąty przyległe',equal:'Równość / podstawienie',geometry:'Własność figury',pyth:'Twierdzenie Pitagorasa',arithmetic:'Działania na liczbach',conclusion:'Wniosek z ustalonych zależności'};
 const route=(rule,...from)=>({rule,from}),node=(id,label,...routes)=>({id,label,routes}),given=(id,label)=>node(id,label);
 function proof(title,claim,nodes,target,hint,model){return {kind:'proof',title,claim,nodes,target,hint,model}}
 const families={
@@ -25,7 +25,7 @@ node('int','2n+'+k+' jest liczbą całkowitą',route('arithmetic','g')),
 node('t','D jest podzielne przez '+k,route('divisibility','fact','int')),
 node('x','D = '+k*k)
 ],'t','Rozwiń kwadrat lub zastosuj różnicę kwadratów.','(n+'+k+')² − n² = (n+'+k+'−n)(n+'+k+'+n) = '+k+'(2n+'+k+'). Drugi czynnik jest całkowity, więc różnica jest podzielna przez '+k+'.')}},
-algOdd:{skill:'alg',make(l){let k=l===1?2:pick([2,4,6,8]);return proof('Kwadrat liczby nieparzystej','Wykaż, że kwadrat dowolnej liczby nieparzystej jest nieparzysty.',[
+algOdd:{skill:'alg',make(l){return proof('Kwadrat liczby nieparzystej','Wykaż, że kwadrat dowolnej liczby nieparzystej jest nieparzysty.',[
 given('g','a jest dowolną liczbą nieparzystą'),
 node('n','a = 2n+1 dla pewnego n ∈ ℤ',route('definition','g')),
 node('s','a² = 4n² + 4n + 1',route('algebra','n')),
@@ -42,7 +42,7 @@ node('s','S = (x+'+k+') + (x−'+k+')',route('definition','a','b'),route('defini
 node('t','S = 2x',route('algebra','s')),
 node('x','S = 2x+'+2*k)
 ],'t','Dodaj wyrażenia i zredukuj wyrazy podobne.','(x+'+k+')+(x−'+k+') = x+x+'+k+'−'+k+' = 2x. Równość nie zależy od wybranej wartości x.')}},
-geoExt:{skill:'geo',make(l){let a=l===1?45:rand(25,75),b=rand(20,80);return proof('Kąt zewnętrzny','Wykaż, że kąt zewnętrzny przy wierzchołku C trójkąta ABC jest sumą kątów wewnętrznych przy A i B.',[
+geoExt:{skill:'geo',make(l){return proof('Kąt zewnętrzny','Wykaż, że kąt zewnętrzny przy wierzchołku C trójkąta ABC jest sumą kątów wewnętrznych przy A i B.',[
 given('g','α, β, γ to kąty wewnętrzne trójkąta; δ jest kątem przyległym do γ'),
 node('sum','α + β + γ = 180°',route('angles','g')),
 node('ext','γ + δ = 180°',route('angles','g')),
@@ -62,8 +62,8 @@ node('x','∠A = '+(180-v)+'°')
 geoRect:{skill:'geo',make(l){return proof('Przekątne prostokąta','Uzasadnij, korzystając z twierdzenia Pitagorasa, że przekątne dowolnego prostokąta mają tę samą długość.',[
 given('g','ABCD jest prostokątem o bokach a i b, a,b>0'),
 node('p','Trójkąty ABC i BAD są prostokątne; ich przyprostokątne mają długości a i b',route('geometry','g')),
-node('ac','AC² = a²+b²',route('geometry','p')),
-node('bd','BD² = a²+b²',route('geometry','p')),
+node('ac','AC² = a²+b²',route('pyth','p')),
+node('bd','BD² = a²+b²',route('pyth','p')),
 node('eq','AC² = BD²',route('equal','ac','bd')),
 node('t','AC = BD',route('arithmetic','eq','g')),
 node('x','AC = a+b')
