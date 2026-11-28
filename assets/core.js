@@ -51,7 +51,11 @@ const graph={
  'strategy.data':{name:'Wybór istotnych danych',group:'Strategie rozwiązywania',url:'strategia/#trening',choice:'data',requires:['num.order']},
  'strategy.plan':{name:'Planowanie rozwiązania',group:'Strategie rozwiązywania',url:'strategia/#trening',choice:'plan',requires:['strategy.data']},
  'strategy.calc':{name:'Obliczenia wieloetapowe',group:'Strategie rozwiązywania',url:'strategia/#trening',choice:'calc',requires:['strategy.plan','frac.div']},
- 'strategy.check':{name:'Kontrola sensowności wyniku',group:'Strategie rozwiązywania',url:'strategia/#trening',choice:'check',requires:['strategy.calc']}
+ 'strategy.check':{name:'Kontrola sensowności wyniku',group:'Strategie rozwiązywania',url:'strategia/#trening',choice:'check',requires:['strategy.calc']},
+ 'logic.div':{name:'Dowodzenie podzielności',group:'Dowodzenie',url:'logika/#trening',choice:'div',requires:['num.div','alg.expr']},
+ 'logic.alg':{name:'Dowody algebraiczne',group:'Dowodzenie',url:'logika/#trening',choice:'alg',requires:['alg.expr']},
+ 'logic.geo':{name:'Dowody geometryczne',group:'Dowodzenie',url:'logika/#trening',choice:'geo',requires:['geo.angles','geo.pyth']},
+ 'logic.counter':{name:'Kontrprzykłady i wnioskowanie',group:'Dowodzenie',url:'logika/#trening',choice:'counter',requires:['num.int','strategy.check']}
 };
 const active=Object.keys(graph).filter(k=>graph[k].url);
 const fresh=()=>({tries:0,correct:0,independent:0,hints:0,level:1,streak:0,review:0,due:0,last:0,errors:{}});
