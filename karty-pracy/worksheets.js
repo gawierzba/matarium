@@ -1,0 +1,26 @@
+(function(root){
+'use strict';
+const W=root.MatariumWorksheets,T=root.MatariumTutor,E=root.MatariumExam,$=id=>document.getElementById(id),KEY='matarium-worksheets-v1';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let current=null;
+function saved(){try{let p=JSON.parse(root.localStorage.getItem(KEY));return W.valid(p)?p:null}catch{return null}}
+function save(p){try{root.localStorage.setItem(KEY,JSON.stringify(p));return true}catch{return false}}
+function fields(){let m=$('mode').value;$('groupLabel').hidden=m!=='topic';$('countLabel').hidden=m==='exam';$('formatLabel').hidden=m!=='exam'}
+function head(p,key){return '<div class="paperhead"><div class="kicker">MATARIUM / '+(key?'KLUCZ':'WORKSHEETS')+'</div><h2>'+esc(key?'Klucz odpowiedzi i rozwiązania':p.mode==='exam'?'Arkusz próbny z matematyki':'Karta pracy z matematyki')+'</h2><p>'+esc(p.description)+'</p><p class="paperid">Zestaw: '+esc(p.id)+'</p></div>'}
+function square(label){return '<div class="choice"><span class="square" aria-hidden="true"></span><span>'+esc(label)+'</span></div>'}
+function diagram(q){return q.diagram?'<div class="drawing">'+q.diagram+'</div>':''}
+function task(q,i,exam){let closed=q.kind==='closed',h='<article class="problem '+(exam&&!closed?'exam-open':'')+'"><h3>Zadanie '+(i+1)+(exam?'<span class="points">0–'+q.points+' pkt</span>':'')+'</h3><p>'+esc(q.question)+'</p>'+diagram(q);
+if(closed){if(q.format==='tf')h+=q.stat.map(s=>'<div class="pairline"><p>'+esc(s.text)+'</p><div class="choices">'+square('Prawda')+square('Fałsz')+'</div></div>').join('');else if(q.format==='pair')h+=q.parts.map(s=>'<div class="pairline"><p>'+esc(s.label)+'</p><div class="choices">'+s.options.map(v=>square(E.str(v))).join('')+'</div></div>').join('');else h+='<div class="choices">'+q.options.map((o,j)=>square(String.fromCharCode(65+j)+'. '+E.str(o.v))).join('')+'</div>'}
+else{let lines=exam?15:q.kind==='open'?7:3;h+='<div class="work" aria-hidden="true" style="--workheight:'+lines*6+'mm">'+Array.from({length:lines},()=>'<span></span>').join('')+'</div><div class="answerline">Odpowiedź: </div>'}return h+'</article>'}
+function keyTask(q,i,exam){let s=W.solution(q);return '<article class="problem"><h3>Zadanie '+(i+1)+(exam?'<span class="points">0–'+q.points+' pkt</span>':'')+'</h3>'+(s.answer!==null?'<p><strong>Odpowiedź: '+esc(s.answer)+'</strong></p>':'')+s.steps.map(x=>'<p>'+esc(x)+'</p>').join('')+(s.rubric?.length?'<div class="rubric"><strong>Kryteria treningowe:</strong>'+s.rubric.map((x,j)=>'<p>'+j+' pkt — '+esc(x)+'</p>').join('')+'</div>':'')+'</article>'}
+function render(p){current=p;let exam=p.mode==='exam';$('setInfo').textContent=p.description+' · '+p.id;$('paperTasks').innerHTML=head(p,false)+'<div class="identity"><span>Imię i nazwisko:</span><span>Data:</span></div><p>'+(exam?'Czas: 125 minut. Maksymalnie 30 punktów. Rozwiąż zadania bez kalkulatora. W zadaniach zamkniętych zaznacz odpowiedź (w wieloczęściowych każdą część); w otwartych zapisz obliczenia oraz uzasadnienie.':'Rozwiąż zadania samodzielnie. W zadaniach otwartych zapisz obliczenia. Podaj dokładne wyniki, jeśli nie polecono zaokrąglać.')+'</p>'+p.tasks.map((q,i)=>task(q,i,exam)).join('')+'<div class="paperfoot">MATARIUM · '+esc(p.id)+' · autorskie materiały treningowe</div>';
+$('paperKey').innerHTML=head(p,true)+'<p>Porównaj rozwiązania z własnym zapisem. Akceptuj inne poprawne metody. '+(exam?'Punkty otwarte mają charakter treningowy, nie są oficjalnymi kryteriami CKE.':'')+'</p>'+p.tasks.map((q,i)=>keyTask(q,i,exam)).join('')+'<div class="paperfoot">MATARIUM · '+esc(p.id)+' · klucz do tego samego zestawu</div>';$('controls').hidden=false;view('tasks')}
+function view(mode){let key=mode==='key';$('paperTasks').hidden=key;$('paperKey').hidden=!key;$('viewTasks').setAttribute('aria-pressed',String(!key));$('viewKey').setAttribute('aria-pressed',String(key));$('viewTasks').className=key?'secondary':'primary';$('viewKey').className=key?'primary':'secondary'}
+$('mode').addEventListener('change',fields);$('group').innerHTML=W.groups.map(k=>'<option value="'+esc(k)+'">'+esc(T.groups[k])+'</option>').join('');
+$('group').value='frac';fields();
+$('generate').addEventListener('click',()=>{try{let p=W.build({mode:$('mode').value,group:$('group').value,count:+$('count').value,format:+$('format').value});render(p);let ok=save(p);$('restore').hidden=!ok;$('status').textContent=(ok?'Zestaw zapisany lokalnie. ':'Brak lokalnego zapisu; wydrukuj przed zamknięciem. ')+p.tasks.length+' zadań. Podgląd poniżej.';$('controls').scrollIntoView?.({block:'start',behavior:'smooth'})}catch(e){$('status').textContent=e.message}});
+$('restore').addEventListener('click',()=>{let p=saved();if(p){render(p);$('status').textContent='Przywrócono '+p.id+'.';$('controls').scrollIntoView?.({block:'start'})}else{$('restore').hidden=true;$('status').textContent='Nie ma zapisanego zestawu.'}});
+$('viewTasks').addEventListener('click',()=>view('tasks'));$('viewKey').addEventListener('click',()=>view('key'));$('printTasks').addEventListener('click',()=>{if(current){view('tasks');root.print()}});$('printKey').addEventListener('click',()=>{if(current){view('key');root.print()}});
+$('restore').hidden=!saved();
+root.MatariumWorksheetsLab=Object.freeze({get sheet(){return current}});
+})(globalThis);
