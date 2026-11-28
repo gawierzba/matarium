@@ -15,7 +15,22 @@ const openSets=[
 [['solidTank','geometry','geo.volume'],['solidPyramid','geometry','geo.pyramid']],
 [['statsCombined','data','stats.base'],['strategyTravel','practice','strategy.calc'],['strategyFloor','practice','ratio.scale']]
 ];
-function makeOpen(set,points){let [id,group,skill]=pick(set),q=E.build(id,3);return {...q,group,skill,points,question:q.question+' Zapisz obliczenia i odpowiedź.',rubric:points===2?['Brak istotnego postępu.','Istotny poprawny krok prowadzący do rozwiązania.','Pełne poprawne rozwiązanie z odpowiedzią.']:['Brak istotnego postępu.','Istotny poprawny krok.','Pokonano zasadniczą trudność zadania, lecz rozwiązanie jest niepełne lub błędnie dokończone.','Pełne poprawne rozwiązanie z odpowiedzią.']}}
+const milestones={
+fractions:['Poprawne obliczenie liczby książek po pierwszym dniu lub równoważne działanie na ułamkach.','Poprawne uwzględnienie, że drugi ułamek dotyczy pozostałych książek.'],
+reverse:['Poprawne odwrócenie co najmniej jednej zmiany procentowej.','Poprawne odtworzenie ceny początkowej po obu zmianach.'],
+proportion:['Ustalenie wartości jednej części stosunku lub równoważne rozumowanie.','Poprawny podział budżetu zgodnie ze stosunkiem.'],
+tickets:['Poprawny model równania lub poprawne porównanie kosztów biletów.','Poprawne ustalenie liczby jednego rodzaju biletów.'],
+algebraPerimeter:['Poprawne równanie opisujące obwód i zależność boków.','Poprawne wyznaczenie wymiarów prostokąta.'],
+trapezoid:['Poprawne wyznaczenie połowy różnicy podstaw lub równoważna konstrukcja.','Poprawne ustalenie wysokości trapezu z twierdzenia Pitagorasa.'],
+pythRhomb:['Użycie połówek przekątnych w trójkącie prostokątnym.','Poprawne wyznaczenie drugiej przekątnej.'],
+geometryGarden:['Poprawna metoda obliczenia pola wcięcia albo obwodu zmienionej figury.','Poprawne obliczenie jednej z żądanych wielkości i poprawna metoda dla drugiej.'],
+solidTank:['Poprawne obliczenie objętości zbiornika.','Poprawna zamiana na litry i uwzględnienie brakującej części pojemności.'],
+solidPyramid:['Zastosowanie Pitagorasa do wyznaczenia wysokości ściany bocznej.','Poprawne wyznaczenie pola ścian bocznych.'],
+statsCombined:['Odtworzenie sumy punktów co najmniej jednej grupy.','Poprawne zestawienie sum punktów i całkowitej liczebności.'],
+strategyTravel:['Poprawne obliczenie drogi jednego etapu lub czasu z przerwą.','Poprawna łączna droga i czas, z uwzględnieniem jednostek oraz przerwy.'],
+strategyFloor:['Poprawne przeliczenie wymiarów lub pola według skali.','Poprawne wyznaczenie pola materiału z zapasem.']
+};
+function makeOpen(set,points){let [id,group,skill]=pick(set),q=E.build(id,3);return {...q,group,skill,points,question:q.question+' Zapisz obliczenia i odpowiedź.',rubric:points===2?['Brak istotnego postępu.',milestones[id][0]+' Możliwe też inne równoważne metody.','Pełne poprawne rozwiązanie z odpowiedzią.']:['Brak istotnego postępu.',milestones[id][0],milestones[id][1]+' Rozwiązanie niepełne lub błędnie dokończone.','Pełne poprawne rozwiązanie z odpowiedzią, dowolną poprawną metodą.']}}
 function build(format=20,now=Date.now()){if(![20,21].includes(format))throw Error('format');let closed=[choose('fraction','number','frac.add'),choose('power','number','power.exp'),tf(),choose('algebra','algebra','alg.eq'),choose('percent','practice','percent.change'),choose('time','practice','alg.formula'),chart(),choose('statistics','data','stats.base'),choose(pick(['probTickets','probability']),'data','prob.base'),choose('probCode','data','prob.count'),choose(pick(['coordAxis','coordinate']),'geometry','coord.base'),pair(),choose('pythEquilateral','geometry','geo.special'),choose('solidCut','geometry','geo.net')];if(format===21)closed.push(choose('logicCounter','logic','logic.counter'));let open=openSets.map((set,i)=>makeOpen(set,i<(format===20?2:3)?2:3));open.push(proof(3));let tasks=[...closed,...open];if(tasks.length!==format||tasks.reduce((s,q)=>s+q.points,0)!==30)throw Error('blueprint');return {version:1,id:'M-'+now.toString(36)+'-'+rand(100000,999999),format,start:now,deadline:now+125*60000,tasks,answers:tasks.map(q=>q.kind==='open'?{work:'',final:''}:q.format==='single'?null:[null,null]),marks:tasks.map(()=>false),position:0,status:'active',finished:null,manual:{},credited:false}}
 function closedGrade(q,a){if(q.format==='single')return Number.isInteger(a)&&a>=0&&a<q.options.length&&q.options[a].ok?1:0;if(q.format==='tf')return Array.isArray(a)&&a.length===2&&q.stat.every((s,i)=>a[i]===s.ok)?1:0;return Array.isArray(a)&&a.length===2&&q.parts.every((s,i)=>Number.isInteger(a[i])&&s.options[a[i]]===s.answer)?1:0}
 function answered(q,a){return q.kind==='open'?!!(a?.work?.trim()||a?.final?.trim()):q.format==='single'?Number.isInteger(a):Array.isArray(a)&&a.every(x=>x!==null)}
