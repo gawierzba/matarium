@@ -39,7 +39,10 @@ const graph={
  'geo.net':{name:'Siatki i pola brył',group:'Geometria',url:'bryly/#trening',choice:'net',requires:['geo.solid','geo.plane']},
  'geo.spacediag':{name:'Przekątne przestrzenne',group:'Geometria',url:'bryly/#trening',choice:'spacediag',requires:['geo.diag','geo.solid']},
  'geo.volume':{name:'Objętość i jednostki',group:'Geometria',url:'bryly/#trening',choice:'volume',requires:['geo.solid','ratio.scale']},
- 'coord.base':{name:'Układ współrzędnych',group:'Geometria',requires:['num.int']},
+ 'coord.base':{name:'Punkty i ćwiartki',group:'Geometria',url:'wspolrzedne/#trening',choice:'base',requires:['num.int']},
+ 'coord.distance':{name:'Odległość i środek odcinka',group:'Geometria',url:'wspolrzedne/#trening',choice:'distance',requires:['coord.base','geo.pyth']},
+ 'coord.polygon':{name:'Figury w układzie współrzędnych',group:'Geometria',url:'wspolrzedne/#trening',choice:'polygon',requires:['coord.base','geo.plane']},
+ 'coord.sym':{name:'Symetrie (uzupełnienie)',group:'Geometria',url:'wspolrzedne/#trening',choice:'sym',requires:['coord.base']},
  'stats.base':{name:'Statystyka',group:'Dane i losowość',requires:['frac.div']},
  'prob.base':{name:'Prawdopodobieństwo',group:'Dane i losowość',requires:['frac.cmp','frac.div']}
 };
