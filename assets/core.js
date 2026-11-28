@@ -47,7 +47,11 @@ const graph={
  'stats.chart':{name:'Wykresy i tabele',group:'Dane i losowość',url:'statystyka/#trening',choice:'chart',requires:['stats.base','percent.base']},
  'prob.base':{name:'Prawdopodobieństwo',group:'Dane i losowość',url:'statystyka/#trening',choice:'prob',requires:['frac.cmp','frac.div']},
  'prob.count':{name:'Zliczanie możliwości',group:'Dane i losowość',url:'statystyka/#trening',choice:'count',requires:['num.order']},
- 'prob.multi':{name:'Zdarzenia wieloetapowe (uzupełnienie)',group:'Dane i losowość',url:'statystyka/#trening',choice:'multi',requires:['prob.base','prob.count']}
+ 'prob.multi':{name:'Zdarzenia wieloetapowe (uzupełnienie)',group:'Dane i losowość',url:'statystyka/#trening',choice:'multi',requires:['prob.base','prob.count']},
+ 'strategy.data':{name:'Wybór istotnych danych',group:'Strategie rozwiązywania',url:'strategia/#trening',choice:'data',requires:['num.order']},
+ 'strategy.plan':{name:'Planowanie rozwiązania',group:'Strategie rozwiązywania',url:'strategia/#trening',choice:'plan',requires:['strategy.data']},
+ 'strategy.calc':{name:'Obliczenia wieloetapowe',group:'Strategie rozwiązywania',url:'strategia/#trening',choice:'calc',requires:['strategy.plan','frac.div']},
+ 'strategy.check':{name:'Kontrola sensowności wyniku',group:'Strategie rozwiązywania',url:'strategia/#trening',choice:'check',requires:['strategy.calc']}
 };
 const active=Object.keys(graph).filter(k=>graph[k].url);
 const fresh=()=>({tries:0,correct:0,independent:0,hints:0,level:1,streak:0,review:0,due:0,last:0,errors:{}});
