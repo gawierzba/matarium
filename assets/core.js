@@ -3,6 +3,13 @@
 'use strict';
 const DAY=86400000, KEY='matarium-core-v1', OLD='matarium-fractions-v1';
 const graph={
+ 'unit.length':{name:'Jednostki — długość',group:'Jednostki miar',url:'jednostki/#trening',choice:'length',requires:["frac.dec"]},
+ 'unit.area':{name:'Jednostki — pole powierzchni',group:'Jednostki miar',url:'jednostki/#trening',choice:'area',requires:["unit.length","power.exp"]},
+ 'unit.volume':{name:'Jednostki — objętość',group:'Jednostki miar',url:'jednostki/#trening',choice:'volume',requires:["unit.length","power.exp"]},
+ 'unit.mass':{name:'Jednostki — masa',group:'Jednostki miar',url:'jednostki/#trening',choice:'mass',requires:["frac.dec"]},
+ 'unit.capacity':{name:'Jednostki — pojemność',group:'Jednostki miar',url:'jednostki/#trening',choice:'capacity',requires:["unit.volume"]},
+ 'unit.time':{name:'Jednostki — czas',group:'Jednostki miar',url:'jednostki/#trening',choice:'time',requires:["frac.dec"]},
+ 'unit.speed':{name:'Jednostki — prędkość',group:'Jednostki miar',url:'jednostki/#trening',choice:'speed',requires:["unit.length","unit.time"]},
  'roman.read':{name:'Odczyt liczb rzymskich',group:'Liczby',url:'rzymskie/#trening',choice:'read',requires:[]},
  'roman.write':{name:'Zapis liczb rzymskich',group:'Liczby',url:'rzymskie/#trening',choice:'write',requires:['roman.read']},
  'roman.rules':{name:'Reguły zapisu rzymskiego',group:'Liczby',url:'rzymskie/#trening',choice:'rules',requires:['roman.write']},
