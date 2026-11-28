@@ -1,0 +1,50 @@
+{
+  "id": "./",
+  "name": "MATARIUM — Przestrzeń odkrywania matematyki",
+  "short_name": "MATARIUM",
+  "description": "Interaktywne laboratoria matematyki i przygotowanie do egzaminu ósmoklasisty.",
+  "lang": "pl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f2e9",
+  "theme_color": "#203b37",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Pełny egzamin",
+      "url": "symulator/"
+    },
+    {
+      "name": "Moja ścieżka",
+      "url": "moja-sciezka/"
+    },
+    {
+      "name": "Asystent TUTOR",
+      "url": "tutor/"
+    },
+    {
+      "name": "Karty pracy",
+      "url": "karty-pracy/"
+    }
+  ]
+}

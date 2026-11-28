@@ -1,0 +1,37 @@
+/* MATARIUM PWA: full version snapshot; update version whenever static content changes. */
+'use strict';
+const VERSION='1.0.0', BASE=new URL(self.registration.scope), PREFIX='matarium-static:'+BASE.href+':', CACHE=PREFIX+VERSION;
+const PAGES=["","liczby","ulamki","potegi","procenty","algebra","geometria","pitagoras","bryly","wspolrzedne","statystyka","strategia","logika","diagnostyka","egzamin","symulator","tutor","karty-pracy","moja-sciezka","aplikacja"];
+const FILES=["index.html","liczby/index.html","ulamki/index.html","potegi/index.html","procenty/index.html","algebra/index.html","geometria/index.html","pitagoras/index.html","bryly/index.html","wspolrzedne/index.html","statystyka/index.html","strategia/index.html","logika/index.html","diagnostyka/index.html","egzamin/index.html","symulator/index.html","tutor/index.html","karty-pracy/index.html","moja-sciezka/index.html","aplikacja/index.html","assets/base.css","assets/core.js","assets/algebra-engine.js","assets/solid-engine.js","assets/strategy-engine.js","assets/logic-engine.js","assets/diagnostics.js","assets/simulator.js","assets/tutor-engine.js","assets/worksheets.js","assets/pwa.js","assets/backup.js","assets/icon-192.png","assets/icon-512.png","assets/icon-maskable.png","liczby/numbers.js","ulamki/fractions.js","potegi/powers.js","procenty/percent.js","algebra/algebra.js","geometria/geometry.js","pitagoras/pythagoras.js","bryly/solids.js","wspolrzedne/coordinates.js","statystyka/statistics.js","strategia/strategy.js","logika/logic.js","diagnostyka/panel.js","egzamin/bank.js","egzamin/exam.js","symulator/session.js","tutor/tutor.js","karty-pracy/worksheets.js","aplikacja/app.js","manifest.webmanifest","offline.html"];
+const known=new Set(FILES);
+const url=p=>new URL(p,BASE).href;
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+ const cache=await caches.open(CACHE);
+ try{for(let i=0;i<FILES.length;i+=8){await Promise.all(FILES.slice(i,i+8).map(async p=>{
+ const res=await fetch(url(p),{cache:'reload',credentials:'same-origin'});
+ if(!res.ok||res.redirected||res.type==='opaque')throw Error('Missing '+p);
+ const type=res.headers.get('content-type')||'';
+ if(p.endsWith('.js')&&type.includes('text/html')||p.endsWith('.png')&&!type.includes('image/png'))throw Error('Wrong content type '+p);
+ await cache.put(url(p),res);
+ }))}}
+ catch(e){await caches.delete(CACHE);throw e}
+ // No skipWaiting: an existing session keeps its old, consistent snapshot.
+})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+ for(let name of await caches.keys())if(name.startsWith(PREFIX)&&name!==CACHE)await caches.delete(name);
+ await self.clients.claim();
+})()));
+function locate(u){if(u.origin!==BASE.origin||!u.pathname.startsWith(BASE.pathname))return null;
+ let p=u.pathname.slice(BASE.pathname.length);
+ if(known.has(p))return {file:p};
+ if(!p||p.endsWith('/')){let page=p.replace(/\/$/,'');if(PAGES.includes(page))return {file:p+'index.html'}}
+ if(PAGES.includes(p)&&p)return {redirect:p+'/'};
+ return {file:null};
+}
+self.addEventListener('fetch',event=>{let req=event.request;if(req.method!=='GET')return;let u=new URL(req.url),m=locate(u);if(!m)return;
+ if(m.redirect&&req.mode==='navigate'){event.respondWith(Response.redirect(url(m.redirect)+u.search,302));return}
+ if(m.file){event.respondWith((async()=>{let hit=await caches.match(url(m.file),{cacheName:CACHE});if(hit)return hit;
+ try{return await fetch(req)}catch(e){if(req.mode==='navigate'){let fallback=await caches.match(url('offline.html'),{cacheName:CACHE});if(fallback)return fallback}return new Response('Brak pliku offline',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}})}})());return}
+ if(req.mode==='navigate')event.respondWith(fetch(req).catch(async()=>await caches.match(url('offline.html'),{cacheName:CACHE})||new Response('Brak połączenia',{status:503})));
+});
+self.addEventListener('message',event=>{if(event.data?.type==='STATUS'&&event.ports?.[0]){event.waitUntil((async()=>{let c=await caches.open(CACHE),keys=await c.keys();event.ports[0].postMessage({version:VERSION,ready:FILES.every(p=>keys.some(k=>k.url===url(p))),count:keys.length,total:FILES.length})})())}});
