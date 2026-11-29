@@ -1,5 +1,10 @@
 # Historia zmian
 
+## 1.9.7 — automatyczne aktualizacje PWA
+- Kontrola nowej wersji podczas pracy na widocznej stronie co 60 sekund, przy wejściu, powrocie do karty i odzyskaniu internetu.
+- Koordynacja aktywacji między kartami, automatyczne przeładowanie bezpiecznych stron, informacja i ręczne potwierdzenie po rozpoczęciu ćwiczenia. Trwający pełny egzamin i miniarkusz EXAM blokują aktualizację.
+- Migracja ze starego mechanizmu wymaga jednorazowego zamknięcia wszystkich dotychczasowych kart. Zachowano lokalne postępy i kompletny pakiet offline.
+
 ## 1.9.6 — SCRIPTUM: korekta zapisu pisemnego
 - Zastąpiono przykłady oparte na spacjach tabelami ze stałymi kolumnami cyfr, generowanymi z tego samego silnika rachunków. Korekta pożyczek, zapisu sumy iloczynów częściowych i dzielenia z zerem w ilorazie.
 - Rozdzielono wiersze reszty i liczby po dopisaniu cyfry. Poprawiono znak dodawania iloczynów i podsumowanie dzielenia z resztą. Dwie karty metod na szerokim ekranie, jedna na wąskim.

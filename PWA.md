@@ -1,5 +1,14 @@
-# MATARIUM PWA — wersja 1.0.0
+# MATARIUM PWA — automatyczne aktualizacje (od 1.9.7)
 
-Pakiet statyczny w obrębie /matarium/. Service worker zapisuje wszystkie znane strony i zasoby przed ukończeniem instalacji. W czasie nauki korzysta z jednego pakietu; nie używa skipWaiting. Nowa wersja czeka na zamknięcie kart. Przy kolejnych zmianach plików zwiększ VERSION w sw.js i zaktualizuj FILES, jeżeli dochodzą zasoby. Nie usuwaj istniejących ścieżek bez migracji. Zewnętrzne źródła wymagają połączenia.
+Service worker pobiera pełny pakiet statyczny do osobnej pamięci podręcznej. Brak lub błąd zasobu powoduje odrzucenie instalacji; aktywny pakiet pozostaje bez zmian. Każde wydanie zmienia VERSION w sw.js, a nowe zasoby muszą znaleźć się w FILES.
 
-Test wdrożenia: otwórz /aplikacja/, poczekaj na potwierdzenie gotowości wszystkich plików, wyłącz sieć, otwórz stronę główną i wszystkie pracownie, uruchom egzamin i sprawdź zachowanie po ponownym otwarciu, wygeneruj kartę pracy, sprawdź kopię profilu. Przy aktualizacji zakończ egzamin i zamknij wszystkie karty MATARIUM. Kopia JSON obejmuje wyłącznie statystyki, nie aktywny egzamin ani zapis pracy ucznia.
+## Aktualizacja
+- Rejestracja i kontrola nowej wersji przy wejściu, powrocie do karty, odzyskaniu połączenia i co 60 sekund na widocznej stronie (przeglądarka może ograniczyć wykonywanie w tle).
+- Po pobraniu pakietu oczekujący worker pyta wszystkie otwarte okna w obrębie MATARIUM, czy można aktywować aktualizację. Brak odpowiedzi, trwający egzamin lub niezakończona interakcja blokują automatyczną aktywację. Nowo otwarta karta podczas sprawdzania powoduje ponowienie kontroli. Stare karty bez protokołu wymagają jednorazowego zamknięcia.
+- Po uzgodnieniu worker wywołuje skipWaiting; controllerchange odświeża bezpieczne karty. Jeśli w międzyczasie rozpoczęto pracę, karta nie jest automatycznie przeładowywana i pokazuje komunikat. To zabezpieczenie przed wyścigiem zdarzeń.
+- Interakcja z formularzem, przyciskiem, płótnem lub rysunkiem w treści oznacza ostrożnie rozpoczętą pracę aż do nawigacji lub potwierdzenia aktualizacji. Przycisk „Aktualizuj teraz” wymaga potwierdzenia, jeśli karta była używana. Trwający pełny egzamin i miniarkusz EXAM blokują również ten przycisk.
+- Zapisane postępy CORE, motyw i historia pozostają w localStorage; aktualizacja usuwa tylko stare pamięci statyczne w obrębie MATARIUM. Niezapisane odpowiedzi mogą zniknąć po ręcznym potwierdzeniu.
+- Aktualizacja zależy od publicznego wdrożenia GitHub Pages, dostępu do sieci i zachowania przeglądarki. Nie jest usługą działającą po zamknięciu aplikacji.
+
+## Test wdrożenia
+Otwórz /aplikacja/ i sprawdź wersję oraz gotowość pakietu. Wdróż zmianę VERSION, zostaw nieużywaną kartę otwartą i sprawdź samoczynne odświeżenie. Powtórz z dwiema kartami, rozpoczętym ćwiczeniem, miniarkuszem i pełnym egzaminem. Sprawdź pracę offline, powrót do sieci, zachowanie profilu, awarię pobierania i powrót z tła. Nie usuwaj istniejących ścieżek bez migracji. Kopia JSON obejmuje statystyki, nie aktywny egzamin ani zapis pracy ucznia.
