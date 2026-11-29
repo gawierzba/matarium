@@ -1,5 +1,9 @@
 # Historia zmian
 
+## 1.10.0 — wspólna szerokość serwisu
+- Wspólny kontener 1440 px dla treści głównej, menu i stopki, ze spójnymi odstępami poziomymi 16–24 px. Tło nadal zajmuje całą szerokość okna. Bez zmian progów responsywności i bez osobnego trybu telewizyjnego.
+- Zmieniono wersję pakietu offline, aby dotychczasowe karty mogły pobrać nowy CSS.
+
 ## 1.9.9 — MENSURA: dokładne wskazywanie i powiększenie
 - Znacznik skali linijki i kątomierza, wskazywanie punktów z poziomu przyboru, powiększenie 150% i 200% z przesuwaniem widoku. Ochrona przed przypadkowym nadpisaniem kompletu punktów.
 - Dodatkowe testy tolerancji, granic tablicy i równoległości; geometria modeli sprawdzona obliczeniowo, nie na urządzeniu dotykowym.
