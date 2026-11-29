@@ -1,5 +1,11 @@
 # Historia zmian
 
+## 1.18.3 — INTEGRATIO 2.3, etap graficzno-rachunkowy
+- 23 nowych rodzin w banku, w tym 12 z diagramami SVG. Wszystkie korzystają ze wspólnego rejestru EXAM/TUTOR/WORKSHEETS/SIMULATOR.
+- Jeden rotacyjny slot graficzny w każdym pełnym arkuszu. Zachowano format 20/21, 30 pkt, 125 min.
+- Karty pracy odróżniają zadania także po diagramach i zestawach odpowiedzi. Macierz aktualizowana konserwatywnie: nowe powiązania częściowe, bez utożsamiania testu wyboru z rysowaniem. Pomiary fizyczne, konstrukcje i pełny zapis symboliczny wymagają dalszego etapu.
+
+
 ## 1.18.2 — INTEGRATIO 2.2
 - Macierz 161 punktów podstawy 2024 (98 IV–VI, 63 VII–VIII); 4 z działu XV osobno.
 - Publiczna strona zakresu, filtry klas, statusów i wyszukiwanie, link ze strony głównej, pakiet offline.

@@ -259,3 +259,7 @@ Poniżej przegląd wszystkich 29 działów dla egzaminu 2027, nie certyfikat pok
 ## INTEGRATIO 2.2 — szczegółowa macierz 2027
 
 Dane: `assets/curriculum-2027.js`, widok `zakres/`. 161 punktów: {"D":40,"P":84,"B":33,"R":4}. D = bezpośrednie przykłady (nie komplet), P = częściowe, B = brak zweryfikowanego przypisania w banku, R = dział XV do realizacji po egzaminie. Podstawę przyjęto wg Dz.U. 2024 poz. 996. Pozycje B mogą być dostępne w pracowniach. Przegląd redakcyjny, nie certyfikat.
+
+## INTEGRATIO 2.3 — nowe przypisania
+
+Stan: {"D":40,"P":107,"B":10,"R":4}. Nowe rodziny: numPlace, numCompare, numDistribute, numRatioCompare, fracAxisGraphic, fracPeriod, fracCompare, pointLineGraphic, parallelGraphic, pointDistanceGraphic, angleVertexGraphic, angleKindGraphic, angleCompareGraphic, quadGraphic, circleGraphic, powerWrite, rootEstimate, rootCubeEstimate, verticalAnglesGraphic, parallelAnglesGraphic, regularPolygon, circleInverse, coordGraphic. Odczyt rysunku nie zastępuje samodzielnego tworzenia ani pomiarów fizycznych. Wszystkie nowe przypisania z B pozostają P. Źródło porównania: podstawa 2024, ZPE, Dz.U. 2024 poz. 996.

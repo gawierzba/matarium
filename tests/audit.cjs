@@ -60,6 +60,29 @@ function oracle(q){let integrated=integrationOracle(q);if(integrated!==null)retu
  const z=(q.question.replace(/−/g,'-').replace(/-\s+(?=\d)/g,'-').match(/-?\d+(?:[,.]\d+)?/g)||[]).map(x=>Number(x.replace(',','.'))),[a,b,c,d,e,f,g,h]=z;
  const gcd2=(a,b)=>b?gcd2(b,a%b):Math.abs(a);const roman=s=>{let m={I:1,V:5,X:10,L:50,C:100,D:500,M:1000};return [...s].reduce((n,x,i)=>n+(m[x]<m[s[i+1]]?-m[x]:m[x]),0)};
  switch(q.id){
+ case "numPlace": return [(function(q,z){let p=['dziesiątek','setek','tysięcy','dziesiątek tysięcy'].findLastIndex(s=>q.question.includes('miejscu '+s))+1;return Math.floor(z[0]/10**p)%10*10**p})(q,z)];
+ case "numCompare": return [(function(q,z){return Math.max(...z)})(q,z)];
+ case "numDistribute": return [(function(q,z){return z[0]*z[1]})(q,z)];
+ case "numRatioCompare": return [(function(q,z){return z[0]/z[1]})(q,z)];
+ case "fracAxisGraphic": return [(function(q,z){let m=q.diagram.match(/podzielona na (\d+) równych odcinków; P na (\d+)/);return +m[2]/+m[1]})(q,z)];
+ case "fracPeriod": return [(function(q,z){return z[0]%z[1]*3})(q,z)];
+ case "fracCompare": return [(function(q,z){return Math.max(...q.options.map(o=>Array.isArray(o.v)?o.v[0]/o.v[1]:o.v))})(q,z)];
+ case "pointLineGraphic": return [(function(q,z){let t=q.question.match(/figurze: (.+)\?/)[1],desc={punkt:'kropka',odcinek:'dwa zaznaczone końce',prosta:'strzałki na obu końcach',półprosta:'jeden koniec i strzałka'};return q.diagram.match(/Rysunki: ([^"]+)\./)[1].split('; ').indexOf(desc[t])+1})(q,z)];
+ case "parallelGraphic": return [(function(q,z){return +q.diagram.match(/para (\d+) ma jednakowy/)[1]})(q,z)];
+ case "pointDistanceGraphic": return [(function(q,z){return +q.diagram.match(/długości (\d+) cm/)[1]})(q,z)];
+ case "angleVertexGraphic": return [(function(q,z){return q.diagram.match(/biegną od ([ABCD])/)[1].charCodeAt(0)-64})(q,z)];
+ case "angleKindGraphic": return [(function(q,z){let deg=+q.diagram.match(/mierze (\d+) stopni/)[1];return deg<90?1:deg===90?2:deg<180?3:4})(q,z)];
+ case "angleCompareGraphic": return [(function(q,z){let m=q.diagram.match(/miarach (\d+) i (\d+)/);return +m[1]>+m[2]?1:2})(q,z)];
+ case "quadGraphic": return [(function(q,z){let t=q.question.match(/figurę: (.+)\?/)[1],descs=['cztery równe boki i kąty proste','cztery kąty proste i dwa różne wymiary','jedna para boków równoległych','cztery równe boki i kąty różne od prostych'],k=t==='kwadrat'?0:t.startsWith('prostokąt')?1:t.startsWith('trapez')?2:3;return q.diagram.match(/Figury: ([^"]+)\./)[1].split('; ').indexOf(descs[k])+1})(q,z)];
+ case "circleGraphic": return [(function(q,z){let t=q.question.includes('cięciwa')?2:q.question.includes('średnica')?1:0;return +[...q.diagram.matchAll(/: (\d+)[;.]/g)][t][1]})(q,z)];
+ case "powerWrite": return [(function(q,z){return q.question.split(' zapisano')[0].split(' · ').length})(q,z)];
+ case "rootEstimate": return [(function(q,z){return Math.floor(Math.sqrt(z[0]))})(q,z)];
+ case "rootCubeEstimate": return [(function(q,z){return Math.floor(Math.cbrt(z[0]))})(q,z)];
+ case "verticalAnglesGraphic": return [(function(q,z){return +q.diagram.match(/kąta (\d+) stopni/)[1]})(q,z)];
+ case "parallelAnglesGraphic": return [(function(q,z){return +q.diagram.match(/kąty (\d+) stopni/)[1]})(q,z)];
+ case "regularPolygon": return [(function(q,z){return z[0]*z[1]})(q,z)];
+ case "circleInverse": return [(function(q,z){return z[0]/2})(q,z)];
+ case "coordGraphic": return [(function(q,z){let m=q.diagram.match(/współrzędne \((-?\d+); (-?\d+)\)/);return +m[q.question.includes('drugą')?2:1]})(q,z)];
  case "openPackages": {let k=gcd2(a,b);return [k,a/k,(a+b)/k]}
  case "openOffers": {let x=a*(1-b/100),y=c-d;return [x,y,x-y]}
  case "openFractionTotal": {let x=12*(a/b+c/d);return [x,12-x,e/(1-a/b-c/d)]}
@@ -142,7 +165,7 @@ for(let id of Object.keys(E.families))for(let i=0;i<200;i++){
  stats.examVariants++;
 }
 let proofs=new Set();for(let i=0;i<300;i++){let p=S.build(i%2?20:21);assert(S.valid(p)&&p.tasks.length===p.format&&p.tasks.reduce((n,q)=>n+q.points,0)===30,'paper');assert(p.tasks.filter(q=>q.kind==='open').length===6,'open count');assert(S.report(p).closed===0&&S.report(p).pending===6,'blank paper');proofs.add(p.tasks.at(-1).id);for(let j=0;j<p.tasks.length;j++){let q=p.tasks[j];if(q.kind==='open'){assert(q.rubric.length===q.points+1,'rubric');p.manual[j]=q.points}else{let a=q.format==='single'?q.options.findIndex(x=>x.ok):q.format==='tf'?q.stat.map(s=>s.ok):q.parts.map(x=>x.options.indexOf(x.answer));assert(S.closedGrade(q,a)===1,'closed grade');p.answers[j]=a}}assert(S.report(p).graded===30&&S.report(p).complete,'total');stats.simulators++}assert(proofs.size===8,'proof diversity');stats.proofTypes=proofs.size;
-for(let k of W.groups)for(let i=0;i<10;i++){let w=W.build({mode:'topic',group:k,count:20});assert(W.valid(w)&&new Set(w.tasks.map(q=>q.question)).size===20,'worksheet '+k);assert(w.tasks.every(q=>W.solution(q).steps.length>0),'key');stats.worksheets++}
+for(let k of W.groups)for(let i=0;i<10;i++){let w=W.build({mode:'topic',group:k,count:20});assert(W.valid(w)&&new Set(w.tasks.map(q=>q.question.trim()+'|'+(q.diagram||'')+'|'+(q.kind==='closed'?q.options.map(o=>E.str(o.v)).sort().join(';'):'')).size===20,'worksheet '+k);assert(w.tasks.every(q=>W.solution(q).steps.length>0),'key');stats.worksheets++}
 for(let n=1;n<=3999;n++){let x=R.inspect(R.encode(n));assert(x.ok&&x.value===n,'roman '+n);stats.roman++}
 for(let s of ['IIII','VV','IL','IC','IIV','MMMM','0'])assert(!R.inspect(s).ok,'invalid roman '+s);
 for(let [k,a,b,x,y] of [['length','km','mm','1','1000000'],['area','ha','m²','1','10000'],['area','m²','cm²','1','10000'],['volume','m³','cm³','1','1000000'],['capacity','cm³','ml','1','1'],['time','d','s','1','86400'],['speed','km/h','m/s','72','20'],['speed','m/s','km/h','1','3,6'],['mass','kg','dag','1','100']])assert(U.eq(U.convert(k,a,b,x),U.parse(y)),'unit '+k);

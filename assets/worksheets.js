@@ -23,7 +23,7 @@ function sources(mode,group){let ids=Object.keys(families).filter(id=>mode==='to
 function build({mode='mixed',group='frac',count=10,format=20,now=Date.now()}={}){
  if(!['mixed','topic','personal','exam'].includes(mode))throw Error('Nieznany rodzaj zestawu.');
  let tasks=[],seen=new Set(),description='',personal=false;
- const add=q=>{let k=q.question.trim();if(seen.has(k))return false;seen.add(k);tasks.push(q);return true};
+ const add=q=>{let k=q.question.trim()+'|'+(q.diagram||'')+'|'+(q.kind==='closed'?q.options.map(o=>E.str(o.v)).sort().join(';'):'');if(seen.has(k))return false;seen.add(k);tasks.push(q);return true};
  if(mode==='exam'){let p=S.build(format,now);tasks=p.tasks.map(q=>normalize(q,q.skill,true));description='Pełny arkusz próbny · '+format+' zadań · 125 minut · 30 punktów';}
  else{
  if(![6,10,15,20].includes(count))throw Error('Nieprawidłowa liczba zadań.');

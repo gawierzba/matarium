@@ -1,6 +1,6 @@
 /* MATARIUM: editorial mapping, not official CKE classification. */
 (function(root){'use strict';root.MatariumCurriculum2027=Object.freeze({
-  "version": "2024.1",
+  "version": "2024.2",
   "examYear": 2027,
   "source": "https://eli.gov.pl/eli/DU/2024/996/ogl",
   "sourceReadable": "https://zpe.gov.pl/podstawa-programowa/szkola-podstawowa/matematyka",
@@ -163,9 +163,11 @@
       "stage": "IV-VI",
       "chapter": "I",
       "label": "Zapis wielocyfrowy",
-      "status": "B",
-      "families": [],
-      "gap": "Odczyt i zapis słowny"
+      "status": "P",
+      "families": [
+        "numPlace"
+      ],
+      "gap": "Odczyt i zapis słowny nadal do rozbudowy."
     },
     {
       "id": "IV-VI.I.2",
@@ -183,9 +185,11 @@
       "stage": "IV-VI",
       "chapter": "I",
       "label": "Porównanie liczb naturalnych",
-      "status": "B",
-      "families": [],
-      "gap": "Porównywanie wielocyfrowe"
+      "status": "P",
+      "families": [
+        "numCompare"
+      ],
+      "gap": "Dobór zadań z różną liczbą cyfr."
     },
     {
       "id": "IV-VI.I.4",
@@ -251,18 +255,22 @@
       "stage": "IV-VI",
       "chapter": "II",
       "label": "Własności i ułatwianie rachunku",
-      "status": "B",
-      "families": [],
-      "gap": "Przemienność, łączność, rozdzielność"
+      "status": "P",
+      "families": [
+        "numDistribute"
+      ],
+      "gap": "Przemienność, łączność i samodzielny zapis strategii."
     },
     {
       "id": "IV-VI.II.5",
       "stage": "IV-VI",
       "chapter": "II",
       "label": "Porównanie różnicą i ilorazem",
-      "status": "B",
-      "families": [],
-      "gap": "Obie formy porównania"
+      "status": "P",
+      "families": [
+        "numRatioCompare"
+      ],
+      "gap": "Porównanie różnicą do rozbudowy."
     },
     {
       "id": "IV-VI.II.6",
@@ -516,9 +524,11 @@
       "stage": "IV-VI",
       "chapter": "IV",
       "label": "Ułamki na osi",
-      "status": "B",
-      "families": [],
-      "gap": "Odczyt i zaznaczanie"
+      "status": "P",
+      "families": [
+        "fracAxisGraphic"
+      ],
+      "gap": "Odczyt jest dostępny; samodzielne nanoszenie pozostaje do wykonania."
     },
     {
       "id": "IV-VI.IV.8",
@@ -547,9 +557,11 @@
       "stage": "IV-VI",
       "chapter": "IV",
       "label": "Rozwinięcie nieskończone",
-      "status": "B",
-      "families": [],
-      "gap": "Okres i zapis rozwinięcia"
+      "status": "P",
+      "families": [
+        "fracPeriod"
+      ],
+      "gap": "Okresy dłuższe niż jedna cyfra i pełny zapis rozwinięcia."
     },
     {
       "id": "IV-VI.IV.11",
@@ -567,9 +579,11 @@
       "stage": "IV-VI",
       "chapter": "IV",
       "label": "Porównywanie ułamków",
-      "status": "B",
-      "families": [],
-      "gap": "Zwykłe, dziesiętne, mieszane"
+      "status": "P",
+      "families": [
+        "fracCompare"
+      ],
+      "gap": "Porównywanie ułamków dziesiętnych i mieszanych."
     },
     {
       "id": "IV-VI.IV.13",
@@ -724,18 +738,22 @@
       "stage": "IV-VI",
       "chapter": "VII",
       "label": "Punkt, prosta, półprosta, odcinek",
-      "status": "B",
-      "families": [],
-      "gap": "Rozpoznawanie graficzne"
+      "status": "P",
+      "families": [
+        "pointLineGraphic"
+      ],
+      "gap": "Samodzielne nazywanie i rysowanie."
     },
     {
       "id": "IV-VI.VII.2",
       "stage": "IV-VI",
       "chapter": "VII",
       "label": "Równoległość i prostopadłość",
-      "status": "B",
-      "families": [],
-      "gap": "Rozpoznawanie na rysunku"
+      "status": "P",
+      "families": [
+        "parallelGraphic"
+      ],
+      "gap": "Prostopadłość i samodzielne rysowanie."
     },
     {
       "id": "IV-VI.VII.3",
@@ -760,18 +778,22 @@
       "stage": "IV-VI",
       "chapter": "VII",
       "label": "Odległość punktu od prostej",
-      "status": "B",
-      "families": [],
-      "gap": "Rysunek i odcinek prostopadły"
+      "status": "P",
+      "families": [
+        "pointDistanceGraphic"
+      ],
+      "gap": "Samodzielne wyznaczanie odcinka prostopadłego."
     },
     {
       "id": "IV-VI.VIII.1",
       "stage": "IV-VI",
       "chapter": "VIII",
       "label": "Ramiona i wierzchołek",
-      "status": "B",
-      "families": [],
-      "gap": "Zadania graficzne"
+      "status": "P",
+      "families": [
+        "angleVertexGraphic"
+      ],
+      "gap": "Wskazanie ramion i samodzielne oznaczanie."
     },
     {
       "id": "IV-VI.VIII.2",
@@ -796,18 +818,22 @@
       "stage": "IV-VI",
       "chapter": "VIII",
       "label": "Rozpoznawanie rodzajów kątów",
-      "status": "B",
-      "families": [],
-      "gap": "Zadania graficzne"
+      "status": "P",
+      "families": [
+        "angleKindGraphic"
+      ],
+      "gap": "Więcej orientacji kątów."
     },
     {
       "id": "IV-VI.VIII.5",
       "stage": "IV-VI",
       "chapter": "VIII",
       "label": "Porównywanie kątów",
-      "status": "B",
-      "families": [],
-      "gap": "Porównanie na rysunku"
+      "status": "P",
+      "families": [
+        "angleCompareGraphic"
+      ],
+      "gap": "Różne orientacje kątów i długości ramion."
     },
     {
       "id": "IV-VI.VIII.6",
@@ -816,7 +842,8 @@
       "label": "Kąty wierzchołkowe i przyległe",
       "status": "P",
       "families": [
-        "logicAngle"
+        "logicAngle",
+        "verticalAnglesGraphic"
       ],
       "gap": "Kąty wierzchołkowe"
     },
@@ -860,9 +887,11 @@
       "stage": "IV-VI",
       "chapter": "IX",
       "label": "Rozpoznawanie czworokątów",
-      "status": "B",
-      "families": [],
-      "gap": "Różne orientacje"
+      "status": "P",
+      "families": [
+        "quadGraphic"
+      ],
+      "gap": "Różne orientacje i czworokąty o nakładających się klasach."
     },
     {
       "id": "IV-VI.IX.5",
@@ -881,9 +910,11 @@
       "stage": "IV-VI",
       "chapter": "IX",
       "label": "Cięciwa, promień, średnica – wskazanie",
-      "status": "B",
-      "families": [],
-      "gap": "Rysunek"
+      "status": "P",
+      "families": [
+        "circleGraphic"
+      ],
+      "gap": "Samodzielne wskazanie i nazwanie odcinków."
     },
     {
       "id": "IV-VI.IX.7",
@@ -1264,9 +1295,11 @@
       "stage": "VII-VIII",
       "chapter": "I",
       "label": "Zapis iloczynu jako potęgi",
-      "status": "B",
-      "families": [],
-      "gap": "Samodzielny zapis"
+      "status": "P",
+      "families": [
+        "powerWrite"
+      ],
+      "gap": "Samodzielny zapis całej potęgi, podstawy wymierne."
     },
     {
       "id": "VII-VIII.I.2",
@@ -1331,18 +1364,24 @@
       "stage": "VII-VIII",
       "chapter": "II",
       "label": "Szacowanie pierwiastków",
-      "status": "B",
-      "families": [],
-      "gap": "Kwadratowe i sześcienne"
+      "status": "P",
+      "families": [
+        "rootEstimate",
+        "rootCubeEstimate"
+      ],
+      "gap": "Szacowanie złożonych wyrażeń z pierwiastkami."
     },
     {
       "id": "VII-VIII.II.3",
       "stage": "VII-VIII",
       "chapter": "II",
       "label": "Porównanie z wymierną",
-      "status": "B",
-      "families": [],
-      "gap": "Przedziały i wyrażenia"
+      "status": "P",
+      "families": [
+        "rootEstimate",
+        "rootCubeEstimate"
+      ],
+      "gap": "Porównania z liczbami niecałkowitymi i wyrażenia."
     },
     {
       "id": "VII-VIII.II.4",
@@ -1613,27 +1652,33 @@
       "stage": "VII-VIII",
       "chapter": "VIII",
       "label": "Kąty wierzchołkowe",
-      "status": "B",
-      "families": [],
-      "gap": "Rysunek i uzasadnienie"
+      "status": "P",
+      "families": [
+        "verticalAnglesGraphic"
+      ],
+      "gap": "Uzasadnianie i kąty przyległe w różnych konfiguracjach."
     },
     {
       "id": "VII-VIII.VIII.2",
       "stage": "VII-VIII",
       "chapter": "VIII",
       "label": "Położenie prostych",
-      "status": "B",
-      "families": [],
-      "gap": "Rysowanie i rozpoznawanie"
+      "status": "P",
+      "families": [
+        "parallelGraphic"
+      ],
+      "gap": "Samodzielne rysowanie różnych położeń, prostopadłość."
     },
     {
       "id": "VII-VIII.VIII.3",
       "stage": "VII-VIII",
       "chapter": "VIII",
       "label": "Kąty przy równoległych",
-      "status": "B",
-      "families": [],
-      "gap": "Odpowiadające i naprzemianległe"
+      "status": "P",
+      "families": [
+        "parallelAnglesGraphic"
+      ],
+      "gap": "Kąty naprzemianległe i zadania wieloetapowe."
     },
     {
       "id": "VII-VIII.VIII.4",
@@ -1703,9 +1748,11 @@
       "stage": "VII-VIII",
       "chapter": "IX",
       "label": "Wielokąty foremne",
-      "status": "B",
-      "families": [],
-      "gap": "Rozpoznanie i własności"
+      "status": "P",
+      "families": [
+        "regularPolygon"
+      ],
+      "gap": "Rozpoznawanie wielokątów foremnych i pozostałe własności."
     },
     {
       "id": "VII-VIII.IX.2",
@@ -1738,9 +1785,10 @@
       "label": "Odczyt punktów kratowych",
       "status": "P",
       "families": [
-        "coordAxis"
+        "coordAxis",
+        "coordGraphic"
       ],
-      "gap": "Punkty z rysunku"
+      "gap": "Różne skale osi i oba współrzędne."
     },
     {
       "id": "VII-VIII.X.3",
@@ -1903,9 +1951,11 @@
       "stage": "VII-VIII",
       "chapter": "XIV",
       "label": "Promień lub średnica z obwodu",
-      "status": "B",
-      "families": [],
-      "gap": "Zadanie odwrotne"
+      "status": "P",
+      "families": [
+        "circleInverse"
+      ],
+      "gap": "Średnica z obwodu i zadania odwrotne w kontekście."
     },
     {
       "id": "VII-VIII.XIV.3",
@@ -1975,8 +2025,8 @@
   ],
   "totals": {
     "D": 40,
-    "P": 84,
-    "B": 33,
+    "P": 107,
+    "B": 10,
     "R": 4
   }
 });})(globalThis);

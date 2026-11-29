@@ -53,7 +53,7 @@ function build(format=20,now=Date.now()){
  let closed=[tf(),pair()];
  let slots=['number','number','number','algebra','algebra','practice','practice','geometry','geometry','data','data',pick(['number','practice','geometry','data','logic'])];
  if(format===21)slots.push(pick(['number','algebra','practice','geometry','data','logic']));
- for(let g of slots){let q=take([g],'closed');closed.push({...q,format:'single'})}
+ let graphicSlot=slots.indexOf('geometry');for(let i=0;i<slots.length;i++){let g=slots[i],q;if(i===graphicSlot){let ids=E.pool('geometry','closed').filter(id=>id.endsWith('Graphic')&&!seen.has(id));if(ids.length){let id=pick(ids);seen.add(id);q=E.build(id,3)}}if(!q)q=take([g],'closed');closed.push({...q,format:'single'})}
  let slotsOpen=[['number','practice'],['algebra'],['geometry'],['geometry'],['data','practice']];
  let open=slotsOpen.map((groups,i)=>{let q=take(groups,'open'),points=i<(format===20?2:3)?2:3;let ms=milestones[q.id];let first=ms?.[0]||'Poprawny istotny krok prowadzący do rozwiązania (np. '+q.steps[0].label+').';let second=ms?.[1]||'Poprawna metoda i wykonanie większości obliczeń; rozwiązanie niepełne lub błędnie dokończone.';return {...q,points,question:q.question+' Zapisz obliczenia i odpowiedź.',rubric:points===2?['Brak istotnego postępu.',first,'Pełne poprawne rozwiązanie dowolną poprawną metodą.']:['Brak istotnego postępu.',first,second,'Pełne poprawne rozwiązanie dowolną poprawną metodą.']}});
  open.push(proof(3));let tasks=[...shuffled(closed),...shuffled(open.slice(0,-1)),open.at(-1)];
