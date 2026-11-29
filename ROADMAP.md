@@ -23,6 +23,8 @@
 - [x] 1.12.0 — SCRIPTUM 2: cztery działania pisemne na nieujemnych ułamkach dziesiętnych, dokładne dzielenie, CORE i własne przykłady.
 - [x] 1.12.1 — SCRIPTUM 2: integracja z EXAM, TUTOR i kartami pracy.
 - [ ] SCRIPTUM 2: dzielenie z przybliżeniem i test wizualny.
+- [x] 1.13.0 — FRACTIO 2: liczby mieszane, zamiana, porównywanie i cztery działania; siedem umiejętności CORE.
+- [ ] FRACTIO 2: integracja z EXAM, TUTOR i kartami pracy oraz test przeglądarkowy.
 - [ ] Uzupełnienia dydaktyczne i mapowanie wszystkich podpunktów podstawy (priorytety w AUDYT-2.0-2026-11-29.md).
 - [ ] Test przeglądarek, dostępność, druk, aktualizacja offline i niezależna recenzja przed wydaniem 2.0.
 

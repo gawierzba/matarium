@@ -3,6 +3,13 @@
 'use strict';
 const DAY=86400000, KEY='matarium-core-v1', OLD='matarium-fractions-v1';
 const graph={
+ 'mix.improper':{name:"Liczba mieszana na ułamek",group:'Ułamki',url:'fractio2/#trening',choice:'improper',requires:["frac.eq"]},
+ 'mix.mixed':{name:"Ułamek na liczbę mieszaną",group:'Ułamki',url:'fractio2/#trening',choice:'mixed',requires:["mix.improper"]},
+ 'mix.compare':{name:"Porównywanie liczb mieszanych",group:'Ułamki',url:'fractio2/#trening',choice:'compare',requires:["mix.improper","frac.cmp"]},
+ 'mix.add':{name:"Dodawanie liczb mieszanych",group:'Ułamki',url:'fractio2/#trening',choice:'add',requires:["mix.improper","frac.add"]},
+ 'mix.sub':{name:"Odejmowanie liczb mieszanych",group:'Ułamki',url:'fractio2/#trening',choice:'sub',requires:["mix.add"]},
+ 'mix.mul':{name:"Mnożenie liczb mieszanych",group:'Ułamki',url:'fractio2/#trening',choice:'mul',requires:["mix.improper","frac.mul"]},
+ 'mix.div':{name:"Dzielenie liczb mieszanych",group:'Ułamki',url:'fractio2/#trening',choice:'div',requires:["mix.mul","frac.div"]},
  'decscript.add':{name:"Dodawanie ułamków dziesiętnych",group:'Działania pisemne',url:'scriptum2/#trening',choice:'add',requires:["frac.dec","script.add"]},
  'decscript.sub':{name:"Odejmowanie ułamków dziesiętnych",group:'Działania pisemne',url:'scriptum2/#trening',choice:'sub',requires:["frac.dec","script.sub"]},
  'decscript.mul':{name:"Mnożenie ułamków dziesiętnych",group:'Działania pisemne',url:'scriptum2/#trening',choice:'mul',requires:["frac.dec","script.mul"]},

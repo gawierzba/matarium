@@ -159,3 +159,14 @@ Przekrojowo: rozumowanie i argumentacja, podzielność, algebra i geometria. Wł
 Dział IV–VI V: działania pisemne na ułamkach dziesiętnych. Dzielenie dokładne w ograniczonym zakresie, bez dzielenia z przybliżeniem.
 
 Powiązania EXAM/TUTOR/karty pracy: decScriptAdd, decScriptSub, decScriptMul, decScriptDiv (kontrola wyniku liczbowego).
+
+
+### FRACTIO 2 — liczby mieszane
+- Liczba mieszana na ułamek: mix.improper, tests/fractio2.cjs.
+- Ułamek na liczbę mieszaną: mix.mixed, tests/fractio2.cjs.
+- Porównywanie liczb mieszanych: mix.compare, tests/fractio2.cjs.
+- Dodawanie liczb mieszanych: mix.add, tests/fractio2.cjs.
+- Odejmowanie liczb mieszanych: mix.sub, tests/fractio2.cjs.
+- Mnożenie liczb mieszanych: mix.mul, tests/fractio2.cjs.
+- Dzielenie liczb mieszanych: mix.div, tests/fractio2.cjs.
+Dział IV–VI IV–V: zamiana, porównywanie i działania na liczbach mieszanych. Pracownia nie obejmuje wyników ujemnych, które ćwiczy podstawowy moduł ułamków.

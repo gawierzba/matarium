@@ -1,5 +1,9 @@
 # Historia zmian
 
+## 1.13.0 — FRACTIO 2
+- Zamiana liczb mieszanych na ułamki niewłaściwe i odwrotnie, porównywanie, cztery działania na wartościach nieujemnych, pożyczka przy odejmowaniu. Dokładna arytmetyka wymierna, równoważne zapisy odpowiedzi, kontrola wymaganej postaci przy zamianie.
+- Modele całych jednostek i części, własne przykłady, siedem umiejętności CORE, pakiet offline. Brak testu na fizycznym telefonie.
+
 ## 1.12.1 — SCRIPTUM 2, integracja
 - Cztery nowe rodziny EXAM/TUTOR/kart pracy (90 rodzin EXAM). Sprawdzają wynik liczbowy, a nie zapis wszystkich kolumn.
 - Dopuszczono siedmiocyfrowe iloczyny pośrednie dzielenia w polach treningu.
