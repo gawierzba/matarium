@@ -1,5 +1,11 @@
 # Historia zmian
 
+## 1.18.4 — INTEGRATIO 2.3b: praca ręczna
+- 10 osobnych rodzin zadań papierowych: konstrukcje, pomiary, siatki, dane, zadanie autorskie, wyrażenia symboliczne i współrzędne.
+- Nowy tryb kart pracy z filtrem wymagań, osobnym kluczem kryteriów, miejscem na rysunek i diagramami rozwiązań. Odcinek kontrolny 50 mm, druk 100%.
+- Macierz: 10 dodatkowych przypisań częściowych do pracy ręcznej; brak przypisań = 0. Nie oznacza pełnego pokrycia. Bank EXAM i punktacja bez zmian.
+
+
 ## 1.18.3 — INTEGRATIO 2.3, etap graficzno-rachunkowy
 - 23 nowych rodzin w banku, w tym 12 z diagramami SVG. Wszystkie korzystają ze wspólnego rejestru EXAM/TUTOR/WORKSHEETS/SIMULATOR.
 - Jeden rotacyjny slot graficzny w każdym pełnym arkuszu. Zachowano format 20/21, 30 pkt, 125 min.

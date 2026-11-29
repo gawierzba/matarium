@@ -1,6 +1,6 @@
 /* MATARIUM: editorial mapping, not official CKE classification. */
 (function(root){'use strict';root.MatariumCurriculum2027=Object.freeze({
-  "version": "2024.2",
+  "version": "2024.3",
   "examYear": 2027,
   "source": "https://eli.gov.pl/eli/DU/2024/996/ogl",
   "sourceReadable": "https://zpe.gov.pl/podstawa-programowa/szkola-podstawowa/matematyka",
@@ -760,18 +760,24 @@
       "stage": "IV-VI",
       "chapter": "VII",
       "label": "Rysowanie par odcinków",
-      "status": "B",
-      "families": [],
-      "gap": "MENSURA i papier"
+      "status": "P",
+      "families": [
+        "paperSegments"
+      ],
+      "gap": "Zadanie do samodzielnego wykonania na papierze; oceniane ręcznie. Nie jest częścią automatycznie ocenianego banku EXAM.",
+      "manualPractice": true
     },
     {
       "id": "IV-VI.VII.4",
       "stage": "IV-VI",
       "chapter": "VII",
       "label": "Pomiar do milimetra",
-      "status": "B",
-      "families": [],
-      "gap": "Fizyczna linijka"
+      "status": "P",
+      "families": [
+        "paperMeasureLength"
+      ],
+      "gap": "Zadanie do samodzielnego wykonania na papierze; oceniane ręcznie. Nie jest częścią automatycznie ocenianego banku EXAM.",
+      "manualPractice": true
     },
     {
       "id": "IV-VI.VII.5",
@@ -800,18 +806,24 @@
       "stage": "IV-VI",
       "chapter": "VIII",
       "label": "Pomiar do stopnia",
-      "status": "B",
-      "families": [],
-      "gap": "Kątomierz"
+      "status": "P",
+      "families": [
+        "paperMeasureAngle"
+      ],
+      "gap": "Zadanie do samodzielnego wykonania na papierze; oceniane ręcznie. Nie jest częścią automatycznie ocenianego banku EXAM.",
+      "manualPractice": true
     },
     {
       "id": "IV-VI.VIII.3",
       "stage": "IV-VI",
       "chapter": "VIII",
       "label": "Rysowanie kątów",
-      "status": "B",
-      "families": [],
-      "gap": "Kątomierz"
+      "status": "P",
+      "families": [
+        "paperDrawAngle"
+      ],
+      "gap": "Zadanie do samodzielnego wykonania na papierze; oceniane ręcznie. Nie jest częścią automatycznie ocenianego banku EXAM.",
+      "manualPractice": true
     },
     {
       "id": "IV-VI.VIII.4",
@@ -921,9 +933,12 @@
       "stage": "IV-VI",
       "chapter": "IX",
       "label": "Cięciwa, promień, średnica – rysowanie",
-      "status": "B",
-      "families": [],
-      "gap": "Rysunek"
+      "status": "P",
+      "families": [
+        "paperCircle"
+      ],
+      "gap": "Zadanie do samodzielnego wykonania na papierze; oceniane ręcznie. Nie jest częścią automatycznie ocenianego banku EXAM.",
+      "manualPractice": true
     },
     {
       "id": "IV-VI.IX.8",
@@ -976,9 +991,12 @@
       "stage": "IV-VI",
       "chapter": "X",
       "label": "Rysowanie siatki prostopadłościanu",
-      "status": "B",
-      "families": [],
-      "gap": "Zadanie graficzne"
+      "status": "P",
+      "families": [
+        "paperNet"
+      ],
+      "gap": "Zadanie do samodzielnego wykonania na papierze; oceniane ręcznie. Nie jest częścią automatycznie ocenianego banku EXAM.",
+      "manualPractice": true
     },
     {
       "id": "IV-VI.X.5",
@@ -1189,9 +1207,12 @@
       "stage": "IV-VI",
       "chapter": "XIII",
       "label": "Zbieranie i porządkowanie danych",
-      "status": "B",
-      "families": [],
-      "gap": "Samodzielne badanie"
+      "status": "P",
+      "families": [
+        "paperSurvey"
+      ],
+      "gap": "Zadanie do samodzielnego wykonania na papierze; oceniane ręcznie. Nie jest częścią automatycznie ocenianego banku EXAM.",
+      "manualPractice": true
     },
     {
       "id": "IV-VI.XIII.2",
@@ -1286,9 +1307,12 @@
       "stage": "IV-VI",
       "chapter": "XIV",
       "label": "Tworzenie własnych zadań",
-      "status": "B",
-      "families": [],
-      "gap": "Zadanie twórcze"
+      "status": "P",
+      "families": [
+        "paperInvent"
+      ],
+      "gap": "Zadanie do samodzielnego wykonania na papierze; oceniane ręcznie. Nie jest częścią automatycznie ocenianego banku EXAM.",
+      "manualPractice": true
     },
     {
       "id": "VII-VIII.I.1",
@@ -1446,9 +1470,12 @@
       "stage": "VII-VIII",
       "chapter": "III",
       "label": "Rozwiązanie jako wyrażenie",
-      "status": "B",
-      "families": [],
-      "gap": "Symboliczny wynik wieloetapowy"
+      "status": "P",
+      "families": [
+        "paperSymbolic"
+      ],
+      "gap": "Zadanie do samodzielnego wykonania na papierze; oceniane ręcznie. Nie jest częścią automatycznie ocenianego banku EXAM.",
+      "manualPractice": true
     },
     {
       "id": "VII-VIII.IV.1",
@@ -1795,9 +1822,12 @@
       "stage": "VII-VIII",
       "chapter": "X",
       "label": "Rysowanie punktów kratowych",
-      "status": "B",
-      "families": [],
-      "gap": "Samodzielne nanoszenie"
+      "status": "P",
+      "families": [
+        "paperCoordinates"
+      ],
+      "gap": "Zadanie do samodzielnego wykonania na papierze; oceniane ręcznie. Nie jest częścią automatycznie ocenianego banku EXAM.",
+      "manualPractice": true
     },
     {
       "id": "VII-VIII.X.4",
@@ -2025,8 +2055,8 @@
   ],
   "totals": {
     "D": 40,
-    "P": 107,
-    "B": 10,
+    "P": 117,
+    "B": 0,
     "R": 4
   }
 });})(globalThis);

@@ -1,7 +1,7 @@
 /* MATARIUM WORKSHEETS — print-only paper model; never modifies learner profile or exam session. */
 (function(root){
 'use strict';
-const E=root.MatariumExam,S=root.MatariumSimulator,T=root.MatariumTutor,D=root.MatariumDiagnostics,C=root.MatariumCore;
+const E=root.MatariumExam,S=root.MatariumSimulator,T=root.MatariumTutor,D=root.MatariumDiagnostics,C=root.MatariumCore,P=root.MatariumPaper;
 const rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[rand(0,a.length-1)];
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=rand(0,i);[a[i],a[j]]=[a[j],a[i]]}return a}
 const extra={
@@ -20,11 +20,12 @@ function normalize(q,skill,exam=false){let question=q.question.replace(/ Następ
 function buildTask(id,level){return extra[id]?fromExtra(id):normalize(E.build(id,level),families[id])}
 function repairTask(row,i){let q=D.build(row.code,i);return {id:'repair:'+row.code,kind:'practice',skill:row.skill,question:q.text,steps:[{label:'Wynik',answer:q.answer,why:q.why}],diagram:''}}
 function sources(mode,group){let ids=Object.keys(families).filter(id=>mode==='topic'||!E.families[id]?.additional);if(mode==='topic'){if(!groups.includes(group))throw Error('Wybierz dział.');ids=ids.filter(id=>T.topic(families[id])===group)}return ids}
-function build({mode='mixed',group='frac',count=10,format=20,now=Date.now()}={}){
- if(!['mixed','topic','personal','exam'].includes(mode))throw Error('Nieznany rodzaj zestawu.');
+function build({mode='mixed',group='frac',count=10,format=20,requirement='',now=Date.now()}={}){
+ if(!['mixed','topic','personal','exam','paper'].includes(mode))throw Error('Nieznany rodzaj zestawu.');
  let tasks=[],seen=new Set(),description='',personal=false;
  const add=q=>{let k=q.question.trim()+'|'+(q.diagram||'')+'|'+(q.kind==='closed'?q.options.map(o=>E.str(o.v)).sort().join(';'):'');if(seen.has(k))return false;seen.add(k);tasks.push(q);return true};
- if(mode==='exam'){let p=S.build(format,now);tasks=p.tasks.map(q=>normalize(q,q.skill,true));description='Pełny arkusz próbny · '+format+' zadań · 125 minut · 30 punktów';}
+ if(mode==='paper'){if(!P)throw Error('Brak modułu pracy ręcznej. Odśwież stronę.');tasks=P.buildSet(count,requirement);description='Praca ręczna · '+(requirement?P.families[P.ids(requirement)[0]].name:'10 obszarów · rysowanie, pomiary, dane i zapis');}
+ else if(mode==='exam'){let p=S.build(format,now);tasks=p.tasks.map(q=>normalize(q,q.skill,true));description='Pełny arkusz próbny · '+format+' zadań · 125 minut · 30 punktów';}
  else{
  if(![6,10,15,20].includes(count))throw Error('Nieprawidłowa liczba zadań.');
  let ids=sources(mode,group);
@@ -38,7 +39,7 @@ function build({mode='mixed',group='frac',count=10,format=20,now=Date.now()}={})
  }
  return {version:1,id:'W-'+now.toString(36).toUpperCase()+'-'+rand(1000,9999),created:now,mode,description,personal,tasks};
 }
-function solution(q){if(q.kind==='closed'){
+function solution(q){if(q.manual)return {answer:null,steps:q.criteria||q.steps.map(s=>s.why),rubric:[],manual:true,solutionDiagram:q.solutionDiagram||''};if(q.kind==='closed'){
  if(q.format==='tf')return {answer:q.stat.map((s,i)=>(i+1)+'. '+(s.ok?'P':'F')).join('; '),steps:[q.why]};
  if(q.format==='pair')return {answer:q.parts.map((s,i)=>(i+1)+'. '+E.str(s.answer)).join('; '),steps:[q.why]};
  let i=q.options.findIndex(o=>o.ok);return {answer:String.fromCharCode(65+i)+'. '+E.str(q.options[i].v),steps:[q.why]};
@@ -47,6 +48,6 @@ function solution(q){if(q.kind==='closed'){
  let answer=q.kind==='practice'?q.id==='repair:frac-decimal'?String(q.steps[0].answer[0]/q.steps[0].answer[1]).replace('.',','):E.str(q.steps[0].answer):null;
  return {answer,steps,rubric:q.rubric||[]};
 }
-function valid(p){return !!p&&p.version===1&&typeof p.id==='string'&&Number.isFinite(p.created)&&['mixed','topic','personal','exam'].includes(p.mode)&&Array.isArray(p.tasks)&&p.tasks.length>=6&&p.tasks.length<=21&&p.tasks.every(q=>q&&typeof q.question==='string'&&['practice','open','closed'].includes(q.kind)&&(q.kind==='closed'?(q.format==='tf'?Array.isArray(q.stat):q.format==='pair'?Array.isArray(q.parts):Array.isArray(q.options)):Array.isArray(q.steps)))}
+function valid(p){return !!p&&p.version===1&&typeof p.id==='string'&&Number.isFinite(p.created)&&['mixed','topic','personal','exam','paper'].includes(p.mode)&&Array.isArray(p.tasks)&&p.tasks.length>=6&&p.tasks.length<=21&&p.tasks.every(q=>q&&typeof q.question==='string'&&['practice','open','closed'].includes(q.kind)&&(q.kind==='closed'?(q.format==='tf'?Array.isArray(q.stat):q.format==='pair'?Array.isArray(q.parts):Array.isArray(q.options)):Array.isArray(q.steps)))}
 root.MatariumWorksheets=Object.freeze({build,solution,valid,families,groups,sources});
 })(globalThis);
