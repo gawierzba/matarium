@@ -1,5 +1,9 @@
 # Historia zmian
 
+## 1.12.0 — SCRIPTUM 2
+- Dodawanie i odejmowanie z wyrównaniem przecinków i kontrolą liczby dopisanych zer, mnożenie z iloczynami częściowymi i umieszczeniem przecinka, dokładne dzielenie po sprowadzeniu obu liczb do liczb naturalnych.
+- Cztery umiejętności CORE, własne przykłady, trzy poziomy; działanie na dokładnych całkowitych reprezentacjach dziesiętnych. Zakres: nieujemne liczby do 3 miejsc po przecinku, ilorazy dokładne do 6 miejsc. Bez automatycznego zaokrąglania.
+
 ## 1.11.1 — ARGUMENTA: dopracowanie uzasadnień
 - Pytania o pośrednie kroki dowodu oraz odpowiedzi błędne dopasowane do rodzaju zadania. Korekta sformułowań i kolejności prezentacji przesłanek i wniosku.
 

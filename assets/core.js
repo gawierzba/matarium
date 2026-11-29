@@ -3,6 +3,10 @@
 'use strict';
 const DAY=86400000, KEY='matarium-core-v1', OLD='matarium-fractions-v1';
 const graph={
+ 'decscript.add':{name:"Dodawanie ułamków dziesiętnych",group:'Działania pisemne',url:'scriptum2/#trening',choice:'add',requires:["frac.dec","script.add"]},
+ 'decscript.sub':{name:"Odejmowanie ułamków dziesiętnych",group:'Działania pisemne',url:'scriptum2/#trening',choice:'sub',requires:["frac.dec","script.sub"]},
+ 'decscript.mul':{name:"Mnożenie ułamków dziesiętnych",group:'Działania pisemne',url:'scriptum2/#trening',choice:'mul',requires:["frac.dec","script.mul"]},
+ 'decscript.div':{name:"Dzielenie ułamków dziesiętnych",group:'Działania pisemne',url:'scriptum2/#trening',choice:'div',requires:["frac.dec","script.div"]},
  'arg.number':{name:"Dowody liczbowe",group:'Dowodzenie',url:'argumenta/#trening',choice:'number',requires:["logic.div"]},
  'arg.algebra':{name:"Dowody algebraiczne",group:'Dowodzenie',url:'argumenta/#trening',choice:'algebra',requires:["logic.alg"]},
  'arg.geometry':{name:"Dowody geometryczne",group:'Dowodzenie',url:'argumenta/#trening',choice:'geometry',requires:["logic.geo","con.sss"]},

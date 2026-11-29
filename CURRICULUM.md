@@ -149,3 +149,11 @@ Uzupełnienie IV–VI VII–IX: pomiar i rysowanie odcinków/kątów, równoleg�
 | Wykrywanie błędów | arg.error | tests/argumenta.cjs |
 | Kontrprzykłady | arg.counter | tests/argumenta.cjs |
 Przekrojowo: rozumowanie i argumentacja, podzielność, algebra i geometria. Własne dowody porównuje uczeń lub nauczyciel, nie automat. Nie zastępuje otwartych zadań egzaminacyjnych.
+
+
+### SCRIPTUM 2 — rachunek pisemny ułamków dziesiętnych
+- Dodawanie ułamków dziesiętnych: decscript.add, tests/scriptum2.cjs.
+- Odejmowanie ułamków dziesiętnych: decscript.sub, tests/scriptum2.cjs.
+- Mnożenie ułamków dziesiętnych: decscript.mul, tests/scriptum2.cjs.
+- Dzielenie ułamków dziesiętnych: decscript.div, tests/scriptum2.cjs.
+Dział IV–VI V: działania pisemne na ułamkach dziesiętnych. Dzielenie dokładne w ograniczonym zakresie, bez dzielenia z przybliżeniem.
