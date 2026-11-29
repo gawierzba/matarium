@@ -1,5 +1,8 @@
 /* Independent numerical oracles from question data; not a certification of pedagogy. */
 function integrationOracle(q){let z=(q.question.replace(/−/g,'-').replace(/-\s+(?=\d)/g,'-').match(/-?\d+/g)||[]).map(Number),[a,b,c,d]=z,g=(x,y)=>y?g(y,x%y):Math.abs(x);switch(q.id){
+case 'mixImproper':return a*c+b;
+case 'mixMixed':return Math.floor(a/b);
+case 'mixAdd':case 'mixSub':case 'mixMul':case 'mixDiv':{let v=(q.question.match(/\d+/g)||[]).map(Number),[w,n,d,u,m,e]=v,X=w+n/d,Y=u+m/e;return q.id==='mixAdd'?X+Y:q.id==='mixSub'?X-Y:q.id==='mixMul'?X*Y:X/Y}
 case 'scriptAdd':return a+b;
 case 'scriptSub':return a-Math.abs(b);
 case 'scriptMul':return a*b;

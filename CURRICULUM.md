@@ -170,3 +170,5 @@ Powiązania EXAM/TUTOR/karty pracy: decScriptAdd, decScriptSub, decScriptMul, de
 - Mnożenie liczb mieszanych: mix.mul, tests/fractio2.cjs.
 - Dzielenie liczb mieszanych: mix.div, tests/fractio2.cjs.
 Dział IV–VI IV–V: zamiana, porównywanie i działania na liczbach mieszanych. Pracownia nie obejmuje wyników ujemnych, które ćwiczy podstawowy moduł ułamków.
+
+Powiązania EXAM/TUTOR/karty pracy: mixImproper, mixMixed, mixAdd, mixSub, mixMul, mixDiv.

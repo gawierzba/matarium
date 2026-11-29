@@ -1,5 +1,9 @@
 # Historia zmian
 
+## 1.13.1 — FRACTIO 2: integracja i skala modeli
+- Stała szerokość jednostek na podzielonych paskach (cztery kolumny na szerokim ekranie, dwie na telefonie), dostępne etykiety, czytelne oznaczenia skali dużych wartości.
+- Sześć rodzin EXAM/TUTOR/kart pracy (96 łącznie). Porównywanie liczb mieszanych pozostaje w pracowni. Zadania zamiany sprawdzają punkt kontrolny, nie cały zapis.
+
 ## 1.13.0 — FRACTIO 2
 - Zamiana liczb mieszanych na ułamki niewłaściwe i odwrotnie, porównywanie, cztery działania na wartościach nieujemnych, pożyczka przy odejmowaniu. Dokładna arytmetyka wymierna, równoważne zapisy odpowiedzi, kontrola wymaganej postaci przy zamianie.
 - Modele całych jednostek i części, własne przykłady, siedem umiejętności CORE, pakiet offline. Brak testu na fizycznym telefonie.

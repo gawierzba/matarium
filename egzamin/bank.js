@@ -12,6 +12,18 @@ const closed=(question,answer,wrong,why,skill=null)=>({question,answer,wrong,why
 const open=(question,steps,diagram='',proof='')=>({question,steps,diagram,proof,kind:'open',points:steps.length});
 const romanNum=n=>[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].map(([v,t])=>{let k=Math.floor(n/v);n%=v;return t.repeat(k)}).join('');
 const families={
+ ...(function families(rand,closed){
+ let F={},fmt=(w,a,d)=>w+" "+a+"/"+d;
+ for(let k of ["improper","mixed","add","sub","mul","div"]){let id="mix"+k[0].toUpperCase()+k.slice(1),skill="mix."+k;F[id]={name:"FRACTIO 2 — "+({improper:"ułamek niewłaściwy",mixed:"liczba mieszana",add:"dodawanie",sub:"odejmowanie",mul:"mnożenie",div:"dzielenie"}[k]),kind:"closed",skill,make(l){
+ let d=rand(2,l===1?6:10),e=rand(2,l===1?6:10),w=rand(1,4),v=rand(1,4),a=rand(1,d-1),b=rand(1,e-1),x=w*d+a,y=v*e+b,question,n,why;
+ if(k==="improper"){question="Zamień "+fmt(w,a,d)+" na ułamek niewłaściwy o mianowniku "+d+". Podaj jego licznik.";n=x;why=w+" × "+d+" + "+a+" = "+x+"."}
+ else if(k==="mixed"){question="Wydziel całości z ułamka "+x+"/"+d+". Podaj część całkowitą liczby mieszanej.";n=w;why=x+" : "+d+" = "+w+" (reszta "+a+")."}
+ else{if(k==="sub"&&x*e<y*d){[w,v]=[v,w];[a,b]=[b,a];[d,e]=[e,d];[x,y]=[y,x]}let op={add:"+",sub:"−",mul:"×",div:":"}[k];question="Oblicz "+fmt(w,a,d)+" "+op+" "+fmt(v,b,e)+". Zaznacz dokładny wynik.";let num=k==="add"?x*e+y*d:k==="sub"?x*e-y*d:k==="mul"?x*y:x*e,den=k==="add"||k==="sub"||k==="mul"?d*e:d*y;n=[num,den];why="Po zamianie na ułamki niewłaściwe: "+x+"/"+d+" "+op+" "+y+"/"+e+" = "+num+"/"+den+".";return closed(question,n,[[[num+1,den],"Sprawdź licznik wyniku."],[[num+den,den],"Sprawdź liczbę całości."],[[num+2*den,den],"Sprawdź zamianę i rachunek."]],why,skill)}
+ return closed(question,n,[[n+1,"Sprawdź wydzielanie całości."],[n+2,"Sprawdź zamianę na ułamek niewłaściwy."],[n+3,"Sprawdź rachunek."]],why,skill)
+ }}}
+ return F
+})(rand,closed),
+
  ...(function family(rand,closed){
  const F={},fmt=(n,s)=>{let t=String(n).padStart(s+1,"0");return t.slice(0,-s)+","+t.slice(-s)};
  const name={add:"dodawanie",sub:"odejmowanie",mul:"mnożenie",div:"dzielenie"};

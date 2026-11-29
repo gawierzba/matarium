@@ -19,7 +19,7 @@ function calc(k,a,b){let [x,d]=improper(a),[y,e]=improper(b),n,q,steps=[];
 }
 function check(q,v){if(q.k==="compare")return {valid:["<","=",">"].includes(v),ok:v===q.answer,why:"Porównujemy iloczyny krzyżowe: "+q.cross.join(" oraz ")+". Poprawny znak: "+q.answer+"."};
  let p=parse(v);if(!p)return {valid:false,ok:false,why:"Wpisz liczbę całkowitą, ułamek a/b lub liczbę mieszaną w formacie 2 1/3."};let [n,d]=q.answer;let equal=BigInt(p.pair[0])*BigInt(d)===BigInt(n)*BigInt(p.pair[1]);let form=true;
- if(q.k==="improper")form=p.form==="fraction";
+ if(q.k==="improper")form=p.form==="fraction"&&p.pair[0]>=p.pair[1];
  if(q.k==="mixed"){let m=mixed(n,d);form=m.w===0?p.form==="fraction":m.n===0?p.form==="integer":p.form==="mixed"}
  return {valid:true,ok:equal&&form,why:!equal?"Wartość nie jest poprawna. "+q.why:!form?"Wartość jest poprawna, ale nie ma wymaganej postaci. "+q.why:"Poprawna wartość i postać. "+q.why}
 }

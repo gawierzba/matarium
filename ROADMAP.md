@@ -24,7 +24,8 @@
 - [x] 1.12.1 — SCRIPTUM 2: integracja z EXAM, TUTOR i kartami pracy.
 - [ ] SCRIPTUM 2: dzielenie z przybliżeniem i test wizualny.
 - [x] 1.13.0 — FRACTIO 2: liczby mieszane, zamiana, porównywanie i cztery działania; siedem umiejętności CORE.
-- [ ] FRACTIO 2: integracja z EXAM, TUTOR i kartami pracy oraz test przeglądarkowy.
+- [x] 1.13.1 — FRACTIO 2: integracja sześciu rodzin, korekta skali modeli.
+- [ ] FRACTIO 2: test przeglądarkowy, zadania porównawcze w EXAM.
 - [ ] Uzupełnienia dydaktyczne i mapowanie wszystkich podpunktów podstawy (priorytety w AUDYT-2.0-2026-11-29.md).
 - [ ] Test przeglądarek, dostępność, druk, aktualizacja offline i niezależna recenzja przed wydaniem 2.0.
 
