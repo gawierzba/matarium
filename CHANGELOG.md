@@ -1,5 +1,12 @@
 # Historia zmian
 
+## 1.18.7 — SCRIPTUM 2: czytelny zapis pisemny
+- Pięć przykładów czterech działań generowanych przez silnik, nie ręczne tabele.
+- Przecinek między kolumnami bez przerw w kreskach; ukryte zerowe przeniesienia, odrębne ustalenie przecinka w iloczynie.
+- Dzielenie: po dopisaniu cyfry zachowana jedna linia reszty, bez powielenia; poprawione opisy.
+- Regresja obliczeń i widoku wszystkich czterech działań oraz dodatkowa kontrola silnika FRACTIO 2.
+
+
 ## 1.18.6 — INTEGRATIO 2.5 / audyt
 - Naprawiono składnię testu regresji i niezależną kontrolę rozkładu liczby na czynniki pierwsze.
 - Rozszerzenie losowania bez zwracania wyłączone z podstawowych arkuszy; pozostaje dostępne do ćwiczeń tematycznych.

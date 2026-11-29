@@ -28,7 +28,7 @@ function build(k,aa,bb){
   for(let j=0;j<String(B).length;j++){let at=stages.length,m=digit(B,j),c=row("Przeniesienia","",false,null,at),z=row("Iloczyn częściowy "+(j+1),"",j===0,null,at),carry=0;for(let i=0;i<j;i++)rows[z].cells[width-1-i]="0";
    for(let i=0;i<String(A).length;i++){let u=digit(A,i),t=u*m+carry,d=t%10,n=Math.floor(t/10),col=width-1-i-j;let fs=[field("Cyfra iloczynu",d,z,col)];if(i<String(A).length-1)fs.push(field("Przeniesienie",n,c,col-1));else if(n)fs.push(field("Ostatnia cyfra przeniesienia",n,z,col-1));step("Iloczyn częściowy "+(j+1)+" — kolumna "+(i+1),"Pomnóż "+u+" przez "+m+" i dodaj przeniesienie "+carry+".",u+" × "+m+" + "+carry+" = "+t+".",fs,col);carry=n}partials.push(A*m*pow(j))}
   if(partials.length>1){let at=stages.length,c=row("Przeniesienia sumy","",false,null,at);partials.forEach((v,j)=>{let r=row("Składnik sumy "+(j+1),j===partials.length-1?"+":"",false,null,at);put(r,v)});let z=row("Iloczyn całkowity","",true,null,at);sum(partials,z,c,String(answer).length)}
-  let z=row("Wynik z przecinkiem","",true,null,stages.length+1);
+  let z=row("Wynik z przecinkiem","",false,null,stages.length+1);
   step("Wstaw przecinek","Pierwszy czynnik ma "+a.s+" miejsc po przecinku, drugi "+b.s+". Dodaj te liczby.","Odliczamy "+answerScale+" miejsc od prawej. W razie potrzeby dopisujemy zera z lewej strony.",[field("Liczba cyfr po przecinku",answerScale)],-1,{final:z})
  }else{
   let rem=A%B,extra=0;while(rem&&extra<6){rem=(rem*10)%B;extra++}if(rem)throw Error("To dzielenie nie kończy się dokładnym wynikiem z najwyżej sześcioma miejscami po przecinku. W tej pracowni ćwiczymy tylko takie ilorazy.");
@@ -56,5 +56,20 @@ function make(k,l=1,rng=Math.random){const R=(a,b)=>a+Math.floor(rng()*(b-a+1));
  else{let x=R(1,l===1?99:l===2?999:9999),y=R(1,l===1?99:l===2?99:999);a=format(x,sa);b=format(y,sb);if(k==="sub"&&x*pow(sb)<y*pow(sa))[a,b]=[b,a]}
  return build(k,a,b)
 }
-root.MatariumScriptum2=Object.freeze({names,symbols,parse,format,build,make,apply})
+// Shared view for demonstrations and exercises; preserve original field indices.
+function displayRows(m,index=m.stages.length){
+ let done=index>=m.stages.length,st=m.stages[index],visible=m.rows.map((r,ri)=>({...r,ri,cells:[...r.cells]})).filter(r=>done||r.at<=index);
+ const annotation=r=>/^(Przeniesienia|Pożyczki)/.test(r.label);
+ for(let r of visible)if(annotation(r))r.cells=r.cells.map(v=>v==='0'?'':v);
+ visible=visible.filter(r=>!annotation(r)||r.cells.some(Boolean)||(!done&&st.fields.some(f=>f.r===r.ri)));
+ if(m.k==='mul'&&String(m.B).length===1){
+  let c=visible.find(r=>r.label==='Przeniesienia');if(c){visible=visible.filter(r=>r!==c);visible.unshift(c)}
+  let p=visible.find(r=>/^Iloczyn częściowy/.test(r.label));if(p){p.label='Iloczyn bez przecinka';p.lineRange=[m.width-Math.max(String(m.A).length,String(m.B).length,String(m.answer).length),m.width-1]}
+ }
+ if(m.k==='div')for(let i=1;i<visible.length;i++){let r=visible[i],prev=visible[i-1];if(r.label==='Po dopisaniu cyfry'&&prev.label==='Reszta'&&r.cells.some(Boolean)){r.line=true;r.lineRange=prev.lineRange;visible.splice(i-1,1);i--}}
+ if(done&&m.k==='sub'){let r=visible.find(r=>r.label==='Wynik');if(r){let limit=r.comma===null?m.width-1:r.comma-1;for(let i=0;i<limit&&r.cells[i]==='0';i++)r.cells[i]=''}}
+ return visible;
+}
+function example(k,a,b){let m=build(k,a,b);m.stages.forEach((s,i)=>apply(m,i,s.fields.map(f=>f.value)));return m}
+root.MatariumScriptum2=Object.freeze({names,symbols,parse,format,build,make,apply,displayRows,example})
 })(globalThis);
