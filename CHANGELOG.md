@@ -1,5 +1,8 @@
 # Historia zmian
 
+## 1.14.1 — POLYNOMIA 2: dodatkowa kontrola wymierna
+- Akceptacja dokładnych zer zapisanych dziesiętnie i ułamkowo. Niezależne testy sum, iloczynów i rozwijania nawiasów na wymiernych podstawieniach. Korekta zapisu ujemnego współczynnika także w starszej algebrze liniowej.
+
 ## 1.14.0 — POLYNOMIA 2
 - Dokładny rachunek wymierny BigInt w wielomianach z czterema zmiennymi, redukcja, mnożenie, wartości i równoważność; osobna pracownia, sześć umiejętności CORE.
 - Zapis dziesiętny lub ułamkowy, dzielenie tylko przez stałe, kontrola zredukowanej postaci. Ograniczony stopień i rozmiar wyrażeń. Testy obliczeniowe, bez testu na fizycznym telefonie.
