@@ -3,6 +3,13 @@
 'use strict';
 const DAY=86400000, KEY='matarium-core-v1', OLD='matarium-fractions-v1';
 const graph={
+ 'prac.clock':{name:"Zegar i upływ czasu",group:'Matematyka praktyczna',url:'practica/#trening',choice:'clock',requires:["unit.time"]},
+ 'prac.calendar':{name:"Kalendarz i daty",group:'Matematyka praktyczna',url:'practica/#trening',choice:'calendar',requires:["num.int"]},
+ 'prac.temperature':{name:"Temperatura i liczby ujemne",group:'Matematyka praktyczna',url:'practica/#trening',choice:'temperature',requires:["num.int"]},
+ 'prac.shopping':{name:"Zakupy i pieniądze",group:'Matematyka praktyczna',url:'practica/#trening',choice:'shopping',requires:["percent.change","frac.dec"]},
+ 'prac.estimate':{name:"Zaokrąglanie i szacowanie",group:'Matematyka praktyczna',url:'practica/#trening',choice:'estimate',requires:["num.order"]},
+ 'prac.travel':{name:"Droga, prędkość i czas",group:'Matematyka praktyczna',url:'practica/#trening',choice:'travel',requires:["unit.time","unit.speed"]},
+ 'prac.recipe':{name:"Przepisy i proporcje",group:'Matematyka praktyczna',url:'practica/#trening',choice:'recipe',requires:["ratio.base"]},
  's2.recognize':{name:"Rozpoznawanie brył",group:'Geometria',url:'solids2/#trening',choice:'recognize',requires:["geo.solid"]},
  's2.prism':{name:"Graniastosłupy wielokątne",group:'Geometria',url:'solids2/#trening',choice:'prism',requires:["geo.solid","geo.quad"]},
  's2.pyramid':{name:"Ostrosłupy z przesuniętym wierzchołkiem",group:'Geometria',url:'solids2/#trening',choice:'pyramid',requires:["geo.pyramid"]},

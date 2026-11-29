@@ -1,5 +1,12 @@
 # Historia zmian
 
+## 1.7.0 — PRACTICA
+- Interaktywny zegar analogowy, kalendarz gregoriański 1900–2099, oś temperatur, koszyk z rabatem i resztą, porównywarka cen jednostkowych, szacowanie, podróż z postojem i skalowanie przepisów.
+- Kwoty w całkowitych groszach; rabat od całego koszyka zaokrąglany do grosza; daty w UTC bez wpływu lokalnej strefy; model podróży bez DST i ruchu drogowego.
+- Siedem nowych umiejętności CORE, trening zamknięty na trzech poziomach z podpowiedziami.
+- 12889 kontroli obliczeń i 4200 kontroli struktury losowanych zadań; bez pełnego testu przeglądarek.
+- Nawigacja, strona główna, PWA i macierz zakresu.
+
 ## 1.6.0 — SOLIDS 2
 - Osobna pracownia z modelem Canvas 3D bez WebGL: walec, stożek, kula, prosty graniastosłup i ostrosłup o foremnej podstawie z regulowanym przesunięciem wierzchołka.
 - Analityczne pola i objętości, przekroje równoległe i wykres pola przekroju; rozwinięcia walca i stożka z animacją odsłaniania (nie symulacja zginania), wyjaśnienie braku dokładnej siatki kuli.

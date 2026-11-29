@@ -22,3 +22,10 @@ Nie jest to kompletna macierz wymagań CKE. Wymaga porównania z dokumentami źr
 | Bryły obrotowe — rozszerzenie | solids2/#modele | s2.round | tests/solids2.cjs |
 | Siatki brył obrotowych — rozszerzenie | solids2/#siatki | s2.net | tests/solids2.cjs |
 | Przekroje brył — rozszerzenie | solids2/#przekroje | s2.section | tests/solids2.cjs |
+| Zegar i upływ czasu | practica/#czas | prac.clock | tests/practica.cjs |
+| Kalendarz i daty | practica/#czas | prac.calendar | tests/practica.cjs |
+| Temperatura i liczby ujemne | practica/#temperatura | prac.temperature | tests/practica.cjs |
+| Zakupy i pieniądze | practica/#zakupy | prac.shopping | tests/practica.cjs |
+| Zaokrąglanie i szacowanie | practica/#szacowanie | prac.estimate | tests/practica.cjs |
+| Droga, prędkość i czas | practica/#podroze | prac.travel | tests/practica.cjs |
+| Przepisy i proporcje | practica/#przepisy | prac.recipe | tests/practica.cjs |
