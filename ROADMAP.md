@@ -9,7 +9,8 @@
 - [ ] SOLIDS 2: test na rzeczywistych urządzeniach, rozbudowa dowolnych podstaw i integracja EXAM/TUTOR/kart pracy; rozszerzenia nie są obowiązkowym zakresem egzaminacyjnym.
 - [x] 1.7.0 — PRACTICA: zegar, kalendarz, temperatura, zakupy, ceny jednostkowe, szacowanie, podróże i przepisy; siedem umiejętności CORE.
 - [ ] PRACTICA: pełny test przeglądarkowy, zadania otwarte i integracja EXAM/TUTOR/kart pracy.
-- [ ] Wykresy, nierówności, kombinatoryka.
+- [x] 1.8.0 — ANALYTICA: wykresy tworzone przez ucznia, interpretacja danych, nierówności, punkty kratowe, drzewa i zliczanie z warunkami; sześć umiejętności CORE.
+- [ ] ANALYTICA: test przeglądarkowy, zadania otwarte i integracja EXAM/TUTOR/kart pracy.
 - [ ] Macierz wymagań, audyt dydaktyczny i techniczny przed wydaniem 2.0.
 
 Priorytety i ograniczenia: raport audytu. Nowa podstawa i wymagania egzaminacyjne rocznikami rozdzielone.

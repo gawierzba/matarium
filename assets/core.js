@@ -3,6 +3,12 @@
 'use strict';
 const DAY=86400000, KEY='matarium-core-v1', OLD='matarium-fractions-v1';
 const graph={
+ 'ana.chart':{name:"Tworzenie wykresów",group:'Dane i losowość',url:'analytica/#trening',choice:'chart',requires:["stats.chart"]},
+ 'ana.read':{name:"Interpretacja wykresów liniowych",group:'Dane i losowość',url:'analytica/#trening',choice:'read',requires:["stats.chart","num.int"]},
+ 'ana.inequality':{name:"Nierówności na osi liczbowej",group:'Dane i losowość',url:'analytica/#trening',choice:'inequality',requires:["num.int"]},
+ 'ana.lattice':{name:"Punkty kratowe na odcinku",group:'Dane i losowość',url:'analytica/#trening',choice:'lattice',requires:["coord.base"]},
+ 'ana.tree':{name:"Drzewa możliwości",group:'Dane i losowość',url:'analytica/#trening',choice:'tree',requires:["prob.count"]},
+ 'ana.count':{name:"Zliczanie z warunkami",group:'Dane i losowość',url:'analytica/#trening',choice:'count',requires:["ana.tree"]},
  'prac.clock':{name:"Zegar i upływ czasu",group:'Matematyka praktyczna',url:'practica/#trening',choice:'clock',requires:["unit.time"]},
  'prac.calendar':{name:"Kalendarz i daty",group:'Matematyka praktyczna',url:'practica/#trening',choice:'calendar',requires:["num.int"]},
  'prac.temperature':{name:"Temperatura i liczby ujemne",group:'Matematyka praktyczna',url:'practica/#trening',choice:'temperature',requires:["num.int"]},

@@ -29,3 +29,9 @@ Nie jest to kompletna macierz wymagań CKE. Wymaga porównania z dokumentami źr
 | Zaokrąglanie i szacowanie | practica/#szacowanie | prac.estimate | tests/practica.cjs |
 | Droga, prędkość i czas | practica/#podroze | prac.travel | tests/practica.cjs |
 | Przepisy i proporcje | practica/#przepisy | prac.recipe | tests/practica.cjs |
+| Tworzenie wykresów | analytica/#wykresy | ana.chart | tests/analytica.cjs |
+| Interpretacja wykresów liniowych | analytica/#wykresy | ana.read | tests/analytica.cjs |
+| Nierówności na osi liczbowej | analytica/#nierownosci | ana.inequality | tests/analytica.cjs |
+| Punkty kratowe na odcinku | analytica/#kratowe | ana.lattice | tests/analytica.cjs |
+| Drzewa możliwości | analytica/#drzewa | ana.tree | tests/analytica.cjs |
+| Zliczanie z warunkami | analytica/#drzewa | ana.count | tests/analytica.cjs |

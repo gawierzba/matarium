@@ -1,5 +1,11 @@
 # Historia zmian
 
+## 1.8.0 — ANALYTICA
+- Własne dane, wykres liniowy i słupkowy, odczyt i interpretacja danych; samodzielne budowanie wykresu w treningu.
+- Oś nierówności z otwartym i zamkniętym końcem, punkty kratowe na odcinku, drzewa dwu- i trzyetapowe z ograniczeniami i pełną listą ciągów.
+- Sześć umiejętności CORE, wspólna nawigacja, pakiet offline, macierz zakresu.
+- 3133 kontroli matematycznych (nierówności, niezależne przeszukiwanie punktów kratowych, niezależne zliczanie ciągów) i 3600 kontroli generatora. Nie wykonano pełnych testów przeglądarkowych.
+
 ## 1.7.0 — PRACTICA
 - Interaktywny zegar analogowy, kalendarz gregoriański 1900–2099, oś temperatur, koszyk z rabatem i resztą, porównywarka cen jednostkowych, szacowanie, podróż z postojem i skalowanie przepisów.
 - Kwoty w całkowitych groszach; rabat od całego koszyka zaokrąglany do grosza; daty w UTC bez wpływu lokalnej strefy; model podróży bez DST i ruchu drogowego.
