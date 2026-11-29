@@ -1,5 +1,9 @@
 # Historia zmian
 
+## 1.15.0 — STATISTICA 2
+- Diagramy kołowe i ich samodzielna konstrukcja, tworzenie wykresów liniowych, porównywanie dwóch serii na wspólnej skali, średnia po połączeniu grup, analiza skróconej osi słupków.
+- Sześć umiejętności CORE, własne dane, pakiet offline. Testy geometrii wycinków i obliczeń; bez testu rzeczywistej przeglądarki.
+
 ## 1.14.2 — POLYNOMIA 2: oznaczenie wydania w stopce
 - Ujednolicono oznaczenie wersji nowej pracowni; sprawdzono symulowany przebieg porównania, odrzucenia dzielenia przez zero i zapisu wyniku CORE.
 

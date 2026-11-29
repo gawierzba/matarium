@@ -3,6 +3,12 @@
 'use strict';
 const DAY=86400000, KEY='matarium-core-v1', OLD='matarium-fractions-v1';
 const graph={
+ 'st2.pie':{name:"Tworzenie diagramów kołowych",group:'Dane i losowość',url:'statistica2/#trening',choice:'pie',requires:["stats.chart","percent.base"]},
+ 'st2.share':{name:"Odczytywanie diagramów kołowych",group:'Dane i losowość',url:'statistica2/#trening',choice:'share',requires:["st2.pie"]},
+ 'st2.line':{name:"Tworzenie wykresów liniowych",group:'Dane i losowość',url:'statistica2/#trening',choice:'line',requires:["ana.chart","ana.read"]},
+ 'st2.mean':{name:"Średnia po połączeniu grup",group:'Dane i losowość',url:'statistica2/#trening',choice:'mean',requires:["stats.base"]},
+ 'st2.compare':{name:"Porównywanie zestawów danych",group:'Dane i losowość',url:'statistica2/#trening',choice:'compare',requires:["stats.base","stats.chart"]},
+ 'st2.scale':{name:"Rozpoznawanie mylących wykresów",group:'Dane i losowość',url:'statistica2/#trening',choice:'scale',requires:["stats.chart"]},
  'ratpoly.mono':{name:"Jednomiany ze współczynnikami wymiernymi",group:'Algebra',url:'polynomia2/#trening',choice:'mono',requires:["poly.mono","frac.add","frac.mul"]},
  'ratpoly.reduce':{name:"Redukcja współczynników ułamkowych",group:'Algebra',url:'polynomia2/#trening',choice:'reduce',requires:["poly.reduce","frac.add","frac.mul"]},
  'ratpoly.distribute':{name:"Usuwanie nawiasów",group:'Algebra',url:'polynomia2/#trening',choice:'distribute',requires:["poly.distribute","frac.add","frac.mul"]},

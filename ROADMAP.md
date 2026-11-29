@@ -28,6 +28,8 @@
 - [ ] FRACTIO 2: test przeglądarkowy, zadania porównawcze w EXAM.
 - [x] 1.14.0 — POLYNOMIA 2: współczynniki wymierne i sześć umiejętności CORE.
 - [ ] POLYNOMIA 2: integracja z EXAM, TUTOR i kartami pracy oraz test przeglądarkowy.
+- [x] 1.15.0 — STATISTICA 2: diagramy, wykresy liniowe, średnie grup, porównywanie, skala osi.
+- [ ] STATISTICA 2: test przeglądarkowy i integracja ćwiczeń z bankiem.
 - [ ] Uzupełnienia dydaktyczne i mapowanie wszystkich podpunktów podstawy (priorytety w AUDYT-2.0-2026-11-29.md).
 - [ ] Test przeglądarek, dostępność, druk, aktualizacja offline i niezależna recenzja przed wydaniem 2.0.
 

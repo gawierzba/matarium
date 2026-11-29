@@ -182,3 +182,13 @@ Powiązania EXAM/TUTOR/karty pracy: mixImproper, mixMixed, mixAdd, mixSub, mixMu
 - Wartość wyrażenia wymiernego: ratpoly.evaluate, tests/polynomia2.cjs.
 - Sprawdzanie równości: ratpoly.verify, tests/polynomia2.cjs.
 Dział VII–VIII III–IV: wyrażenia algebraiczne, redukcja, działania na sumach i wartości. Stopnie wyższe niż potrzebne w podstawie dostępne w laboratorium własnym.
+
+
+### STATISTICA 2 — dane i wykresy
+- Tworzenie diagramów kołowych: st2.pie, tests/statistica2.cjs.
+- Odczytywanie diagramów kołowych: st2.share, tests/statistica2.cjs.
+- Tworzenie wykresów liniowych: st2.line, tests/statistica2.cjs.
+- Średnia po połączeniu grup: st2.mean, tests/statistica2.cjs.
+- Porównywanie zestawów danych: st2.compare, tests/statistica2.cjs.
+- Rozpoznawanie mylących wykresów: st2.scale, tests/statistica2.cjs.
+Dział IV–VI XIII, VII–VIII XIII: odczyt, interpretacja i prezentacja danych, średnia arytmetyczna. Średnia po połączeniu grup i krytyczna analiza osi jako zastosowania tych umiejętności.
