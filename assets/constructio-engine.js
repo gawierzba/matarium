@@ -10,7 +10,7 @@ function bisector(angle,r){if(!(angle>0&&angle<180&&r>0))return null;let O=[0,0]
 function sss(c,b,a){let A=[0,0],B=[c,0],p=circles(A,B,b,a);return p?{A,B,C:p[0],D:p[1],a,b,c}:null}
 function sas(a,b,angle){return [[0,0],[a,0],[b*Math.cos(rad(angle)),b*Math.sin(rad(angle))]]}
 function ssa(){let A=[0,0],B=[10,0],angle=30,r=6,u=10*Math.cos(rad(angle)),v=Math.sqrt(r*r-100*Math.sin(rad(angle))**2);return [u-v,u+v].map(t=>[A,B,[t*Math.cos(rad(angle)),t*Math.sin(rad(angle))]])}
-function make(k,l=1,rng=Math.random){
+function make(k,l=1,rng=Math.random,includeExtra=false){
 if(!names[k]||![1,2,3].includes(l))throw Error("Nieznany temat lub poziom.");
 const r=(a,b)=>a+Math.floor(rng()*(b-a+1)),pick=a=>a[r(0,a.length-1)],a=r(3,10),b=r(3,10),n=r(2,8);
 let q=(text,answer,options,why,hint)=>{let o=[...new Set(options)];if(!o.includes(answer))throw Error("Brak odpowiedzi");for(let i=o.length-1;i>0;i--){let j=r(0,i);[o[i],o[j]]=[o[j],o[i]]}return {k,l,text,answer,options:o,why,hint}};
@@ -42,7 +42,7 @@ let cases=[
 ["P i Q są różnymi punktami przecięcia jednakowych okręgów o środkach A i B. Dlaczego prosta PQ jest symetralną AB?","PA=PB i QA=QB",["PA=PB i QA=QB","PA=QA bez innych danych","PQ=AB zawsze","Bo okręgi mają równe pola"],"P i Q należą do zbioru punktów równoodległych od A i B; dwa różne punkty wyznaczają symetralną.","Zastosuj twierdzenie odwrotne o symetralnej."],
 ["OA = OB, PA = PB, O ≠ P. Punkt P leży wewnątrz kąta AOB. Dlaczego OP jest dwusieczną?","Trójkąty OAP i OBP są przystające (BBB)",["Trójkąty OAP i OBP są przystające (BBB)","Ponieważ OA jest równoległe do OB","Ponieważ kąty A i B są proste","Ponieważ OP jest zawsze równe AB"],"OA=OB, PA=PB oraz wspólny OP. Z BBB wynika równość kątów AOP i POB.","Wskaż trzy pary równych boków."],
 ["W trójkątach ABC i DEF zachodzi AB=DE, AC=DF, ∠BAC=∠EDF. Co wynika?","BC=EF na mocy BKB",["BC=EF na mocy BKB","BC=EF na mocy BBB bez trzeciego boku","Tylko pola są równe, boki nie muszą","Nie da się wywnioskować niczego"],"Znane kąty leżą między równymi bokami. Z BKB wynika przystawanie i równość odpowiednich pozostałych boków.","Zwróć uwagę na położenie kąta."]];
-let z=pick(l===1?cases.slice(0,2):l===2?cases.slice(0,3):cases);return q(...z)
+let z=pick(includeExtra?(l===1?cases.slice(0,2):l===2?cases.slice(0,3):cases):(l===1?[cases[0]]:[cases[0],cases[3]]));return q(...z)
 }
 root.MatariumConstructio=Object.freeze({names,d,mid,triangle,circles,perpendicular,bisector,sss,sas,ssa,make});
 })(globalThis);

@@ -27,7 +27,7 @@ const graph={
  'con.perp':{additional:true,name:"Symetralna odcinka",group:'Geometria',url:'constructio/#trening',choice:'perp',requires:["geo.angles"]},
  'con.bisect':{additional:true,name:"Dwusieczna kąta",group:'Geometria',url:'constructio/#trening',choice:'bisect',requires:["geo.angles"]},
  'con.build':{additional:true,name:"Konstrukcje geometryczne",group:'Geometria',url:'constructio/#trening',choice:'build',requires:["con.triangle","con.perp","con.bisect"]},
- 'con.proof':{name:"Uzasadnienia geometryczne",group:'Geometria',url:'constructio/#trening',choice:'proof',requires:["con.sss","con.perp","con.bisect"]},
+ 'con.proof':{name:"Uzasadnienia geometryczne",group:'Geometria',url:'constructio/#trening',choice:'proof',requires:["con.sss"]},
  'poly.mono':{name:"Jednomiany",group:'Algebra',url:'polynomia/#trening',choice:'mono',requires:["alg.expr"]},
  'poly.reduce':{name:"Redukcja wyrazów podobnych",group:'Algebra',url:'polynomia/#trening',choice:'reduce',requires:["poly.mono"]},
  'poly.distribute':{name:"Usuwanie nawiasów",group:'Algebra',url:'polynomia/#trening',choice:'distribute',requires:["poly.reduce"]},
