@@ -1,5 +1,11 @@
 # Historia zmian
 
+## 1.18.2 — INTEGRATIO 2.2
+- Macierz 161 punktów podstawy 2024 (98 IV–VI, 63 VII–VIII); 4 z działu XV osobno.
+- Publiczna strona zakresu, filtry klas, statusów i wyszukiwanie, link ze strony głównej, pakiet offline.
+- Statusy oznaczają dowody przypisania w banku, nie pełne pokrycie ani opanowanie ucznia. Bez zmiany generatorów.
+
+
 ## 1.18.1 — INTEGRATIO 2.1
 - 10 nowych wieloetapowych zadań otwartych: podzielność, rabaty, ułamki, równania, wzory, geometria przestrzenna, opakowania, okręgi, zliczanie i średnia.
 - 5 nowych pełnych dowodów, łącznie 8 schematów dowodzenia w symulatorze; karty ARGUMENTA z dowodami i kontrprzykładami.

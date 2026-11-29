@@ -255,3 +255,7 @@ Poniżej przegląd wszystkich 29 działów dla egzaminu 2027, nie certyfikat pok
 | VII–VIII XIII | Dane i statystyka | Statystyka, ANALYTICA, STATISTICA 2 | Diagramy już są; różnorodne dane, zadania graficzne do druku, samodzielne zbieranie. |
 | VII–VIII XIV | Długość okręgu i pole koła | Geometria | Zadania odwrotne z długości okręgu, pełny zakres danych i jednostek. |
 | VII–VIII XV | Symetrie | Współrzędne, CONSTRUCTIO | Dopuszczone po egzaminie. Osie symetrii z IV–VI IX pozostają wymaganiem podstawowym. |
+
+## INTEGRATIO 2.2 — szczegółowa macierz 2027
+
+Dane: `assets/curriculum-2027.js`, widok `zakres/`. 161 punktów: {"D":40,"P":84,"B":33,"R":4}. D = bezpośrednie przykłady (nie komplet), P = częściowe, B = brak zweryfikowanego przypisania w banku, R = dział XV do realizacji po egzaminie. Podstawę przyjęto wg Dz.U. 2024 poz. 996. Pozycje B mogą być dostępne w pracowniach. Przegląd redakcyjny, nie certyfikat.
