@@ -3,6 +3,12 @@
 'use strict';
 const DAY=86400000, KEY='matarium-core-v1', OLD='matarium-fractions-v1';
 const graph={
+ 'arg.number':{name:"Dowody liczbowe",group:'Dowodzenie',url:'argumenta/#trening',choice:'number',requires:["logic.div"]},
+ 'arg.algebra':{name:"Dowody algebraiczne",group:'Dowodzenie',url:'argumenta/#trening',choice:'algebra',requires:["logic.alg"]},
+ 'arg.geometry':{name:"Dowody geometryczne",group:'Dowodzenie',url:'argumenta/#trening',choice:'geometry',requires:["logic.geo","con.sss"]},
+ 'arg.reason':{name:"Uzasadnianie kroków",group:'Dowodzenie',url:'argumenta/#trening',choice:'reason',requires:["arg.number"]},
+ 'arg.error':{name:"Wykrywanie błędów",group:'Dowodzenie',url:'argumenta/#trening',choice:'error',requires:["strategy.check"]},
+ 'arg.counter':{name:"Kontrprzykłady",group:'Dowodzenie',url:'argumenta/#trening',choice:'counter',requires:["logic.counter"]},
  'mens.length':{name:"Pomiar odcinka",group:'Pomiary i rysowanie',url:'mensura/#trening',choice:'length',requires:["unit.length"]},
  'mens.angle':{name:"Pomiar kąta",group:'Pomiary i rysowanie',url:'mensura/#trening',choice:'angle',requires:["geo.angles"]},
  'mens.segment':{name:"Rysowanie odcinka",group:'Pomiary i rysowanie',url:'mensura/#trening',choice:'segment',requires:["mens.length"]},

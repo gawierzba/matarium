@@ -1,5 +1,10 @@
 # Historia zmian
 
+## 1.11.0 — ARGUMENTA
+- Dziewięć modeli dowodów liczbowych, algebraicznych i geometrycznych, sześć analiz błędów, sześć typów kontrprzykładów. Walidator kolejności dopuszcza niezależne kroki w dowolnej kolejności.
+- Sześć umiejętności CORE; samodzielny zapis dowodu i samoocena bez automatycznego oceniania tekstu. Poziomy otwierają szerszy zestaw, nie stanowią skalibrowanej miary trudności.
+- Nawigacja, pakiet offline, testy zależności i kontrprzykładów. Bez integracji nowych rodzin z EXAM/TUTOR/kartami pracy w tej wersji.
+
 ## 1.10.0 — wspólna szerokość serwisu
 - Wspólny kontener 1440 px dla treści głównej, menu i stopki, ze spójnymi odstępami poziomymi 16–24 px. Tło nadal zajmuje całą szerokość okna. Bez zmian progów responsywności i bez osobnego trybu telewizyjnego.
 - Zmieniono wersję pakietu offline, aby dotychczasowe karty mogły pobrać nowy CSS.

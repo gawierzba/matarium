@@ -137,3 +137,15 @@ Powiązania z EXAM / TUTOR / kartami pracy: scriptAdd, scriptSub, scriptMul, scr
 | Odcinki prostopadłe | mens.perpendicular | tests/mensura.cjs |
 | Konstrukcja trójkąta z trzech boków | mens.triangle | tests/mensura.cjs |
 Uzupełnienie IV–VI VII–IX: pomiar i rysowanie odcinków/kątów, równoległość/prostopadłość, okrąg i konstrukcja BBB. Pomiar w skali wirtualnej; nie zastępuje użycia fizycznych przyborów. Ocena końcowej geometrii, nie pełnej procedury konstrukcji.
+
+
+### ARGUMENTA — dowodzenie i argumentacja
+| Umiejętność | Identyfikator CORE | Test |
+|---|---|---|
+| Dowody liczbowe | arg.number | tests/argumenta.cjs |
+| Dowody algebraiczne | arg.algebra | tests/argumenta.cjs |
+| Dowody geometryczne | arg.geometry | tests/argumenta.cjs |
+| Uzasadnianie kroków | arg.reason | tests/argumenta.cjs |
+| Wykrywanie błędów | arg.error | tests/argumenta.cjs |
+| Kontrprzykłady | arg.counter | tests/argumenta.cjs |
+Przekrojowo: rozumowanie i argumentacja, podzielność, algebra i geometria. Własne dowody porównuje uczeń lub nauczyciel, nie automat. Nie zastępuje otwartych zadań egzaminacyjnych.

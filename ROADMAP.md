@@ -18,6 +18,8 @@
 - [x] 1.9.9 — MENSURA: znacznik skali, powiększenie i precyzyjna obsługa.
 - [x] 1.9.8 — MENSURA: przybory geometryczne, pomiary, rysowanie i konstrukcja BBB, osiem umiejętności CORE.
 - [ ] MENSURA: test dotyku i klawiatury w rzeczywistych przeglądarkach, karty pracy i ćwiczenia pomiarowe na papierze.
+- [x] 1.11.0 — ARGUMENTA: dziewięć dowodów, sześć analiz błędów, sześć kontrprzykładów; sześć umiejętności CORE, samodzielny zapis z samooceną.
+- [ ] ARGUMENTA: poszerzenie banku, recenzja nauczycielska, karty pracy i sprawdzenie interfejsu w przeglądarce.
 - [ ] Uzupełnienia dydaktyczne i mapowanie wszystkich podpunktów podstawy (priorytety w AUDYT-2.0-2026-11-29.md).
 - [ ] Test przeglądarek, dostępność, druk, aktualizacja offline i niezależna recenzja przed wydaniem 2.0.
 
