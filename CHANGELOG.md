@@ -1,5 +1,12 @@
 # Historia zmian
 
+## 1.18.6 — INTEGRATIO 2.5 / audyt
+- Naprawiono składnię testu regresji i niezależną kontrolę rozkładu liczby na czynniki pierwsze.
+- Rozszerzenie losowania bez zwracania wyłączone z podstawowych arkuszy; pozostaje dostępne do ćwiczeń tematycznych.
+- Po cztery schematy zadań prawda/fałsz i dwuczęściowych, dopracowane rubryki otwartych.
+- Naprawiono brak listy ułamków w TUTOR, zmieniono porównanie ofert (obie możliwości oraz remis), poprawiono wybrane sformułowania.
+
+
 ## 1.18.5 — INTEGRATIO 2.4: indywidualne pokrycie materiału
 - Osobisty panel `/pokrycie/` z 157 wymaganiami priorytetowymi, pięcioma rozłącznymi stanami aktywności oraz osobnym filtrem działu po egzaminie.
 - Rozróżnienie bezpośrednich prób, pokrewnych umiejętności CORE, powtórek, braku zapisu i pracy ręcznej; brak automatycznego zaliczania podstawy.
