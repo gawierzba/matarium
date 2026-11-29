@@ -3,6 +3,12 @@
 'use strict';
 const DAY=86400000, KEY='matarium-core-v1', OLD='matarium-fractions-v1';
 const graph={
+ 's2.recognize':{name:"Rozpoznawanie brył",group:'Geometria',url:'solids2/#trening',choice:'recognize',requires:["geo.solid"]},
+ 's2.prism':{name:"Graniastosłupy wielokątne",group:'Geometria',url:'solids2/#trening',choice:'prism',requires:["geo.solid","geo.quad"]},
+ 's2.pyramid':{name:"Ostrosłupy z przesuniętym wierzchołkiem",group:'Geometria',url:'solids2/#trening',choice:'pyramid',requires:["geo.pyramid"]},
+ 's2.round':{name:"Bryły obrotowe — rozszerzenie",group:'Geometria',url:'solids2/#trening',choice:'round',requires:["geo.circle"]},
+ 's2.net':{name:"Siatki brył obrotowych — rozszerzenie",group:'Geometria',url:'solids2/#trening',choice:'net',requires:["s2.round"]},
+ 's2.section':{name:"Przekroje brył — rozszerzenie",group:'Geometria',url:'solids2/#trening',choice:'section',requires:["s2.recognize"]},
  'con.triangle':{name:"Nierówność trójkąta",group:'Geometria',url:'constructio/#trening',choice:'triangle',requires:["geo.angles"]},
  'con.sss':{name:"Przystawanie trójkątów",group:'Geometria',url:'constructio/#trening',choice:'sss',requires:["con.triangle"]},
  'con.perp':{name:"Symetralna odcinka",group:'Geometria',url:'constructio/#trening',choice:'perp',requires:["geo.angles"]},

@@ -16,3 +16,9 @@ Nie jest to kompletna macierz wymagań CKE. Wymaga porównania z dokumentami źr
 | Dwusieczna kąta | constructio/#konstruktor | con.bisect | tests/constructio.cjs |
 | Konstrukcje geometryczne | constructio/#konstruktor | con.build | tests/constructio.cjs |
 | Uzasadnienia geometryczne | constructio/#dowod | con.proof | tests/constructio.cjs |
+| Rozpoznawanie brył | solids2/#modele | s2.recognize | tests/solids2.cjs |
+| Graniastosłupy wielokątne | solids2/#modele | s2.prism | tests/solids2.cjs |
+| Ostrosłupy z przesuniętym wierzchołkiem | solids2/#modele | s2.pyramid | tests/solids2.cjs |
+| Bryły obrotowe — rozszerzenie | solids2/#modele | s2.round | tests/solids2.cjs |
+| Siatki brył obrotowych — rozszerzenie | solids2/#siatki | s2.net | tests/solids2.cjs |
+| Przekroje brył — rozszerzenie | solids2/#przekroje | s2.section | tests/solids2.cjs |

@@ -1,5 +1,12 @@
 # Historia zmian
 
+## 1.6.0 — SOLIDS 2
+- Osobna pracownia z modelem Canvas 3D bez WebGL: walec, stożek, kula, prosty graniastosłup i ostrosłup o foremnej podstawie z regulowanym przesunięciem wierzchołka.
+- Analityczne pola i objętości, przekroje równoległe i wykres pola przekroju; rozwinięcia walca i stożka z animacją odsłaniania (nie symulacja zginania), wyjaśnienie braku dokładnej siatki kuli.
+- Sześć umiejętności CORE, z rozdzieleniem rozszerzeń w lokalnym trybie adaptacyjnym. Globalny CORE nadal może rekomendować ćwiczenia dodatkowe.
+- 2304 kontroli matematycznych i strukturalnych modeli oraz 3600 kontroli struktury losowanych zadań. Nie wykonano testów rzeczywistych przeglądarek.
+- Aktualizacja nawigacji, strony głównej, PWA i macierzy zakresu.
+
 ## 1.5.0 — CONSTRUCTIO
 - Trzy prowadzone konstrukcje: symetralna, dwusieczna, trójkąt BBB, z kontrolą warunków istnienia.
 - Laboratorium przystawania: BBB/BKB/KBK oraz kontrprzykłady KKK i B­B­K; obrót, odbicie, nakładanie.
