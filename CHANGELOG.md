@@ -1,5 +1,8 @@
 # Historia zmian
 
+## 1.11.1 — ARGUMENTA: dopracowanie uzasadnień
+- Pytania o pośrednie kroki dowodu oraz odpowiedzi błędne dopasowane do rodzaju zadania. Korekta sformułowań i kolejności prezentacji przesłanek i wniosku.
+
 ## 1.11.0 — ARGUMENTA
 - Dziewięć modeli dowodów liczbowych, algebraicznych i geometrycznych, sześć analiz błędów, sześć typów kontrprzykładów. Walidator kolejności dopuszcza niezależne kroki w dowolnej kolejności.
 - Sześć umiejętności CORE; samodzielny zapis dowodu i samoocena bez automatycznego oceniania tekstu. Poziomy otwierają szerszy zestaw, nie stanowią skalibrowanej miary trudności.
