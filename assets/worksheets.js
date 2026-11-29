@@ -19,7 +19,7 @@ function fromExtra(id){let q=extra[id].make();return {...q,id,kind:'practice',sk
 function normalize(q,skill,exam=false){let question=q.question.replace(/ Następnie uzupełnij punkty kontrolne dowodu\./,'').replace(/ Uzupełnij punkty kontrolne\./,'');return {...q,question,skill:q.skill||skill,format:q.format||'single',points:exam?q.points:undefined}}
 function buildTask(id,level){return extra[id]?fromExtra(id):normalize(E.build(id,level),families[id])}
 function repairTask(row,i){let q=D.build(row.code,i);return {id:'repair:'+row.code,kind:'practice',skill:row.skill,question:q.text,steps:[{label:'Wynik',answer:q.answer,why:q.why}],diagram:''}}
-function sources(mode,group){let ids=Object.keys(families);if(mode==='topic'){if(!groups.includes(group))throw Error('Wybierz dział.');ids=ids.filter(id=>T.topic(families[id])===group)}return ids}
+function sources(mode,group){let ids=Object.keys(families).filter(id=>mode==='topic'||!E.families[id]?.additional);if(mode==='topic'){if(!groups.includes(group))throw Error('Wybierz dział.');ids=ids.filter(id=>T.topic(families[id])===group)}return ids}
 function build({mode='mixed',group='frac',count=10,format=20,now=Date.now()}={}){
  if(!['mixed','topic','personal','exam'].includes(mode))throw Error('Nieznany rodzaj zestawu.');
  let tasks=[],seen=new Set(),description='',personal=false;
@@ -33,7 +33,7 @@ function build({mode='mixed',group='frac',count=10,format=20,now=Date.now()}={})
  if(repairs.length){let pool=repairs.flatMap(r=>shuffle(Array.from({length:25},(_,i)=>i)).map(i=>repairTask(r,i)));let quota=Math.ceil(count*.6);for(let q of shuffle(pool)){if(tasks.length>=quota)break;add(q)}}
  if(candidates.length)ids=candidates;personal=!!repairs.length||C.summary().tries>0||T.examWeak().length>0;description=personal?'Zestaw indywidualny · dobrany do profilu i powtórek':'Zestaw rozpoznawczy · brak historii odpowiedzi';
  }else description=mode==='topic'?'Dział: '+T.groups[group]:'Zestaw przekrojowy · różne działy';
- let order=shuffle(ids),round=0;while(tasks.length<count&&round<300){if(mode==='personal'&&round===100){ids=Object.keys(families);order=shuffle(ids);description+=' · uzupełniony zadaniami przekrojowymi'}if(!order.length)order=shuffle(ids);let id=order.shift();add(buildTask(id,3));round++}
+ let order=shuffle(ids),round=0;while(tasks.length<count&&round<300){if(mode==='personal'&&round===100){ids=sources('mixed',group);order=shuffle(ids);description+=' · uzupełniony zadaniami przekrojowymi'}if(!order.length)order=shuffle(ids);let id=order.shift();add(buildTask(id,3));round++}
  if(tasks.length!==count)throw Error('Nie udało się dobrać wystarczającej liczby różnych zadań. Wybierz krótszy zestaw.');
  }
  return {version:1,id:'W-'+now.toString(36).toUpperCase()+'-'+rand(1000,9999),created:now,mode,description,personal,tasks};

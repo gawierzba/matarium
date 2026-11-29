@@ -8,6 +8,15 @@ const str=a=>a[1]===1?String(a[0]):a.join('/'),eq=(a,b)=>!!a&&!!b&&a[0]===b[0]&&
 const Q=(text,n,d,why)=>({text,answer:frac(n,d),why});
 const item=(name,explain,url,make)=>({name,explain,url,make});
 const catalog={
+"poly-sign":item('Znaki przy mnożeniu nawiasów','Minus razy minus daje plus.','polynomia/#laboratorium',(a,b)=>Q('Podaj wyraz stały po rozwinięciu −'+a+'(x − '+b+').',a*b,1,'Iloczyn liczb ujemnych: '+a*b+'.')),
+"poly-like":item('Łączenie wyrazów niepodobnych','Łącz wyłącznie wyrazy o tej samej części literowej.','polynomia/#jednomiany',(a,b)=>Q('Podaj współczynnik przy x w '+a+'x + '+b+'y + '+b+'x.',a+b,1,'Wyrazy z y pozostają oddzielnie.')),
+"poly-order":item('Kolejność podstawiania i potęgowania','Najpierw podstaw, potem oblicz potęgę.','polynomia/#trening',(a,b)=>Q('Oblicz '+a+'x² dla x = '+b+'.',a*b*b,1,'Najpierw x², potem iloczyn.')),
+"triangle-bound":item('Ścisła nierówność w konstrukcji','Suma dwóch krótszych boków musi przewyższać najdłuższy; promień konstrukcji symetralnej musi przekraczać połowę AB.','constructio/#konstruktor',(a,b)=>Q('Boki '+a+' i '+b+' cm. Największy całkowity trzeci bok?',a+b-1,1,'Suma boków minus 1.')),
+"temp-sign":item('Odejmowanie temperatury ujemnej','Zmiana = temperatura końcowa minus początkowa.','practica/#temperatura',(a,b)=>Q('Temperatura wzrosła od −'+a+'°C do '+b+'°C. O ile?',a+b,1,'Odejmij liczbę ujemną.')),
+"travel-stop":item('Pominięcie postoju','Całkowity czas obejmuje jazdę i postój.','practica/#podroze',(a,b)=>Q('Jazda '+a+' h, postój '+b*10+' min. Podaj łączny czas w minutach.',60*a+10*b,1,'Przelicz godziny i dodaj postój.')),
+"ineq-end":item('Włączenie wykluczonej granicy','Znak < wyklucza granicę, ≤ ją obejmuje.','analytica/#nierownosci',(a,b)=>Q('Ile liczb całkowitych spełnia '+a+' < x ≤ '+(a+b)+'?',b,1,'Nie licz dolnej granicy.')),
+"count-repeat":item('Powtórzenia przy zakazie powtórzeń','Po wyborze elementu liczba opcji maleje.','analytica/#drzewa',(a,b)=>Q('Ile uporządkowanych par różnych liczb z 1 do '+(a+b)+'?',(a+b)*(a+b-1),1,'n · (n−1).')),
+
 'frac-components':item('Dodawanie liczników i mianowników','Mianownik określa rozmiar części. Najpierw sprowadź ułamki do wspólnego mianownika.','ulamki/#dzialania',(a,b)=>Q('Oblicz 1/'+a+' + 1/'+b+'.',a+b,a*b,'Wspólny mianownik: '+a*b+'. Liczniki: '+b+' + '+a+'.')),
 'frac-common':item('Zmiana mianownika bez zmiany licznika','Rozszerzając ułamek, pomnóż licznik i mianownik przez tę samą liczbę.','ulamki/#rownowazne',(a,b)=>Q('Oblicz 2/'+a+' + 1/'+b+'.',2*b+a,a*b,'Rozszerz oba ułamki: '+2*b+'/'+a*b+' + '+a+'/'+a*b+'.')),
 'frac-invert':item('Odwracanie ułamka przy dzieleniu','Dzielenie przez ułamek zamieniamy na mnożenie przez odwrotność drugiego ułamka.','ulamki/#dzialania',(a,b)=>Q('Oblicz 1/'+a+' : 1/'+b+'.',b,a,'Pomnóż 1/'+a+' przez '+b+'.')),

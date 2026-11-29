@@ -1,10 +1,42 @@
 /* Independent numerical oracles from question data; not a certification of pedagogy. */
+function integrationOracle(q){let z=(q.question.replace(/−/g,'-').replace(/-\s+(?=\d)/g,'-').match(/-?\d+/g)||[]).map(Number),[a,b,c,d]=z,g=(x,y)=>y?g(y,x%y):Math.abs(x);switch(q.id){
+case 'polyMono':case 'polyDistribute':return a*b;
+case 'polyReduce':return a+c;
+case 'polyProduct':return a+b;
+case 'polyEvaluate':return a*c*c+b*d;
+case 'polyVerify':return a*a+b*a;
+case 'conTriangle':return a+b-1;
+case 'conCongruence':return b;
+case 'conPerp':return 2*a;
+case 'conBisect':return a/2;
+case 'conBuild':return a/2+1;
+case 'conProof':return a+2*b;
+case 's2Recognize':return ['Dwie kołowe podstawy','Jedna kołowa podstawa','Powierzchnia o stałej odległości','Dwie przystające wielokątne podstawy','Wielokątna podstawa i trójkątne'].findIndex(s=>q.question.includes(s))+1;
+case 's2Prism':return 3*a;
+case 's2Pyramid':return a*b/3;
+case 's2Round':return a*a*b;
+case 's2Net':return 2*a;
+case 's2Section':return a*a/4;
+case 'pracClock':return 1440-a*60-b+c*60+d;
+case 'pracCalendar':return new Date(Date.UTC(a,2,0)).getUTCDate();
+case 'pracTemp':return b-a;
+case 'pracShopping':return a*b*(100-c)/100;
+case 'pracEstimate':return Math.round(a/100)*100;
+case 'pracTravel':return 60*a+b;
+case 'pracRecipe':return b/a*c;
+case 'anaChart':return b/a;
+case 'anaRead':{let v=q.diagram.match(/Temperatura: ([^"]+) stopni/)[1].split(', ').map(Number);return v[2]-v[0]}
+case 'anaIneq':return b-a;
+case 'anaLattice':return g(c,d)+1;
+case 'anaTree':return a*b*c;
+case 'anaCount':return b*(b-1);
+default:return null}}
 function run(read){
 let mem=new Map(),env={localStorage:{getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v),removeItem:k=>mem.delete(k)}};
 for(let p of ['assets/core.js','assets/diagnostics.js','egzamin/bank.js','assets/simulator.js','assets/roman.js','assets/units.js','assets/tutor-engine.js','assets/worksheets.js','assets/algebra-engine.js','assets/backup.js'])new Function('globalThis',read(p))(env);
 let E=env.MatariumExam,S=env.MatariumSimulator,C=env.MatariumCore,D=env.MatariumDiagnostics,T=env.MatariumTutor,W=env.MatariumWorksheets,U=env.MatariumUnits,R=env.MatariumRoman,B=env.MatariumBackup;
 const assert=(ok,msg)=>{if(!ok)throw Error(msg)},value=v=>Array.isArray(v)?v[0]/v[1]:v,close=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=1e-8*Math.max(1,Math.abs(a));
-function oracle(q){
+function oracle(q){let integrated=integrationOracle(q);if(integrated!==null)return [integrated];
  const z=(q.question.replace(/−/g,'-').replace(/-\s+(?=\d)/g,'-').match(/-?\d+(?:[,.]\d+)?/g)||[]).map(x=>Number(x.replace(',','.'))),[a,b,c,d,e,f,g,h]=z;
  const roman=s=>{let m={I:1,V:5,X:10,L:50,C:100,D:500,M:1000};return [...s].reduce((n,x,i)=>n+(m[x]<m[s[i+1]]?-m[x]:m[x]),0)};
  switch(q.id){
