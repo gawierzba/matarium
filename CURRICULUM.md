@@ -194,3 +194,13 @@ Dział VII–VIII III–IV: wyrażenia algebraiczne, redukcja, działania na sum
 Dział IV–VI XIII, VII–VIII XIII: odczyt, interpretacja i prezentacja danych, średnia arytmetyczna. Średnia po połączeniu grup i krytyczna analiza osi jako zastosowania tych umiejętności.
 
 Powiązania EXAM/TUTOR/karty pracy: st2Pie, st2Share, st2Mean, st2Compare (kontrola obliczeń).
+
+
+### GEOMETRIA 2 — figury złożone
+- Pole figury złożonej: g2.area, tests/geometria2.cjs.
+- Obwód wielokąta: g2.perimeter, tests/geometria2.cjs.
+- Brakujący wymiar: g2.missing, tests/geometria2.cjs.
+- Pole na siatce kwadratowej: g2.grid, tests/geometria2.cjs.
+- Podział na prostokąt i trójkąt: g2.roof, tests/geometria2.cjs.
+- Wymiary z danego pola: g2.reverse, tests/geometria2.cjs.
+Dział IV–VI IX i XI, VII–VIII IX: pola i obwody, rozkład na prostsze figury, wyznaczanie wymiarów. Modele obejmują wielokąty ortogonalne i prostokąt z trójkątem, nie dowolne wielokąty.

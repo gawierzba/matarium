@@ -3,6 +3,12 @@
 'use strict';
 const DAY=86400000, KEY='matarium-core-v1', OLD='matarium-fractions-v1';
 const graph={
+ 'g2.area':{name:"Pole figury złożonej",group:'Geometria',url:'geometria2/#trening',choice:'area',requires:["geo.plane"]},
+ 'g2.perimeter':{name:"Obwód wielokąta",group:'Geometria',url:'geometria2/#trening',choice:'perimeter',requires:["geo.plane"]},
+ 'g2.missing':{name:"Brakujący wymiar",group:'Geometria',url:'geometria2/#trening',choice:'missing',requires:["geo.quad"]},
+ 'g2.grid':{name:"Pole na siatce kwadratowej",group:'Geometria',url:'geometria2/#trening',choice:'grid',requires:["geo.plane"]},
+ 'g2.roof':{name:"Podział na prostokąt i trójkąt",group:'Geometria',url:'geometria2/#trening',choice:'roof',requires:["g2.area"]},
+ 'g2.reverse':{name:"Wymiary z danego pola",group:'Geometria',url:'geometria2/#trening',choice:'reverse',requires:["g2.area","g2.missing"]},
  'st2.pie':{name:"Tworzenie diagramów kołowych",group:'Dane i losowość',url:'statistica2/#trening',choice:'pie',requires:["stats.chart","percent.base"]},
  'st2.share':{name:"Odczytywanie diagramów kołowych",group:'Dane i losowość',url:'statistica2/#trening',choice:'share',requires:["st2.pie"]},
  'st2.line':{name:"Tworzenie wykresów liniowych",group:'Dane i losowość',url:'statistica2/#trening',choice:'line',requires:["ana.chart","ana.read"]},
