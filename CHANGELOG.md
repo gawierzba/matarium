@@ -1,5 +1,10 @@
 # Historia zmian
 
+## 1.9.6 — SCRIPTUM: korekta zapisu pisemnego
+- Zastąpiono przykłady oparte na spacjach tabelami ze stałymi kolumnami cyfr, generowanymi z tego samego silnika rachunków. Korekta pożyczek, zapisu sumy iloczynów częściowych i dzielenia z zerem w ilorazie.
+- Rozdzielono wiersze reszty i liczby po dopisaniu cyfry. Poprawiono znak dodawania iloczynów i podsumowanie dzielenia z resztą. Dwie karty metod na szerokim ekranie, jedna na wąskim.
+- Testy regresji rozszerzono o dokładną pozycję cyfr i wierszy, nie tylko wynik.
+
 ## 1.9.5 — SCRIPTUM, integracja i korekta zapisu
 - Poprawiono wiersz dopisywanej cyfry przy dzieleniu; rozszerzono zakres dodawania i odejmowania do sześciu cyfr dla obu liczb.
 - Cztery rodziny zadań w EXAM, TUTOR i kartach pracy (86 rodzin łącznie). Ocena wyniku liczbowego nie zastępuje kontroli zapisu pisemnego w pracowni.
