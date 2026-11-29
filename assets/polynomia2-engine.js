@@ -8,7 +8,7 @@ function term(c,k=Z){return c[0]?new Map([[k,c]]):new Map()}
 function put(p,k,c){if(c[0])p.set(k,c);else p.delete(k);if(p.size>100)throw Error("Zbyt wiele składników.")}
 function add(p,q,sign=1){let r=new Map(p);for(let [k,c] of q)put(r,k,plus(r.get(k)||R(0),sign===1?c:neg(c)));return r}
 function mul(p,q){let r=new Map();for(let [k,c] of p)for(let [j,d] of q){let v=k.split(",").map((n,i)=>+n+ +j.split(",")[i]);if(v.reduce((a,b)=>a+b,0)>8)throw Error("Stopień jednomianu nie może przekraczać 8.");let key=v.join(",");put(r,key,plus(r.get(key)||R(0),times(c,d)))}return r}
-function power(p,n){if(!Number.isInteger(n)||n<0||n>8)throw Error("Wykładnik: liczba całkowita od 0 do 8.");let r=term(R(1));for(let i=0;i<n;i++)r=mul(r,p);return r}
+function power(p,n){if(!Number.isInteger(n)||n<0||n>8)throw Error("Wykładnik: liczba całkowita od 0 do 8.");if(n===0&&!p.size)throw Error('0^0 nie jest tu zdefiniowane.');let r=term(R(1));for(let i=0;i<n;i++)r=mul(r,p);return r}
 function divide(p,q){if(!q.size)throw Error("Nie można dzielić przez zero.");if(q.size!==1||!q.has(Z))throw Error("Dzielnik musi być stałą liczbową, nie wyrażeniem ze zmienną.");let c=q.get(Z);return mul(p,term(R(c[1],c[0])))}
 function normalize(s){return String(s).trim().replace(/−/g,"-").replace(/[·×]/g,"*").replace(/[÷:]/g,"/").replace(/,/g,".").replace(/²/g,"^2").replace(/³/g,"^3")}
 function parse(raw){let s=normalize(raw);if(!s||s.length>160)throw Error("Wpisz wyrażenie do 160 znaków.");let t=s.match(/\d+(?:\.\d+)?|[xyab()+*/^-]|\S/g)||[],i=0;if(t.length>100)throw Error("Zbyt wiele znaków.");

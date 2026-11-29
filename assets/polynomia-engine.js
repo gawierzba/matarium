@@ -7,7 +7,7 @@ function term(c,k=Z){return c?new Map([[k,BigInt(c)]]):new Map()}
 function put(p,k,c){if(c>limit||c< -limit)fail("Zbyt duży współczynnik.");if(c===0n)p.delete(k);else p.set(k,c);if(p.size>100)fail("Zbyt wiele składników.")}
 function add(p,q,sign=1n){let r=new Map(p);for(let [k,c] of q)put(r,k,(r.get(k)||0n)+sign*c);return r}
 function mul(p,q){let r=new Map();for(let [i,c] of p)for(let [j,d] of q){let v=i.split(",").map((n,t)=>+n+ +j.split(",")[t]);if(v.reduce((a,b)=>a+b,0)>8)fail("Obsługiwany stopień to najwyżej 8.");let k=v.join(",");put(r,k,(r.get(k)||0n)+c*d)}return r}
-function pow(p,n){if(!Number.isInteger(n)||n<0||n>8)fail("Wykładnik musi być liczbą całkowitą od 0 do 8.");let r=term(1n);for(let i=0;i<n;i++)r=mul(r,p);return r}
+function pow(p,n){if(!Number.isInteger(n)||n<0||n>8)fail("Wykładnik musi być liczbą całkowitą od 0 do 8.");if(n===0&&!p.size)fail('0^0 nie jest tu zdefiniowane.');let r=term(1n);for(let i=0;i<n;i++)r=mul(r,p);return r}
 function parse(raw){
 let s=String(raw).trim().replace(/−/g,"-").replace(/[·×]/g,"*").replace(/²/g,"^2").replace(/³/g,"^3");
 if(!s||s.length>160)fail("Wpisz wyrażenie (maks. 160 znaków).");

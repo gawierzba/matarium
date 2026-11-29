@@ -1,5 +1,11 @@
 # Historia zmian
 
+## 1.17.2 — AUDIT 3.0, poprawki
+- ANALYTICA: wszystkie losowane końce odcinka pozostają w widocznej siatce; nieujemne liczby punktów/ciągów nie mają ujemnych dystraktorów.
+- POLYNOMIA i POLYNOMIA 2: odrzucenie 0^0, spójnie z rachunkiem TUTOR.
+- Korekta odmiany, jednostek i sformułowań w zadaniach; doprecyzowanie zakresu brył składanych na podstawie CKE 2026.
+- Symulator: szersza pula już istniejących zadań (ułamki, statystyka, figury złożone i graniastosłupy), bez zmian formatu, czasu i punktacji. Zaktualizowano oznaczenie wersji strony głównej.
+
 ## 1.17.1 — SOLIDS 3: integracja podstawowych zadań
 - Cztery rodziny EXAM/TUTOR/kart pracy (109 łącznie): pole podstawy, objętość, powierzchnia całkowita i wysokość graniastosłupa prostego. Bez otworów i brył złożonych w banku. Opisy parametrów zależne od modelu.
 
