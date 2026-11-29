@@ -1,5 +1,11 @@
 # Historia zmian
 
+## 1.18.0 — INTEGRATIO 2.0, etap 1
+- Wspólny rejestr rodzin EXAM/TUTOR/WORKSHEETS/SIMULATOR z umiejętnościami i grupami.
+- 16 autorskich rodzin: NWD/NWW, czynniki pierwsze, rachunek, pierwiastki, notacja wykładnicza, współczynniki wymierne, okręgi, współrzędne, procenty w algebrze, kontrprzykłady.
+- Rotacja grup i rodzin w pełnym egzaminie, bez powtarzania identyfikatorów; karty przekrojowe równoważą działy. Zachowano format 20/21, 30 pkt i 125 minut.
+- Etap pierwszy, nie certyfikat pełnego pokrycia podstawy. Dowody, zadania graficzne i szczegółowa macierz wymagają dalszej integracji.
+
 ## 1.17.2 — AUDIT 3.0, poprawki
 - ANALYTICA: wszystkie losowane końce odcinka pozostają w widocznej siatce; nieujemne liczby punktów/ciągów nie mają ujemnych dystraktorów.
 - POLYNOMIA i POLYNOMIA 2: odrzucenie 0^0, spójnie z rachunkiem TUTOR.

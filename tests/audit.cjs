@@ -58,8 +58,24 @@ let E=env.MatariumExam,S=env.MatariumSimulator,C=env.MatariumCore,D=env.Matarium
 const assert=(ok,msg)=>{if(!ok)throw Error(msg)},value=v=>Array.isArray(v)?v[0]/v[1]:v,close=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=1e-8*Math.max(1,Math.abs(a));
 function oracle(q){let integrated=integrationOracle(q);if(integrated!==null)return [integrated];
  const z=(q.question.replace(/−/g,'-').replace(/-\s+(?=\d)/g,'-').match(/-?\d+(?:[,.]\d+)?/g)||[]).map(x=>Number(x.replace(',','.'))),[a,b,c,d,e,f,g,h]=z;
- const roman=s=>{let m={I:1,V:5,X:10,L:50,C:100,D:500,M:1000};return [...s].reduce((n,x,i)=>n+(m[x]<m[s[i+1]]?-m[x]:m[x]),0)};
+ const gcd2=(a,b)=>b?gcd2(b,a%b):Math.abs(a);const roman=s=>{let m={I:1,V:5,X:10,L:50,C:100,D:500,M:1000};return [...s].reduce((n,x,i)=>n+(m[x]<m[s[i+1]]?-m[x]:m[x]),0)};
  switch(q.id){
+ case "numGcd": {return [gcd2(a,b)]}
+ case "numLcm": {return [a*b/gcd2(a,b)]}
+ case "numPrime": {{let k=0;while(a%2===0){k++;a/=2}return [k]}}
+ case "numAbs": {return [Math.abs(a)-Math.abs(b)]}
+ case "numOrder": {return [a+b*c*c]}
+ case "fracMixedSigns": {return [a/b+c+d/e]}
+ case "rootSquare": {return [Math.sqrt(a)*Math.sqrt(b)]}
+ case "rootCube": {return [Math.cbrt(a)-Math.sqrt(b)]}
+ case "sciExponent": {return [c+e]}
+ case "ratReduce": {return [a/b-c/d]}
+ case "ratEvaluate": {return [a*d/b+c]}
+ case "circleLength": {return [2*a]}
+ case "circleRadius": {return [Math.sqrt(a)]}
+ case "coordMid": {return [(a+c)/2]}
+ case "algPercent": {return [(100+a)/100]}
+ case "argCounter": {return [a+1]}
  case 'decScriptAdd':return [a+b];case 'decScriptSub':return [a-Math.abs(b)];case 'decScriptMul':return [a*b];case 'decScriptDiv':return [a/b];
  case 'unitLength':case 'unitMass':return [a*100];
  case 'unitArea':return [a*10000];case 'unitVolume':case 'unitCapacity':return [a*1000];case 'unitTime':return [a*60];case 'unitSpeed':return [a/3.6];

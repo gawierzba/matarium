@@ -13,7 +13,7 @@ const extra={
  reduction:{name:'Skracanie ułamków',skill:'frac.eq',make(){let a=rand(2,9),k=rand(2,9);return {question:'Skróć ułamek '+a*k+'/'+((a+1)*k)+' do postaci nieskracalnej.',answer:[a,a+1],why:'Podziel licznik i mianownik przez '+k+'. Sąsiednie liczby '+a+' i '+(a+1)+' są względnie pierwsze.'}}},
  expressions:{name:'Wyrażenia algebraiczne',skill:'alg.expr',make(){let a=rand(2,9),b=rand(2,9),x=rand(-6,6);return {question:'Oblicz wartość wyrażenia '+a+'(x + '+b+') − 2x dla x = '+x+'.',answer:a*(x+b)-2*x,why:'Podstaw x: '+a+' · ('+x+' + '+b+') − 2 · ('+x+') = '+(a*(x+b)-2*x)+'.'}}}
 };
-const families={...T.familySkills,...Object.fromEntries(Object.entries(extra).map(([id,f])=>[id,f.skill]))};
+const families={...T.familySkills,...Object.fromEntries(Object.entries(extra).filter(([id])=>!['gcd','order'].includes(id)).map(([id,f])=>[id,f.skill]))};
 const groups=Object.keys(T.groups);
 function fromExtra(id){let q=extra[id].make();return {...q,id,kind:'practice',skill:extra[id].skill,diagram:'',steps:[{label:'Wynik',answer:q.answer,why:q.why}]}}
 function normalize(q,skill,exam=false){let question=q.question.replace(/ Następnie uzupełnij punkty kontrolne dowodu\./,'').replace(/ Uzupełnij punkty kontrolne\./,'');return {...q,question,skill:q.skill||skill,format:q.format||'single',points:exam?q.points:undefined}}
@@ -33,7 +33,7 @@ function build({mode='mixed',group='frac',count=10,format=20,now=Date.now()}={})
  if(repairs.length){let pool=repairs.flatMap(r=>shuffle(Array.from({length:25},(_,i)=>i)).map(i=>repairTask(r,i)));let quota=Math.ceil(count*.6);for(let q of shuffle(pool)){if(tasks.length>=quota)break;add(q)}}
  if(candidates.length)ids=candidates;personal=!!repairs.length||C.summary().tries>0||T.examWeak().length>0;description=personal?'Zestaw indywidualny · dobrany do profilu i powtórek':'Zestaw rozpoznawczy · brak historii odpowiedzi';
  }else description=mode==='topic'?'Dział: '+T.groups[group]:'Zestaw przekrojowy · różne działy';
- let order=shuffle(ids),round=0;while(tasks.length<count&&round<300){if(mode==='personal'&&round===100){ids=sources('mixed',group);order=shuffle(ids);description+=' · uzupełniony zadaniami przekrojowymi'}if(!order.length)order=shuffle(ids);let id=order.shift();add(buildTask(id,3));round++}
+ const balanced=pool=>{if(mode!=='mixed')return shuffle(pool);let bins={};for(let id of pool){let group=E.registry[id]?.group||'number';(bins[group]??=[]).push(id)}let queues=Object.values(bins).map(shuffle),out=[];while(queues.some(q=>q.length)){for(let q of shuffle(queues))if(q.length)out.push(q.shift())}return out};let order=balanced(ids),round=0;while(tasks.length<count&&round<300){if(mode==='personal'&&round===100){ids=sources('mixed',group);order=shuffle(ids);description+=' · uzupełniony zadaniami przekrojowymi'}if(!order.length)order=balanced(ids);let id=order.shift();add(buildTask(id,3));round++}
  if(tasks.length!==count)throw Error('Nie udało się dobrać wystarczającej liczby różnych zadań. Wybierz krótszy zestaw.');
  }
  return {version:1,id:'W-'+now.toString(36).toUpperCase()+'-'+rand(1000,9999),created:now,mode,description,personal,tasks};
