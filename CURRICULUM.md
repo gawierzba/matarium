@@ -123,3 +123,17 @@ Stan na 29.11.2026. **Przegląd na poziomie rozdziałów, nie wszystkich podpunk
 Dział IV–VI II: uzupełniono algorytmy liczb naturalnych. Nie jest to jeszcze pełne pokrycie działań pisemnych na ułamkach dziesiętnych.
 
 Powiązania z EXAM / TUTOR / kartami pracy: scriptAdd, scriptSub, scriptMul, scriptDiv. Oceniają wynik liczbowy, a nie zapis algorytmu.
+
+
+### MENSURA — pomiary i rysunek geometryczny
+| Umiejętność | Identyfikator CORE | Test |
+|---|---|---|
+| Pomiar odcinka | mens.length | tests/mensura.cjs |
+| Pomiar kąta | mens.angle | tests/mensura.cjs |
+| Rysowanie odcinka | mens.segment | tests/mensura.cjs |
+| Rysowanie kąta | mens.drawAngle | tests/mensura.cjs |
+| Kreślenie okręgu | mens.circle | tests/mensura.cjs |
+| Odcinki równoległe | mens.parallel | tests/mensura.cjs |
+| Odcinki prostopadłe | mens.perpendicular | tests/mensura.cjs |
+| Konstrukcja trójkąta z trzech boków | mens.triangle | tests/mensura.cjs |
+Uzupełnienie IV–VI VII–IX: pomiar i rysowanie odcinków/kątów, równoległość/prostopadłość, okrąg i konstrukcja BBB. Pomiar w skali wirtualnej; nie zastępuje użycia fizycznych przyborów. Ocena końcowej geometrii, nie pełnej procedury konstrukcji.

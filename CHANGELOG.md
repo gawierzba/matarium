@@ -1,5 +1,10 @@
 # Historia zmian
 
+## 1.9.8 — MENSURA
+- Wirtualna linijka, kątomierz i cyrkiel; osobne warstwy odpowiedzi i rysunków pomocniczych, dotyk, suwaki i sterowanie klawiaturą.
+- Osiem umiejętności CORE, pomiary do pełnego mm/stopnia, ocena rysunków z tolerancją ±1 mm/1°. Konstrukcja BBB oceniana przez długości boków, nie przez kolejność operacji.
+- Skala wirtualna, nie fizyczne milimetry ekranu. Nie wykonano testów na rzeczywistych urządzeniach.
+
 ## 1.9.7 — automatyczne aktualizacje PWA
 - Kontrola nowej wersji podczas pracy na widocznej stronie co 60 sekund, przy wejściu, powrocie do karty i odzyskaniu internetu.
 - Koordynacja aktywacji między kartami, automatyczne przeładowanie bezpiecznych stron, informacja i ręczne potwierdzenie po rozpoczęciu ćwiczenia. Trwający pełny egzamin i miniarkusz EXAM blokują aktualizację.

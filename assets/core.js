@@ -3,6 +3,14 @@
 'use strict';
 const DAY=86400000, KEY='matarium-core-v1', OLD='matarium-fractions-v1';
 const graph={
+ 'mens.length':{name:"Pomiar odcinka",group:'Pomiary i rysowanie',url:'mensura/#trening',choice:'length',requires:["unit.length"]},
+ 'mens.angle':{name:"Pomiar kąta",group:'Pomiary i rysowanie',url:'mensura/#trening',choice:'angle',requires:["geo.angles"]},
+ 'mens.segment':{name:"Rysowanie odcinka",group:'Pomiary i rysowanie',url:'mensura/#trening',choice:'segment',requires:["mens.length"]},
+ 'mens.drawAngle':{name:"Rysowanie kąta",group:'Pomiary i rysowanie',url:'mensura/#trening',choice:'drawAngle',requires:["mens.angle"]},
+ 'mens.circle':{name:"Kreślenie okręgu",group:'Pomiary i rysowanie',url:'mensura/#trening',choice:'circle',requires:["mens.length","geo.circle"]},
+ 'mens.parallel':{name:"Odcinki równoległe",group:'Pomiary i rysowanie',url:'mensura/#trening',choice:'parallel',requires:["mens.segment"]},
+ 'mens.perpendicular':{name:"Odcinki prostopadłe",group:'Pomiary i rysowanie',url:'mensura/#trening',choice:'perpendicular',requires:["mens.drawAngle"]},
+ 'mens.triangle':{name:"Konstrukcja trójkąta z trzech boków",group:'Pomiary i rysowanie',url:'mensura/#trening',choice:'triangle',requires:["mens.circle","con.triangle"]},
  'script.add':{name:'Dodawanie pisemne',group:'Działania pisemne',url:'scriptum/#trening',choice:'add',requires:["num.int"]},
  'script.sub':{name:'Odejmowanie pisemne',group:'Działania pisemne',url:'scriptum/#trening',choice:'sub',requires:["script.add"]},
  'script.mul':{name:'Mnożenie pisemne',group:'Działania pisemne',url:'scriptum/#trening',choice:'mul',requires:["script.add"]},
