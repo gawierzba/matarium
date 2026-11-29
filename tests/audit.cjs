@@ -11,7 +11,7 @@ case 'conPerp':return 2*a;
 case 'conBisect':return a/2;
 case 'conBuild':return a/2+1;
 case 'conProof':return a+2*b;
-case 's2Recognize':return ['Dwie kołowe podstawy','Jedna kołowa podstawa','Powierzchnia o stałej odległości','Dwie przystające wielokątne podstawy','Wielokątna podstawa i trójkątne'].findIndex(s=>q.question.includes(s))+1;
+case 's2Recognize':return ['Dwie przystające, równoległe podstawy','Jedna kołowa podstawa','Wszystkie punkty powierzchni','Dwie przystające wielokątne podstawy','Wielokątna podstawa i trójkątne'].findIndex(s=>q.question.includes(s))+1;
 case 's2Prism':return 3*a;
 case 's2Pyramid':return a*b/3;
 case 's2Round':return a*a*b;
