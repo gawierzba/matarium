@@ -1,0 +1,6 @@
+require('../assets/analytica-engine.js');
+require('../assets/polynomia-engine.js');
+require('../assets/polynomia2-engine.js');
+require('../egzamin/bank.js');
+require('../assets/simulator.js');
+console.log((function extraTests(E,P,Q,S,B){let a=0,used=new Set();const assert=(x,s)=>{if(!x)throw Error(s)};for(let i=0;i<20000;i++){let q=E.make("lattice",2+i%2);assert([...q.A,...q.B].every(n=>n>=-6&&n<=6),"outside");assert(q.options.every(n=>+n>=0),"negative count");a++}for(let p of [P,Q]){for(let s of ["0^0","(x-x)^0"]){let failed=false;try{p.parse(s)}catch{failed=true}assert(failed,"0^0")}assert(p.format(p.parse("2^0"))==="1","2^0")}for(let i=0;i<800;i++){let p=S.build(i%2?20:21);assert(S.valid(p),"valid");assert(p.tasks.filter(x=>x.kind==="open").length===6,"open");for(let q of p.tasks){assert(!q.additional,"extension");if(B.families[q.id])used.add(q.id);if(q.kind==="closed"){let ans=q.format==="single"?q.options.findIndex(x=>x.ok):q.format==="tf"?q.stat.map(s=>s.ok):q.parts.map(x=>x.options.indexOf(x.answer));assert(S.closedGrade(q,ans)===1,"grade")}}}return {lattice:a,simulators:800,bankFamiliesObserved:used.size}})(globalThis.MatariumAnalytica,globalThis.MatariumPolynomia,globalThis.MatariumPolynomia2,globalThis.MatariumSimulator,globalThis.MatariumExam));

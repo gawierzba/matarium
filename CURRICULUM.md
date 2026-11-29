@@ -218,3 +218,40 @@ Dział VII–VIII XI pkt 2: pola i objętości graniastosłupów prostych, równ
 - Otwór przelotowy — rozszerzenie: s3.hole (additional: true), tests/solids3.cjs.
 
 Powiązania EXAM/TUTOR/karty pracy: s3Base, s3Volume, s3Surface, s3Height. Rozszerzenia stack/hole nie są rodzinami EXAM.
+
+
+## Aktualizacja macierzy — AUDIT 3.0 (29.11.2026)
+
+Poniżej przegląd wszystkich 29 działów dla egzaminu 2027, nie certyfikat pokrycia każdego podpunktu. Każdy dział ma przypisaną istniejącą pracownię lub trening; ostatnia kolumna wskazuje luki, zakres niezweryfikowany lub dalsze potrzeby. Nie utożsamia się obecności lekcji z opanowaniem umiejętności ani z pełną zgodnością. Wymagania 2024 i 2026 pozostają odrębne.
+
+| Dział | Obszar | Istniejące materiały | Do uzupełnienia / weryfikacji |
+|---|---|---|---|
+| IV–VI I | Zapis, oś, porównanie i zaokrąglanie liczb naturalnych; rzymskie do 3000 | Liczby, PRACTICA, NUMERI ROMANI | Utrwalić zapis wielocyfrowy, zaokrąglanie naturalnych w pełnym zakresie. |
+| IV–VI II | Działania naturalne, podzielność, NWD/NWW, czynniki pierwsze, reszta | Liczby, SCRIPTUM, TUTOR | NWD/NWW są w pracowni; w banku potrzebne łącznie z rozkładem na czynniki. Zliczanie liczb o własności, rachunek pamięciowy do kontroli. |
+| IV–VI III | Liczby całkowite | Liczby, PRACTICA | Zadania wieloetapowe i wartość bezwzględna do przeglądu. |
+| IV–VI IV | Ułamki zwykłe i dziesiętne | Ułamki, FRACTIO 2, jednostki | Trening rozwinięć nieskończonych, oś ułamkowa, wyrażenia dwumianowane, wyznaczanie całości. |
+| IV–VI V | Działania na ułamkach | Ułamki, FRACTIO 2, SCRIPTUM 2, TUTOR | Mieszane wyrażenia z liczbami ujemnymi, potęgi ułamków, rachunki z różną liczbą cyfr znaczących, dzielenie z przybliżeniem. |
+| IV–VI VI | Elementy algebry | Algebra, POLYNOMIA | Opis wzoru słowami i samodzielny zapis zależności. |
+| IV–VI VII | Proste i odcinki | Geometria, MENSURA | Odległość punktu od prostej oraz fizyczna linijka; pomiar wirtualny nie zastępuje przyborów. |
+| IV–VI VIII | Kąty | Geometria, MENSURA | Pomiar/rysowanie na papierze, porównywanie i oznaczanie kątów. |
+| IV–VI IX | Wielokąty, koła i okręgi | Geometria, MENSURA, CONSTRUCTIO | BBB dostępne; rozdzielić mieszaną rodzinę conBuild, cięciwy i osie symetrii IV–VI (nie mylić z VII–VIII XV). |
+| IV–VI X | Bryły | SOLIDS, SOLIDS 2 | Samodzielne rysowanie siatki prostopadłościanu i zależności krawędzi. Rozpoznawanie walca, stożka, kuli pozostaje podstawą. |
+| IV–VI XI | Obliczenia w geometrii | Geometria, GEOMETRIA 2, SOLIDS, jednostki | Zadania z nietypowymi jednostkami i dowolnym podziałem wielokątów, nie tylko L/U. |
+| IV–VI XII | Obliczenia praktyczne | PRACTICA, procenty, jednostki | Wielokierunkowe zadania skali i drogi/prędkości/czasu; rachunek z opakowaniami i zaokrągleniem w górę. |
+| IV–VI XIII | Statystyka opisowa | Statystyka, ANALYTICA, STATISTICA 2 | Samodzielne zbieranie i porządkowanie danych, opis przebiegu zmian. |
+| IV–VI XIV | Zadania tekstowe | STRATEGY, EXAM, PRACTICA, ARGUMENTA | Samodzielne układanie problemów, rysunki, rozwiązania otwarte i weryfikacja sensowności. |
+| VII–VIII I | Potęgi o podstawach wymiernych | Potęgi, TUTOR | Więcej ułamkowych i ujemnych podstaw oraz rozpoznawanie równoważnych potęg w zadaniach CKE; notacja wykładnicza. |
+| VII–VIII II | Pierwiastki | Potęgi, Pitagoras | Sprawdzić sześcienne i kwadratowe z liczb wymiernych, szacowanie i porównania z liczbą wymierną. |
+| VII–VIII III | Tworzenie wyrażeń algebraicznych | Algebra, POLYNOMIA 1/2 | Modelowanie tekstu w postaci wyrażenia, także z procentami i kilkoma zmiennymi. |
+| VII–VIII IV | Przekształcenia algebraiczne | POLYNOMIA 1/2 | Współczynniki wymierne już są; zintegrować ratpoly i unikać wyższych stopni w automatycznym przygotowaniu. |
+| VII–VIII V | Procenty | Procenty, PRACTICA | Więcej zadań z cenami, odwrotnych i wieloetapowych. |
+| VII–VIII VI | Równania z jedną niewiadomą | Algebra, POLYNOMIA 1/2 | Sprawdzanie podstawienia w równaniu stopnia 2/3 (nie rozwiązywanie ogólnych równań kwadratowych); przekształcanie wzorów symbolicznie, nie tylko wynik liczbowy. |
+| VII–VIII VII | Proporcjonalność prosta | Procenty, PRACTICA, EXAM | Powiązanie tabeli, wykresu i proporcji; podział proporcjonalny. |
+| VII–VIII VIII | Własności figur na płaszczyźnie | Geometria, Pitagoras, CONSTRUCTIO, ARGUMENTA | Dowody różnego typu, rysunki pomocnicze, kąty przy równoległych; Pitagoras bez odwrotnego. |
+| VII–VIII IX | Wielokąty | Geometria, GEOMETRIA 2 | Wielokąty foremne, obliczenia długości i pól w mniej schematycznych figurach, rozcinanie i składanie. |
+| VII–VIII X | Oś i współrzędne | Współrzędne, ANALYTICA | Nierówności z granicami wymiernymi i punkty na całej prostej AB, nie tylko na odcinku; współrzędne wymierne w zadaniach o środku. |
+| VII–VIII XI | Geometria przestrzenna | SOLIDS 1/2/3 | Podstawy nieforemne już są; więcej zadań o relacjach krawędzi i objętościach ostrosłupów w bryłach, proste składanie klocków. |
+| VII–VIII XII | Zliczanie i prawdopodobieństwo | Statystyka, ANALYTICA | Kontrola trudności, możliwość wypisania przypadków bez obowiązkowych formalnych reguł. |
+| VII–VIII XIII | Dane i statystyka | Statystyka, ANALYTICA, STATISTICA 2 | Diagramy już są; różnorodne dane, zadania graficzne do druku, samodzielne zbieranie. |
+| VII–VIII XIV | Długość okręgu i pole koła | Geometria | Zadania odwrotne z długości okręgu, pełny zakres danych i jednostek. |
+| VII–VIII XV | Symetrie | Współrzędne, CONSTRUCTIO | Dopuszczone po egzaminie. Osie symetrii z IV–VI IX pozostają wymaganiem podstawowym. |

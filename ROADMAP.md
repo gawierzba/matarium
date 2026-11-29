@@ -41,3 +41,10 @@
 - [ ] Test przeglądarek, dostępność, druk, aktualizacja offline i niezależna recenzja przed wydaniem 2.0.
 
 Priorytety i ograniczenia: raport audytu. Nowa podstawa i wymagania egzaminacyjne rocznikami rozdzielone.
+
+## Po AUDIT 3.0 (1.17.2)
+- [x] Audyt wersji 1.17.1 i poprawki 1.17.2; raport AUDYT-3.0-2026-11-29.md, test tests/audit3.cjs.
+- [ ] P0: rzeczywiste testy przeglądarek, dostępność, druk, offline, sesje i publiczne wdrożenie.
+- [ ] P1: integracja i uzupełnienia w istniejących pracowniach, macierz podpunktów podstawy 2024, recenzja nauczycielska.
+- [ ] P2: porządkowanie nawigacji, nazewnictwa, zakresu i wersji.
+- [ ] 2.0 po spełnieniu kryteriów gotowości. Wstrzymać tworzenie kolejnych pracowni.
