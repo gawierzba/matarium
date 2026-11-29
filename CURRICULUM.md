@@ -10,3 +10,9 @@ Nie jest to kompletna macierz wymagań CKE. Wymaga porównania z dokumentami źr
 | Iloczyn sum | polynomia/#pole | poly.product | tests/polynomia.cjs |
 | Wartość wyrażenia | polynomia/#trening | poly.evaluate | tests/polynomia.cjs |
 | Sprawdzanie rozwiązań równań | polynomia/#trening | poly.verify | tests/polynomia.cjs |
+| Nierówność trójkąta | constructio/#konstruktor | con.triangle | tests/constructio.cjs |
+| Przystawanie trójkątów | constructio/#przystawanie | con.sss | tests/constructio.cjs |
+| Symetralna odcinka | constructio/#konstruktor | con.perp | tests/constructio.cjs |
+| Dwusieczna kąta | constructio/#konstruktor | con.bisect | tests/constructio.cjs |
+| Konstrukcje geometryczne | constructio/#konstruktor | con.build | tests/constructio.cjs |
+| Uzasadnienia geometryczne | constructio/#dowod | con.proof | tests/constructio.cjs |

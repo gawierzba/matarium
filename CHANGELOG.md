@@ -1,5 +1,12 @@
 # Historia zmian
 
+## 1.5.0 — CONSTRUCTIO
+- Trzy prowadzone konstrukcje: symetralna, dwusieczna, trójkąt BBB, z kontrolą warunków istnienia.
+- Laboratorium przystawania: BBB/BKB/KBK oraz kontrprzykłady KKK i B­B­K; obrót, odbicie, nakładanie.
+- Sześć umiejętności CORE, trening zamknięty z wyjaśnieniami. Nie zastępuje otwartego dowodu ani swobodnych konstrukcji cyrklem.
+- Aktualizacja wspólnej nawigacji, PWA i macierzy zakresu.
+- 6749 sprawdzonych przypadków silnika: 1728 trójek długości, 132 konfiguracje symetralnej, 1288 konfiguracji dwusiecznej, jeden kontrprzykład SSA, 3600 zadań (kontrole struktury). Brak pełnego testu przeglądarkowego.
+
 ## 1.4.0 — POLYNOMIA
 - Osobny silnik wielomianów o współczynnikach całkowitych (x, y, a, b), limit stopnia 8.
 - Sześć tematów w CORE; zachowany stary profil, bez zmiany formatu.
