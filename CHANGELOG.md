@@ -1,5 +1,8 @@
 # Historia zmian
 
+## 1.15.1 — STATISTICA 2: czytelność i kontrola wykresów
+- Poprawna ramka SVG przy zmianie diagramu na wykres, czytelne etykiety, poprawny wykres po ocenie, czyszczenie niepoprawnego podglądu. Skrócona oś w laboratorium rzeczywiście zaczyna się powyżej zera.
+
 ## 1.15.0 — STATISTICA 2
 - Diagramy kołowe i ich samodzielna konstrukcja, tworzenie wykresów liniowych, porównywanie dwóch serii na wspólnej skali, średnia po połączeniu grup, analiza skróconej osi słupków.
 - Sześć umiejętności CORE, własne dane, pakiet offline. Testy geometrii wycinków i obliczeń; bez testu rzeczywistej przeglądarki.
