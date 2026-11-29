@@ -60,6 +60,16 @@ function oracle(q){let integrated=integrationOracle(q);if(integrated!==null)retu
  const z=(q.question.replace(/−/g,'-').replace(/-\s+(?=\d)/g,'-').match(/-?\d+(?:[,.]\d+)?/g)||[]).map(x=>Number(x.replace(',','.'))),[a,b,c,d,e,f,g,h]=z;
  const gcd2=(a,b)=>b?gcd2(b,a%b):Math.abs(a);const roman=s=>{let m={I:1,V:5,X:10,L:50,C:100,D:500,M:1000};return [...s].reduce((n,x,i)=>n+(m[x]<m[s[i+1]]?-m[x]:m[x]),0)};
  switch(q.id){
+ case "openPackages": {let k=gcd2(a,b);return [k,a/k,(a+b)/k]}
+ case "openOffers": {let x=a*(1-b/100),y=c-d;return [x,y,x-y]}
+ case "openFractionTotal": {let x=12*(a/b+c/d);return [x,12-x,e/(1-a/b-c/d)]}
+ case "openTicketsPercent": {let y=b*(1-c/100);return [y,a*b-d,(a*b-d)/(b-y)]}
+ case "openFormula": {return [b+c,2*a,2*a/(b+c)]}
+ case "openPyramidCube": {return [a*a,a**3/3,2*a**3/3]}
+ case "openTiles": {let P=a*b-c*d,N=Math.ceil(P/e);return [P,N,N*f]}
+ case "openCircleTrack": {return [2*a*c,2*a*b*c,2*a*b*c/1000]}
+ case "openProbability": {let n=a+b+c;return [n,a*(a-1),a*(a-1)/(n*(n-1))]}
+ case "openMean": {return [a*b,a*b-c,(a*b-c)/(a-1)]}
  case "numGcd": {return [gcd2(a,b)]}
  case "numLcm": {return [a*b/gcd2(a,b)]}
  case "numPrime": {{let k=0;while(a%2===0){k++;a/=2}return [k]}}
@@ -131,7 +141,7 @@ for(let id of Object.keys(E.families))for(let i=0;i<200;i++){
  if(closed){assert(C.active.includes(q.skill),id+' missing skill');assert(q.options.length===4&&q.options.filter(x=>x.ok).length===1,id+' options');assert(q.options.every((x,j)=>q.options.every((y,k)=>j===k||!E.equal(E.str(x.v),y.v))),id+' duplicate')}
  stats.examVariants++;
 }
-let proofs=new Set();for(let i=0;i<300;i++){let p=S.build(i%2?20:21);assert(S.valid(p)&&p.tasks.length===p.format&&p.tasks.reduce((n,q)=>n+q.points,0)===30,'paper');assert(p.tasks.filter(q=>q.kind==='open').length===6,'open count');assert(S.report(p).closed===0&&S.report(p).pending===6,'blank paper');proofs.add(p.tasks.at(-1).id);for(let j=0;j<p.tasks.length;j++){let q=p.tasks[j];if(q.kind==='open'){assert(q.rubric.length===q.points+1,'rubric');p.manual[j]=q.points}else{let a=q.format==='single'?q.options.findIndex(x=>x.ok):q.format==='tf'?q.stat.map(s=>s.ok):q.parts.map(x=>x.options.indexOf(x.answer));assert(S.closedGrade(q,a)===1,'closed grade');p.answers[j]=a}}assert(S.report(p).graded===30&&S.report(p).complete,'total');stats.simulators++}assert(proofs.size===3,'proof diversity');stats.proofTypes=proofs.size;
+let proofs=new Set();for(let i=0;i<300;i++){let p=S.build(i%2?20:21);assert(S.valid(p)&&p.tasks.length===p.format&&p.tasks.reduce((n,q)=>n+q.points,0)===30,'paper');assert(p.tasks.filter(q=>q.kind==='open').length===6,'open count');assert(S.report(p).closed===0&&S.report(p).pending===6,'blank paper');proofs.add(p.tasks.at(-1).id);for(let j=0;j<p.tasks.length;j++){let q=p.tasks[j];if(q.kind==='open'){assert(q.rubric.length===q.points+1,'rubric');p.manual[j]=q.points}else{let a=q.format==='single'?q.options.findIndex(x=>x.ok):q.format==='tf'?q.stat.map(s=>s.ok):q.parts.map(x=>x.options.indexOf(x.answer));assert(S.closedGrade(q,a)===1,'closed grade');p.answers[j]=a}}assert(S.report(p).graded===30&&S.report(p).complete,'total');stats.simulators++}assert(proofs.size===8,'proof diversity');stats.proofTypes=proofs.size;
 for(let k of W.groups)for(let i=0;i<10;i++){let w=W.build({mode:'topic',group:k,count:20});assert(W.valid(w)&&new Set(w.tasks.map(q=>q.question)).size===20,'worksheet '+k);assert(w.tasks.every(q=>W.solution(q).steps.length>0),'key');stats.worksheets++}
 for(let n=1;n<=3999;n++){let x=R.inspect(R.encode(n));assert(x.ok&&x.value===n,'roman '+n);stats.roman++}
 for(let s of ['IIII','VV','IL','IC','IIV','MMMM','0'])assert(!R.inspect(s).ok,'invalid roman '+s);

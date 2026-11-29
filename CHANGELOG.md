@@ -1,5 +1,11 @@
 # Historia zmian
 
+## 1.18.1 — INTEGRATIO 2.1
+- 10 nowych wieloetapowych zadań otwartych: podzielność, rabaty, ułamki, równania, wzory, geometria przestrzenna, opakowania, okręgi, zliczanie i średnia.
+- 5 nowych pełnych dowodów, łącznie 8 schematów dowodzenia w symulatorze; karty ARGUMENTA z dowodami i kontrprzykładami.
+- Kryteria częściowe dopasowane do nowych zadań. Punkty kontrolne EXAM/TUTOR pozostają treningowe, nie automatyczną oceną dowodu.
+- Bez zmian w formacie egzaminu i dotychczasowych zapisach.
+
 ## 1.18.0 — INTEGRATIO 2.0, etap 1
 - Wspólny rejestr rodzin EXAM/TUTOR/WORKSHEETS/SIMULATOR z umiejętnościami i grupami.
 - 16 autorskich rodzin: NWD/NWW, czynniki pierwsze, rachunek, pierwiastki, notacja wykładnicza, współczynniki wymierne, okręgi, współrzędne, procenty w algebrze, kontrprzykłady.
