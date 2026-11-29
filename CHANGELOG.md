@@ -1,5 +1,12 @@
 # Historia zmian
 
+## 1.18.5 — INTEGRATIO 2.4: indywidualne pokrycie materiału
+- Osobisty panel `/pokrycie/` z 157 wymaganiami priorytetowymi, pięcioma rozłącznymi stanami aktywności oraz osobnym filtrem działu po egzaminie.
+- Rozróżnienie bezpośrednich prób, pokrewnych umiejętności CORE, powtórek, braku zapisu i pracy ręcznej; brak automatycznego zaliczania podstawy.
+- Filtry, wyszukiwanie, sugestie, odsyłacze do wybranej rodziny EXAM i kart papierowych; odczyt lokalnych danych bez dopisywania postępu.
+- Reguła powtórki: ostatni błąd/podpowiedź lub wynik EXAM poniżej 70%; nie jest kryterium CKE. Historia CORE ograniczona do 200 wpisów.
+
+
 ## 1.18.4 — INTEGRATIO 2.3b: praca ręczna
 - 10 osobnych rodzin zadań papierowych: konstrukcje, pomiary, siatki, dane, zadanie autorskie, wyrażenia symboliczne i współrzędne.
 - Nowy tryb kart pracy z filtrem wymagań, osobnym kluczem kryteriów, miejscem na rysunek i diagramami rozwiązań. Odcinek kontrolny 50 mm, druk 100%.
