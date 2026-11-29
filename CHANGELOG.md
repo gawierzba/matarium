@@ -1,5 +1,9 @@
 # Historia zmian
 
+## 1.9.4 — SCRIPTUM
+- Dodawanie i odejmowanie pisemne z przeniesieniami i pożyczkami, mnożenie z iloczynami częściowymi, dzielenie z ilorazem i resztą.
+- Cztery umiejętności CORE, własne przykłady bez zmiany profilu, trzy poziomy, pakiet offline. Rachunek na liczbach naturalnych; dziesiętne i zadania papierowe do rozbudowy.
+
 ## 1.9.3 — AUDIT 2.0
 - Korekta odmiany, instrukcji, założeń losowań i poleceń w generatorach oraz opisów pracowni.
 - Wymaganie postaci zredukowanej przy upraszczaniu wyrażeń; poprawa modelu pola.

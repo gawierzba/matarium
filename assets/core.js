@@ -3,6 +3,10 @@
 'use strict';
 const DAY=86400000, KEY='matarium-core-v1', OLD='matarium-fractions-v1';
 const graph={
+ 'script.add':{name:'Dodawanie pisemne',group:'Działania pisemne',url:'scriptum/#trening',choice:'add',requires:["num.int"]},
+ 'script.sub':{name:'Odejmowanie pisemne',group:'Działania pisemne',url:'scriptum/#trening',choice:'sub',requires:["script.add"]},
+ 'script.mul':{name:'Mnożenie pisemne',group:'Działania pisemne',url:'scriptum/#trening',choice:'mul',requires:["script.add"]},
+ 'script.div':{name:'Dzielenie pisemne',group:'Działania pisemne',url:'scriptum/#trening',choice:'div',requires:["script.mul","script.sub"]},
  'ana.chart':{name:"Tworzenie wykresów",group:'Dane i losowość',url:'analytica/#trening',choice:'chart',requires:["stats.chart"]},
  'ana.read':{name:"Interpretacja wykresów liniowych",group:'Dane i losowość',url:'analytica/#trening',choice:'read',requires:["stats.chart","num.int"]},
  'ana.inequality':{name:"Nierówności na osi liczbowej",group:'Dane i losowość',url:'analytica/#trening',choice:'inequality',requires:["num.int"]},

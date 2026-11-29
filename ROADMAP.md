@@ -13,6 +13,7 @@
 - [ ] ANALYTICA: test przeglądarkowy, recenzja dydaktyczna i dalsza rozbudowa zadań otwartych.
 - [x] 1.9.2 — INTEGRATIO: 31 rodzin EXAM/TUTOR/kart pracy, nowe sygnały diagnostyczne, zróżnicowanie symulatora, metadane prób i dokumentacja.
 - [x] 1.9.3 — AUDIT 2.0: korekty języka, poleceń, oceny zredukowanych wyrażeń, zakresu i regresja; macierz rozdziałów w CURRICULUM.md.
+- [x] 1.9.4 — SCRIPTUM: cztery algorytmy pisemne liczb naturalnych, własne przykłady, trening etapowy i CORE.
 - [ ] Uzupełnienia dydaktyczne i mapowanie wszystkich podpunktów podstawy (priorytety w AUDYT-2.0-2026-11-29.md).
 - [ ] Test przeglądarek, dostępność, druk, aktualizacja offline i niezależna recenzja przed wydaniem 2.0.
 

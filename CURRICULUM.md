@@ -111,3 +111,13 @@ Stan na 29.11.2026. **Przegląd na poziomie rozdziałów, nie wszystkich podpunk
 **Uwaga dotycząca CONSTRUCTIO:** cechy przystawania i konstrukcja trójkąta z trzech boków nie są treściami dodatkowymi w całości. Wspólna rodzina con.build zawiera także przykłady związane z symetralną/dwusieczną, dlatego do czasu jej rozdzielenia została ostrożnie wyłączona z automatycznego losowania. Wybór tematyczny pozostaje możliwy.
 
 Źródła: [podstawa ZPE](https://zpe.gov.pl/podstawa-programowa/szkola-podstawowa/matematyka), [informator CKE 2024/25](https://bip.cke.gov.pl/attachments/download/9817), [nowa podstawa z 2026 r.](https://eli.gov.pl/eli/DU/2026/378/ogl/pol). Dla nowej podstawy potrzebna jest osobna macierz według roczników.
+
+
+### SCRIPTUM — działania pisemne
+| Umiejętność | Pracownia | Test |
+|---|---|---|
+| Dodawanie liczb naturalnych | scriptum/#trening · script.add | tests/scriptum.cjs |
+| Odejmowanie liczb naturalnych | scriptum/#trening · script.sub | tests/scriptum.cjs |
+| Mnożenie liczb naturalnych | scriptum/#trening · script.mul | tests/scriptum.cjs |
+| Dzielenie z resztą liczb naturalnych | scriptum/#trening · script.div | tests/scriptum.cjs |
+Dział IV–VI II: uzupełniono algorytmy liczb naturalnych. Nie jest to jeszcze pełne pokrycie działań pisemnych na ułamkach dziesiętnych.
