@@ -121,3 +121,5 @@ Stan na 29.11.2026. **Przegląd na poziomie rozdziałów, nie wszystkich podpunk
 | Mnożenie liczb naturalnych | scriptum/#trening · script.mul | tests/scriptum.cjs |
 | Dzielenie z resztą liczb naturalnych | scriptum/#trening · script.div | tests/scriptum.cjs |
 Dział IV–VI II: uzupełniono algorytmy liczb naturalnych. Nie jest to jeszcze pełne pokrycie działań pisemnych na ułamkach dziesiętnych.
+
+Powiązania z EXAM / TUTOR / kartami pracy: scriptAdd, scriptSub, scriptMul, scriptDiv. Oceniają wynik liczbowy, a nie zapis algorytmu.

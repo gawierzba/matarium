@@ -1,5 +1,9 @@
 /* Independent numerical oracles from question data; not a certification of pedagogy. */
 function integrationOracle(q){let z=(q.question.replace(/−/g,'-').replace(/-\s+(?=\d)/g,'-').match(/-?\d+/g)||[]).map(Number),[a,b,c,d]=z,g=(x,y)=>y?g(y,x%y):Math.abs(x);switch(q.id){
+case 'scriptAdd':return a+b;
+case 'scriptSub':return a-Math.abs(b);
+case 'scriptMul':return a*b;
+case 'scriptDiv':return a%b;
 case 'polyMono':case 'polyDistribute':return a*b;
 case 'polyReduce':return a+c;
 case 'polyProduct':return a+b;

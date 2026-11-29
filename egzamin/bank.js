@@ -12,6 +12,12 @@ const closed=(question,answer,wrong,why,skill=null)=>({question,answer,wrong,why
 const open=(question,steps,diagram='',proof='')=>({question,steps,diagram,proof,kind:'open',points:steps.length});
 const romanNum=n=>[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].map(([v,t])=>{let k=Math.floor(n/v);n%=v;return t.repeat(k)}).join('');
 const families={
+
+ scriptAdd:{name:'SCRIPTUM — dodawanie',kind:'closed',skill:'script.add',make(l){let a=rand(100,99999),b=rand(100,9999),n=a+b;return closed('Oblicz pisemnie: '+a+' + '+b+'. Zaznacz otrzymany wynik.',n,[[n+10,'Sprawdź przeniesienie między kolumnami.'],[n+100,'Sprawdź kolumnę setek.'],[n+1000,'Sprawdź ustawienie cyfr.']],'Suma wynosi '+n+'. Ustaw cyfry według ich rzędów i dodawaj od prawej.','script.add')}},
+ scriptSub:{name:'SCRIPTUM — odejmowanie',kind:'closed',skill:'script.sub',make(l){let a=rand(1000,9999),b=rand(100,a),n=a-b;return closed('Oblicz pisemnie: '+a+' − '+b+'. Zaznacz otrzymany wynik.',n,[[n+10,'Sprawdź pożyczki.'],[n+100,'Sprawdź rząd setek.'],[n+1,'Sprawdź jedności.']],'Różnica wynosi '+n+'. Sprawdź: '+n+' + '+b+' = '+a+'.','script.sub')}},
+ scriptMul:{name:'SCRIPTUM — mnożenie',kind:'closed',skill:'script.mul',make(l){let a=rand(100,999),b=rand(12,99),n=a*b;return closed('Oblicz pisemnie: '+a+' × '+b+'. Zaznacz otrzymany wynik.',n,[[a*(b%10)+a*Math.floor(b/10),'Uwzględnij rząd dziesiątek mnożnika.'],[n+10,'Sprawdź przeniesienia.'],[n-100,'Sprawdź sumę iloczynów częściowych.']],'Iloczyny częściowe: '+a*(b%10)+' oraz '+a*(b-b%10)+'. Ich suma to '+n+'.','script.mul')}},
+ scriptDiv:{name:'SCRIPTUM — dzielenie z resztą',kind:'closed',skill:'script.div',make(l){let b=rand(12,99),q=rand(10,999),r=rand(0,b-1),a=b*q+r;return closed('Wykonaj pisemnie dzielenie '+a+' przez '+b+' z resztą. Podaj resztę.',r,[[(r+1)%b,'Sprawdź odejmowanie w ostatnim kroku.'],[(r+2)%b,'Sprawdź ostatnią cyfrę ilorazu.'],[b,'Reszta musi być mniejsza od dzielnika.']],a+' = '+b+' × '+q+' + '+r+'. Reszta wynosi '+r+'.','script.div')}},
+
  ...(function integrated(rand,closed){
  const F={};const add=(id,skill,name,make,additional=false)=>F[id]={name:name+(additional?" (rozszerzenie)":""),kind:"closed",skill,additional,make};
  const Q=(text,n,w,why,skill,code)=>closed(text,n,w.map((v,i)=>[v,why,i===0?code:undefined]),why,skill);

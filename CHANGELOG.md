@@ -1,5 +1,9 @@
 # Historia zmian
 
+## 1.9.5 — SCRIPTUM, integracja i korekta zapisu
+- Poprawiono wiersz dopisywanej cyfry przy dzieleniu; rozszerzono zakres dodawania i odejmowania do sześciu cyfr dla obu liczb.
+- Cztery rodziny zadań w EXAM, TUTOR i kartach pracy (86 rodzin łącznie). Ocena wyniku liczbowego nie zastępuje kontroli zapisu pisemnego w pracowni.
+
 ## 1.9.4 — SCRIPTUM
 - Dodawanie i odejmowanie pisemne z przeniesieniami i pożyczkami, mnożenie z iloczynami częściowymi, dzielenie z ilorazem i resztą.
 - Cztery umiejętności CORE, własne przykłady bez zmiany profilu, trzy poziomy, pakiet offline. Rachunek na liczbach naturalnych; dziesiętne i zadania papierowe do rozbudowy.
