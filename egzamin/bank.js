@@ -13,6 +13,18 @@ const open=(question,steps,diagram='',proof='')=>({question,steps,diagram,proof,
 const romanNum=n=>[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].map(([v,t])=>{let k=Math.floor(n/v);n%=v;return t.repeat(k)}).join('');
 const families={
  ...(function families(rand,closed){
+ const F={};const add=(id,k,name,make)=>F[id]={name:"SOLIDS 3 — "+name,kind:"closed",skill:"s3."+k,make};
+ function Q(t,n,w,why,k){return closed(t,n,w.map(v=>[v,"Sprawdź pole podstawy, obwód i wysokość."]),why,"s3."+k)}
+ const data=()=>{let W=rand(7,14),D=rand(6,12),c=rand(2,W-2),d=rand(2,D-2),h=rand(2,10),P=W*D-c*d,O=2*(W+D);return {W,D,c,d,h,P,O}};
+ const desc=m=>`Podstawę graniastosłupa prostego otrzymano przez wycięcie z narożnika prostokąta ${m.W} cm × ${m.D} cm mniejszego prostokąta ${m.c} cm × ${m.d} cm.`;
+ add("s3Base","base","pole podstawy",()=>{let m=data();return Q(desc(m)+" Oblicz pole podstawy w centymetrach kwadratowych.",m.P,[m.W*m.D,m.P+1,m.P-1],`${m.W} × ${m.D} − ${m.c} × ${m.d} = ${m.P} cm².`,"base")});
+ add("s3Volume","volume","objętość",()=>{let m=data(),n=m.P*m.h;return Q(desc(m)+` Wysokość graniastosłupa wynosi ${m.h} cm. Oblicz objętość w centymetrach sześciennych.`,n,[m.W*m.D*m.h,n+1,n-1],`(${m.W} × ${m.D} − ${m.c} × ${m.d}) × ${m.h} = ${n} cm³.`,"volume")});
+ add("s3Surface","surface","powierzchnia całkowita",()=>{let m=data(),n=2*m.P+m.O*m.h;return Q(desc(m)+` Wysokość wynosi ${m.h} cm. Oblicz pole powierzchni całkowitej w centymetrach kwadratowych.`,n,[m.P+m.O*m.h,n+1,n-1],`Pole podstawy: ${m.P} cm². Obwód podstawy: ${m.O} cm (wycięcie narożnika nie zmienia obwodu). 2 × ${m.P} + ${m.O} × ${m.h} = ${n} cm².`,"surface")});
+ add("s3Height","height","wysokość",()=>{let m=data(),v=m.P*m.h;return Q(`Objętość graniastosłupa prostego wynosi ${v} cm³, a pole podstawy ${m.P} cm². Oblicz wysokość w centymetrach.`,m.h,[m.h+1,m.h-1,m.h+2],`${v} : ${m.P} = ${m.h} cm.`,"height")});
+ return F
+})(rand,closed),
+
+ ...(function families(rand,closed){
  const F={};const add=(id,k,name,make)=>F[id]={name:"GEOMETRIA 2 — "+name,kind:"closed",skill:"g2."+k,make};
  function Q(t,n,wrong,why,k){return closed(t,n,wrong.map(v=>[v,"Sprawdź długości i metodę obliczenia."]),why,"g2."+k)}
  add("g2Area","area","pole figury L",l=>{let w=rand(7,14),h=rand(7,14),a=rand(2,w-2),b=rand(2,h-2),n=w*h-a*b;return Q(`Z narożnika prostokąta o wymiarach ${w} cm × ${h} cm wycięto prostokąt o wymiarach ${a} cm × ${b} cm. Oblicz pole pozostałej figury w centymetrach kwadratowych.`,n,[w*h,n+1,n-1],`${w} × ${h} − ${a} × ${b} = ${n} cm².`,"area")});

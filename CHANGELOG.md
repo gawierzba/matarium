@@ -1,5 +1,8 @@
 # Historia zmian
 
+## 1.17.1 — SOLIDS 3: integracja podstawowych zadań
+- Cztery rodziny EXAM/TUTOR/kart pracy (109 łącznie): pole podstawy, objętość, powierzchnia całkowita i wysokość graniastosłupa prostego. Bez otworów i brył złożonych w banku. Opisy parametrów zależne od modelu.
+
 ## 1.17.0 — SOLIDS 3
 - Graniastosłupy L/U, objętość, pole powierzchni, wysokość, rzut podstawy i obracany model przestrzenny SVG. Dwa rozszerzenia: złożone prostopadłościany i otwór przelotowy; wyłączone z adaptacyjnego treningu i oznaczone additional w CORE.
 - Sześć umiejętności CORE, testy niezależnym liczeniem sześcianów jednostkowych i ścian brzegowych. Bez testu rzeczywistej przeglądarki.

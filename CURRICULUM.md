@@ -216,3 +216,5 @@ Dział VII–VIII XI pkt 2: pola i objętości graniastosłupów prostych, równ
 - Wysokość z objętości: s3.height, tests/solids3.cjs.
 - Bryły złożone — rozszerzenie: s3.stack (additional: true), tests/solids3.cjs.
 - Otwór przelotowy — rozszerzenie: s3.hole (additional: true), tests/solids3.cjs.
+
+Powiązania EXAM/TUTOR/karty pracy: s3Base, s3Volume, s3Surface, s3Height. Rozszerzenia stack/hole nie są rodzinami EXAM.

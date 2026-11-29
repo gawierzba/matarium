@@ -35,7 +35,8 @@
 - [x] 1.16.1 — GEOMETRIA 2: integracja pięciu rodzin z bankiem.
 - [ ] GEOMETRIA 2: test przeglądarkowy i graficzne karty pracy.
 - [x] 1.17.0 — SOLIDS 3: graniastosłupy L/U, bryły złożone i otwory jako rozszerzenia.
-- [ ] SOLIDS 3: integracja podstawowych zadań z bankiem i test przeglądarkowy.
+- [x] 1.17.1 — SOLIDS 3: integracja czterech podstawowych rodzin EXAM/TUTOR/kart pracy.
+- [ ] SOLIDS 3: test przeglądarkowy i graficzne karty pracy.
 - [ ] Uzupełnienia dydaktyczne i mapowanie wszystkich podpunktów podstawy (priorytety w AUDYT-2.0-2026-11-29.md).
 - [ ] Test przeglądarek, dostępność, druk, aktualizacja offline i niezależna recenzja przed wydaniem 2.0.
 
