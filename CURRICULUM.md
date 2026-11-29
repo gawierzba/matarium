@@ -206,3 +206,13 @@ Powiązania EXAM/TUTOR/karty pracy: st2Pie, st2Share, st2Mean, st2Compare (kontr
 Dział IV–VI IX i XI, VII–VIII IX: pola i obwody, rozkład na prostsze figury, wyznaczanie wymiarów. Modele obejmują wielokąty ortogonalne i prostokąt z trójkątem, nie dowolne wielokąty.
 
 Powiązania EXAM/TUTOR/karty pracy: g2Area, g2Perimeter, g2Missing, g2Roof, g2Reverse (zadania tekstowe).
+
+
+### SOLIDS 3 — graniastosłupy i bryły złożone
+Dział VII–VIII XI pkt 2: pola i objętości graniastosłupów prostych, również nieprawidłowych. Źródło: https://zpe.gov.pl/podstawa-programowa/szkola-podstawowa/matematyka (sprawdzono 29.11.2026). L/U to zastosowania, nie osobne wymagania.
+- Pole i obwód podstawy: s3.base, tests/solids3.cjs.
+- Objętość graniastosłupa: s3.volume, tests/solids3.cjs.
+- Pole powierzchni całkowitej: s3.surface, tests/solids3.cjs.
+- Wysokość z objętości: s3.height, tests/solids3.cjs.
+- Bryły złożone — rozszerzenie: s3.stack (additional: true), tests/solids3.cjs.
+- Otwór przelotowy — rozszerzenie: s3.hole (additional: true), tests/solids3.cjs.

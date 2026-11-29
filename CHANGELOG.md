@@ -1,5 +1,9 @@
 # Historia zmian
 
+## 1.17.0 — SOLIDS 3
+- Graniastosłupy L/U, objętość, pole powierzchni, wysokość, rzut podstawy i obracany model przestrzenny SVG. Dwa rozszerzenia: złożone prostopadłościany i otwór przelotowy; wyłączone z adaptacyjnego treningu i oznaczone additional w CORE.
+- Sześć umiejętności CORE, testy niezależnym liczeniem sześcianów jednostkowych i ścian brzegowych. Bez testu rzeczywistej przeglądarki.
+
 ## 1.16.1 — GEOMETRIA 2: integracja i opisy wymiarów
 - Opisy suwaków zależne od figury. Pięć nowych rodzin EXAM/TUTOR/kart pracy (105 łącznie): pole, obwód z wcięciem, brakujący wymiar, prostokąt z trójkątem, wymiar z pola. Pole na siatce pozostaje ćwiczeniem graficznym pracowni.
 

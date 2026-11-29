@@ -3,6 +3,12 @@
 'use strict';
 const DAY=86400000, KEY='matarium-core-v1', OLD='matarium-fractions-v1';
 const graph={
+ 's3.base':{name:"Pole i obwód podstawy",group:'Geometria',url:'solids3/#trening',choice:'base',requires:["g2.area","g2.perimeter"]},
+ 's3.volume':{name:"Objętość graniastosłupa",group:'Geometria',url:'solids3/#trening',choice:'volume',requires:["s3.base","geo.solid"]},
+ 's3.surface':{name:"Pole powierzchni całkowitej",group:'Geometria',url:'solids3/#trening',choice:'surface',requires:["s3.base","geo.solid"]},
+ 's3.height':{name:"Wysokość z objętości",group:'Geometria',url:'solids3/#trening',choice:'height',requires:["s3.volume"]},
+ 's3.stack':{additional:true,name:"Bryły złożone — rozszerzenie",group:'Geometria',url:'solids3/#trening',choice:'stack',requires:["s3.volume","s3.surface"]},
+ 's3.hole':{additional:true,name:"Otwór przelotowy — rozszerzenie",group:'Geometria',url:'solids3/#trening',choice:'hole',requires:["s3.volume","s3.surface"]},
  'g2.area':{name:"Pole figury złożonej",group:'Geometria',url:'geometria2/#trening',choice:'area',requires:["geo.plane"]},
  'g2.perimeter':{name:"Obwód wielokąta",group:'Geometria',url:'geometria2/#trening',choice:'perimeter',requires:["geo.plane"]},
  'g2.missing':{name:"Brakujący wymiar",group:'Geometria',url:'geometria2/#trening',choice:'missing',requires:["geo.quad"]},
