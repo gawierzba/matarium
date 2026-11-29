@@ -1,5 +1,8 @@
 # Historia zmian
 
+## 1.16.1 — GEOMETRIA 2: integracja i opisy wymiarów
+- Opisy suwaków zależne od figury. Pięć nowych rodzin EXAM/TUTOR/kart pracy (105 łącznie): pole, obwód z wcięciem, brakujący wymiar, prostokąt z trójkątem, wymiar z pola. Pole na siatce pozostaje ćwiczeniem graficznym pracowni.
+
 ## 1.16.0 — GEOMETRIA 2
 - Figury L, U, schodkowe oraz prostokąt z trójkątem. Podział poziomy, pionowy i uzupełnienie do prostokąta (dla figur prostokątnych). Pole, obwód, brakujący bok, pole na siatce i zadanie odwrotne.
 - Sześć umiejętności CORE, wspólny model współrzędnych rysunku i obliczeń. Testy niezależnym wzorem pola wielokąta, zliczaniem kwadratów i długości brzegu. Bez testu fizycznej przeglądarki.

@@ -204,3 +204,5 @@ Powiązania EXAM/TUTOR/karty pracy: st2Pie, st2Share, st2Mean, st2Compare (kontr
 - Podział na prostokąt i trójkąt: g2.roof, tests/geometria2.cjs.
 - Wymiary z danego pola: g2.reverse, tests/geometria2.cjs.
 Dział IV–VI IX i XI, VII–VIII IX: pola i obwody, rozkład na prostsze figury, wyznaczanie wymiarów. Modele obejmują wielokąty ortogonalne i prostokąt z trójkątem, nie dowolne wielokąty.
+
+Powiązania EXAM/TUTOR/karty pracy: g2Area, g2Perimeter, g2Missing, g2Roof, g2Reverse (zadania tekstowe).

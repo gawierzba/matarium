@@ -13,6 +13,17 @@ const open=(question,steps,diagram='',proof='')=>({question,steps,diagram,proof,
 const romanNum=n=>[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].map(([v,t])=>{let k=Math.floor(n/v);n%=v;return t.repeat(k)}).join('');
 const families={
  ...(function families(rand,closed){
+ const F={};const add=(id,k,name,make)=>F[id]={name:"GEOMETRIA 2 — "+name,kind:"closed",skill:"g2."+k,make};
+ function Q(t,n,wrong,why,k){return closed(t,n,wrong.map(v=>[v,"Sprawdź długości i metodę obliczenia."]),why,"g2."+k)}
+ add("g2Area","area","pole figury L",l=>{let w=rand(7,14),h=rand(7,14),a=rand(2,w-2),b=rand(2,h-2),n=w*h-a*b;return Q(`Z narożnika prostokąta o wymiarach ${w} cm × ${h} cm wycięto prostokąt o wymiarach ${a} cm × ${b} cm. Oblicz pole pozostałej figury w centymetrach kwadratowych.`,n,[w*h,n+1,n-1],`${w} × ${h} − ${a} × ${b} = ${n} cm².`,"area")});
+ add("g2Perimeter","perimeter","obwód z wcięciem",l=>{let w=rand(8,16),h=rand(5,12),d=rand(2,h-1),c=rand(2,w-2),n=2*(w+h+d);return Q(`Prostokąt ma szerokość ${w} cm i wysokość ${h} cm. Z jego górnego boku wycięto prostokątne wcięcie o głębokości ${d} cm i szerokości ${c} cm, nieobejmujące narożników. Oblicz obwód pozostałej figury w centymetrach.`,n,[2*(w+h),n-1,n+1],`Wcięcie zastępuje fragment górnego boku odcinkiem tej samej długości i dodaje dwa boki o długości ${d} cm. Obwód: 2 × (${w} + ${h} + ${d}) = ${n} cm.`,"perimeter")});
+ add("g2Missing","missing","brakujący wymiar",()=>{let w=rand(10,20),a=rand(2,5),b=rand(2,4),n=w-a-b;return Q(`Szerokość figury schodkowej wynosi ${w} cm. Trzy poziome odcinki schodków, ułożone od lewej do prawej, składają się na całą szerokość. Pierwszy ma ${a} cm, drugi ${b} cm. Jaką długość w centymetrach ma trzeci odcinek?`,n,[n+1,n-1,n+2],`${w} − ${a} − ${b} = ${n} cm.`,"missing")});
+ add("g2Roof","roof","prostokąt i trójkąt",()=>{let w=2*rand(2,8),h=rand(3,10),t=rand(2,8),n=w*h+w*t/2;return Q(`Do prostokąta o szerokości ${w} cm i wysokości ${h} cm dołączono z zewnątrz trójkąt o podstawie równej całej szerokości prostokąta i wysokości ${t} cm. Figury mają tylko wspólną podstawę. Oblicz łączne pole w centymetrach kwadratowych.`,n,[w*h,n+1,n-1],`${w} × ${h} + ${w} × ${t} / 2 = ${n} cm².`,"roof")});
+ add("g2Reverse","reverse","wymiar z pola",()=>{let w=rand(7,15),h=rand(6,12),d=rand(2,h-2),a=rand(2,w-2),p=w*h-a*d;return Q(`Z narożnika prostokąta o wymiarach ${w} cm × ${h} cm wycięto mniejszy prostokąt o wysokości ${d} cm. Pole pozostałej figury wynosi ${p} cm². Oblicz szerokość wycięcia w centymetrach.`,a,[a+1,a-1,a+2],`(${w} × ${h} − ${p}) / ${d} = ${a} cm.`,"reverse")});
+ return F
+})(rand,closed),
+
+ ...(function families(rand,closed){
  const F={};function add(id,skill,name,make){F[id]={name:"STATISTICA 2 — "+name,kind:"closed",skill:"st2."+skill,make}}
  function Q(t,n,w,why,k){return closed(t,n,w.map(v=>[v,"Sprawdź dane i sposób obliczenia."]),why,"st2."+k)}
  add("st2Pie","pie","kąt wycinka",l=>{let total=[20,30,40][(l||1)-1],n=rand(2,total-2),a=n*360/total;return Q(`W ankiecie zebrano ${total} odpowiedzi. Kategorię A wybrało ${n} osób (każda osoba oddała jedną odpowiedź). Ile stopni ma odpowiadający jej wycinek diagramu kołowego?`,a,[a+1,a-1,a+2],`${n} / ${total} × 360° = ${a}°. `,"pie")});
