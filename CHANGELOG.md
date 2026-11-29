@@ -1,5 +1,8 @@
 # Historia zmian
 
+## 1.8.1 — ANALYTICA
+- Weryfikator samodzielnej listy ciągów: braki, niedozwolone wyniki i duplikaty. Dopasowanie zakresu odcinków do siatki, stała skala wykresu w zadaniach odczytu.
+
 ## 1.8.0 — ANALYTICA
 - Własne dane, wykres liniowy i słupkowy, odczyt i interpretacja danych; samodzielne budowanie wykresu w treningu.
 - Oś nierówności z otwartym i zamkniętym końcem, punkty kratowe na odcinku, drzewa dwu- i trzyetapowe z ograniczeniami i pełną listą ciągów.
