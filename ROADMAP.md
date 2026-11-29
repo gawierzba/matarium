@@ -21,7 +21,8 @@
 - [x] 1.11.0 — ARGUMENTA: dziewięć dowodów, sześć analiz błędów, sześć kontrprzykładów; sześć umiejętności CORE, samodzielny zapis z samooceną.
 - [ ] ARGUMENTA: poszerzenie banku, recenzja nauczycielska, karty pracy i sprawdzenie interfejsu w przeglądarce.
 - [x] 1.12.0 — SCRIPTUM 2: cztery działania pisemne na nieujemnych ułamkach dziesiętnych, dokładne dzielenie, CORE i własne przykłady.
-- [ ] SCRIPTUM 2: dzielenie z przybliżeniem, integracja z kartami pracy i test wizualny.
+- [x] 1.12.1 — SCRIPTUM 2: integracja z EXAM, TUTOR i kartami pracy.
+- [ ] SCRIPTUM 2: dzielenie z przybliżeniem i test wizualny.
 - [ ] Uzupełnienia dydaktyczne i mapowanie wszystkich podpunktów podstawy (priorytety w AUDYT-2.0-2026-11-29.md).
 - [ ] Test przeglądarek, dostępność, druk, aktualizacja offline i niezależna recenzja przed wydaniem 2.0.
 

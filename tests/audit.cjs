@@ -44,6 +44,7 @@ function oracle(q){let integrated=integrationOracle(q);if(integrated!==null)retu
  const z=(q.question.replace(/−/g,'-').replace(/-\s+(?=\d)/g,'-').match(/-?\d+(?:[,.]\d+)?/g)||[]).map(x=>Number(x.replace(',','.'))),[a,b,c,d,e,f,g,h]=z;
  const roman=s=>{let m={I:1,V:5,X:10,L:50,C:100,D:500,M:1000};return [...s].reduce((n,x,i)=>n+(m[x]<m[s[i+1]]?-m[x]:m[x]),0)};
  switch(q.id){
+ case 'decScriptAdd':return [a+b];case 'decScriptSub':return [a-Math.abs(b)];case 'decScriptMul':return [a*b];case 'decScriptDiv':return [a/b];
  case 'unitLength':case 'unitMass':return [a*100];
  case 'unitArea':return [a*10000];case 'unitVolume':case 'unitCapacity':return [a*1000];case 'unitTime':return [a*60];case 'unitSpeed':return [a/3.6];
  case 'romanRead':return [roman(q.question.match(/\b[IVXLCDM]+\b/)[0])];case 'romanUse':{let [x,y]=q.question.match(/\b[IVXLCDM]+\b/g);return [roman(x)-roman(y)]}

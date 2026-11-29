@@ -157,3 +157,5 @@ Przekrojowo: rozumowanie i argumentacja, podzielność, algebra i geometria. Wł
 - Mnożenie ułamków dziesiętnych: decscript.mul, tests/scriptum2.cjs.
 - Dzielenie ułamków dziesiętnych: decscript.div, tests/scriptum2.cjs.
 Dział IV–VI V: działania pisemne na ułamkach dziesiętnych. Dzielenie dokładne w ograniczonym zakresie, bez dzielenia z przybliżeniem.
+
+Powiązania EXAM/TUTOR/karty pracy: decScriptAdd, decScriptSub, decScriptMul, decScriptDiv (kontrola wyniku liczbowego).

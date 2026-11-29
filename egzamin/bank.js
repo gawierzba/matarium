@@ -12,6 +12,19 @@ const closed=(question,answer,wrong,why,skill=null)=>({question,answer,wrong,why
 const open=(question,steps,diagram='',proof='')=>({question,steps,diagram,proof,kind:'open',points:steps.length});
 const romanNum=n=>[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].map(([v,t])=>{let k=Math.floor(n/v);n%=v;return t.repeat(k)}).join('');
 const families={
+ ...(function family(rand,closed){
+ const F={},fmt=(n,s)=>{let t=String(n).padStart(s+1,"0");return t.slice(0,-s)+","+t.slice(-s)};
+ const name={add:"dodawanie",sub:"odejmowanie",mul:"mnożenie",div:"dzielenie"};
+ for(let k of Object.keys(name)){let id="decScript"+k[0].toUpperCase()+k.slice(1),skill="decscript."+k;F[id]={name:"SCRIPTUM 2 — "+name[k],kind:"closed",skill,make(l){
+ let s=l===1?1:l===2?2:3,a=rand(20,99),b=rand(1,99),x,y,n,d,why;
+ if(k==="add"||k==="sub"){let t=10**(s-1);if(k==="sub")a=Math.max(a,Math.ceil(b/t));x=fmt(a,1);y=fmt(b,s);n=k==="add"?a*t+b:a*t-b;d=10**s;why="Wyrównaj przecinki i dopisz zera: "+fmt(a*t,s)+(k==="add"?" + ":" − ")+y+" = "+fmt(n,s)+"."}
+ else if(k==="mul"){x=fmt(a,1);y=fmt(b,s);n=a*b;d=10**(s+1);why="Pomnóż "+a+" przez "+b+". Otrzymasz "+n+". Wstaw przecinek, odliczając "+(s+1)+" miejsca od prawej: "+fmt(n,s+1)+"."}
+ else{let q=rand(2,99),b=rand(2,25);x=fmt(b*q,s+1);y=fmt(b,s);n=q;d=10;why="Pomnóż dzielną i dzielnik przez "+10**(s+1)+". Otrzymasz "+b*q+" : "+b*10+" = "+fmt(q,1)+"."}
+ let symbol={add:"+",sub:"−",mul:"×",div:":"}[k];return closed("Oblicz pisemnie: "+x+" "+symbol+" "+y+". Zaznacz otrzymany wynik.",n/d,[[(n+1)/d,"Sprawdź ostatnią cyfrę wyniku."],[(n+10)/d,"Sprawdź położenie cyfr i przecinka."],[(n+100)/d,"Sprawdź rachunek pisemny."]],why,skill)
+ }}}
+ return F
+})(rand,closed),
+
 
  scriptAdd:{name:'SCRIPTUM — dodawanie',kind:'closed',skill:'script.add',make(l){let a=rand(100,99999),b=rand(100,9999),n=a+b;return closed('Oblicz pisemnie: '+a+' + '+b+'. Zaznacz otrzymany wynik.',n,[[n+10,'Sprawdź przeniesienie między kolumnami.'],[n+100,'Sprawdź kolumnę setek.'],[n+1000,'Sprawdź ustawienie cyfr.']],'Suma wynosi '+n+'. Ustaw cyfry według ich rzędów i dodawaj od prawej.','script.add')}},
  scriptSub:{name:'SCRIPTUM — odejmowanie',kind:'closed',skill:'script.sub',make(l){let a=rand(1000,9999),b=rand(100,a),n=a-b;return closed('Oblicz pisemnie: '+a+' − '+b+'. Zaznacz otrzymany wynik.',n,[[n+10,'Sprawdź pożyczki.'],[n+100,'Sprawdź rząd setek.'],[n+1,'Sprawdź jedności.']],'Różnica wynosi '+n+'. Sprawdź: '+n+' + '+b+' = '+a+'.','script.sub')}},
