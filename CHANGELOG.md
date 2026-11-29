@@ -1,5 +1,9 @@
 # Historia zmian
 
+## 1.9.9 — MENSURA: dokładne wskazywanie i powiększenie
+- Znacznik skali linijki i kątomierza, wskazywanie punktów z poziomu przyboru, powiększenie 150% i 200% z przesuwaniem widoku. Ochrona przed przypadkowym nadpisaniem kompletu punktów.
+- Dodatkowe testy tolerancji, granic tablicy i równoległości; geometria modeli sprawdzona obliczeniowo, nie na urządzeniu dotykowym.
+
 ## 1.9.8 — MENSURA
 - Wirtualna linijka, kątomierz i cyrkiel; osobne warstwy odpowiedzi i rysunków pomocniczych, dotyk, suwaki i sterowanie klawiaturą.
 - Osiem umiejętności CORE, pomiary do pełnego mm/stopnia, ocena rysunków z tolerancją ±1 mm/1°. Konstrukcja BBB oceniana przez długości boków, nie przez kolejność operacji.

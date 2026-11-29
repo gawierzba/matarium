@@ -15,6 +15,7 @@
 - [x] 1.9.3 — AUDIT 2.0: korekty języka, poleceń, oceny zredukowanych wyrażeń, zakresu i regresja; macierz rozdziałów w CURRICULUM.md.
 - [x] 1.9.6 — SCRIPTUM: korekta zapisu kolumnowego po uwagach z telefonu, testy położenia cyfr.
 - [x] 1.9.4 — SCRIPTUM: cztery algorytmy pisemne liczb naturalnych, własne przykłady, trening etapowy i CORE.
+- [x] 1.9.9 — MENSURA: znacznik skali, powiększenie i precyzyjna obsługa.
 - [x] 1.9.8 — MENSURA: przybory geometryczne, pomiary, rysowanie i konstrukcja BBB, osiem umiejętności CORE.
 - [ ] MENSURA: test dotyku i klawiatury w rzeczywistych przeglądarkach, karty pracy i ćwiczenia pomiarowe na papierze.
 - [ ] Uzupełnienia dydaktyczne i mapowanie wszystkich podpunktów podstawy (priorytety w AUDYT-2.0-2026-11-29.md).
