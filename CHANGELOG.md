@@ -1,5 +1,12 @@
 # Historia zmian
 
+## 1.9.3 — AUDIT 2.0
+- Korekta odmiany, instrukcji, założeń losowań i poleceń w generatorach oraz opisów pracowni.
+- Wymaganie postaci zredukowanej przy upraszczaniu wyrażeń; poprawa modelu pola.
+- Rozszerzenia odróżnione w automatycznych rekomendacjach i doborze egzaminacyjnym; konstrukcje trójkątów wymagają wydzielenia z rodziny mieszanej.
+- Regresja: 16 400 wariantów EXAM, 27 000 wartości, 300 arkuszy, 190 kart pracy. Szczegóły i ograniczenia w AUDYT-2.0-2026-11-29.md.
+- Macierz rozdziałów podstawy 2024. Wydanie 2.0 pozostaje otwarte do uzupełnień, recenzji i testu przeglądarek.
+
 ## 1.9.2 — INTEGRATIO
 - 31 nowych rodzin liczbowych w EXAM, TUTOR i kartach pracy (82 rodziny banku łącznie). Każda nowa umiejętność ma własną rodzinę. Są to zadania liczbowe i punkty kontrolne, nie automatyczna ocena pełnego dowodu, konstrukcji lub rysunku.
 - Trzy rodziny dotyczące obliczeń brył obrotowych oznaczono jako rozszerzenia; nie trafiają do automatycznego doboru EXAM, pełnego symulatora ani przekrojowych kart pracy. Dostępne przez wybór tematu. Zakres pozostałych wymaga recenzji względem CKE.

@@ -48,9 +48,9 @@ Nie jest to kompletna macierz wymagań CKE. Wymaga porównania z dokumentami źr
 | poly.verify | polyVerify | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
 | con.triangle | conTriangle | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
 | con.sss | conCongruence | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
-| con.perp | conPerp | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
-| con.bisect | conBisect | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
-| con.build | conBuild | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
+| con.perp | conPerp | Wybór tematyczny; conBuild: mieszana rodzina, wydzielić BBB |
+| con.bisect | conBisect | Wybór tematyczny; conBuild: mieszana rodzina, wydzielić BBB |
+| con.build | conBuild | Wybór tematyczny; conBuild: mieszana rodzina, wydzielić BBB |
 | con.proof | conProof | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
 | s2.recognize | s2Recognize | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
 | s2.prism | s2Prism | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
@@ -71,3 +71,43 @@ Nie jest to kompletna macierz wymagań CKE. Wymaga porównania z dokumentami źr
 | ana.lattice | anaLattice | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
 | ana.tree | anaTree | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
 | ana.count | anaCount | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
+
+## AUDIT 2.0 — macierz rozdziałów podstawy 2024 (egzamin 2027)
+
+Stan na 29.11.2026. **Przegląd na poziomie rozdziałów, nie wszystkich podpunktów.** „Aktywny” oznacza istniejącą lekcję i/lub trening, nie potwierdzone pełne pokrycie. „Częściowy” oznacza zidentyfikowaną lukę lub brak dostatecznej weryfikacji. Przypisanie nie oznacza zatwierdzenia przez CKE.
+
+| Klasy / dział | Obszar | Pracownia lub trening | Stan i dalsza praca |
+|---|---|---|---|
+| IV–VI I | Liczby naturalne w dziesiątkowym układzie pozycyjnym | Liczby, liczby rzymskie, PRACTICA | Aktywny; uzupełnić rozkład pozycyjny i kontrolę zaokrąglania |
+| IV–VI II | Działania na liczbach naturalnych | Liczby, TUTOR | Częściowy; algorytmy pisemne, iloraz z resztą i samodzielny zapis |
+| IV–VI III | Liczby całkowite | Liczby, PRACTICA | Aktywny; sprawdzić pełny zakres działań |
+| IV–VI IV | Ułamki zwykłe i dziesiętne | Ułamki, jednostki | Częściowy; liczby mieszane, reprezentacje, rozwinięcia, odwrotność |
+| IV–VI V | Działania na ułamkach | Ułamki, EXAM | Częściowy; działania pisemne i liczby mieszane |
+| IV–VI VI | Elementy algebry | Algebra, POLYNOMIA | Aktywny |
+| IV–VI VII | Proste i odcinki | Geometria, CONSTRUCTIO | Częściowy; rzeczywisty pomiar z dokładnością do 1 mm |
+| IV–VI VIII | Kąty | Geometria | Częściowy; samodzielny pomiar i rysowanie z dokładnością do 1° |
+| IV–VI IX | Wielokąty, koła i okręgi | Geometria, CONSTRUCTIO | Częściowy; konstrukcja trójkąta z trzech boków, osie symetrii |
+| IV–VI X | Bryły | SOLIDS, SOLIDS 2 | Częściowy; samodzielne rysowanie siatek |
+| IV–VI XI | Obliczenia w geometrii | Geometria, SOLIDS, jednostki | Aktywny; pełny zakres jednostek i zadań złożonych do kontroli |
+| IV–VI XII | Obliczenia praktyczne | PRACTICA, procenty, jednostki | Aktywny; urozmaicić zadania wieloetapowe |
+| IV–VI XIII | Statystyka opisowa | Statystyka, ANALYTICA | Częściowy; samodzielne zbieranie danych |
+| IV–VI XIV | Zadania tekstowe | STRATEGY, EXAM, PRACTICA | Częściowy; samodzielne układanie zadań i ocena zapisu |
+| VII–VIII I | Potęgi | Potęgi | Aktywny |
+| VII–VIII II | Pierwiastki | Potęgi, Pitagoras | Aktywny |
+| VII–VIII III | Wyrażenia algebraiczne | Algebra, POLYNOMIA | Aktywny; rozszerzyć współczynniki wymierne |
+| VII–VIII IV | Przekształcanie wyrażeń | POLYNOMIA, Algebra | Częściowy; współczynniki wymierne i złożone przykłady |
+| VII–VIII V | Obliczenia procentowe | Procenty, PRACTICA | Aktywny |
+| VII–VIII VI | Równania | Algebra, POLYNOMIA | Aktywny; sprawdzanie rozwiązań stopnia 2–3 i przekształcanie wzorów |
+| VII–VIII VII | Proporcjonalność prosta | Procenty, PRACTICA | Aktywny; zastosowania wieloetapowe |
+| VII–VIII VIII | Własności figur na płaszczyźnie | Geometria, Pitagoras, CONSTRUCTIO, LOGIC | Częściowy; dowody otwarte, przystawanie w różnych konfiguracjach |
+| VII–VIII IX | Wielokąty | Geometria | Częściowy; wielokąty foremne i zadania złożone |
+| VII–VIII X | Oś i układ współrzędnych | Współrzędne, ANALYTICA | Częściowy; granice wymierne, punkty kratowe na całej prostej |
+| VII–VIII XI | Geometria przestrzenna | SOLIDS, SOLIDS 2 | Częściowy; nieforemne podstawy i rozmaite siatki |
+| VII–VIII XII | Zliczanie i prawdopodobieństwo | Statystyka, ANALYTICA | Aktywny; preferować wypisywanie bez konieczności formalnych reguł kombinatorycznych |
+| VII–VIII XIII | Odczytywanie danych i statystyka | Statystyka, ANALYTICA | Częściowy; samodzielne tworzenie wykresów liniowych i kołowych w ocenianym treningu |
+| VII–VIII XIV | Długość okręgu i pole koła | Geometria | Aktywny; zadania odwrotne i złożone do przeglądu |
+| VII–VIII XV | Symetrie | Współrzędne, CONSTRUCTIO | Dział możliwy do realizacji po egzaminie; pozostaje dostępny |
+
+**Uwaga dotycząca CONSTRUCTIO:** cechy przystawania i konstrukcja trójkąta z trzech boków nie są treściami dodatkowymi w całości. Wspólna rodzina con.build zawiera także przykłady związane z symetralną/dwusieczną, dlatego do czasu jej rozdzielenia została ostrożnie wyłączona z automatycznego losowania. Wybór tematyczny pozostaje możliwy.
+
+Źródła: [podstawa ZPE](https://zpe.gov.pl/podstawa-programowa/szkola-podstawowa/matematyka), [informator CKE 2024/25](https://bip.cke.gov.pl/attachments/download/9817), [nowa podstawa z 2026 r.](https://eli.gov.pl/eli/DU/2026/378/ogl/pol). Dla nowej podstawy potrzebna jest osobna macierz według roczników.
