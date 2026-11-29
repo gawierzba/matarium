@@ -3,6 +3,12 @@
 'use strict';
 const DAY=86400000, KEY='matarium-core-v1', OLD='matarium-fractions-v1';
 const graph={
+ 'poly.mono':{name:"Jednomiany",group:'Algebra',url:'polynomia/#trening',choice:'mono',requires:["alg.expr"]},
+ 'poly.reduce':{name:"Redukcja wyrazów podobnych",group:'Algebra',url:'polynomia/#trening',choice:'reduce',requires:["poly.mono"]},
+ 'poly.distribute':{name:"Usuwanie nawiasów",group:'Algebra',url:'polynomia/#trening',choice:'distribute',requires:["poly.reduce"]},
+ 'poly.product':{name:"Mnożenie sum",group:'Algebra',url:'polynomia/#trening',choice:'product',requires:["poly.distribute"]},
+ 'poly.evaluate':{name:"Wartość wyrażenia",group:'Algebra',url:'polynomia/#trening',choice:'evaluate',requires:["poly.reduce","power.exp"]},
+ 'poly.verify':{name:"Sprawdzanie rozwiązań",group:'Algebra',url:'polynomia/#trening',choice:'verify',requires:["poly.evaluate","alg.eq"]},
  'unit.length':{name:'Jednostki — długość',group:'Jednostki miar',url:'jednostki/#trening',choice:'length',requires:["frac.dec"]},
  'unit.area':{name:'Jednostki — pole powierzchni',group:'Jednostki miar',url:'jednostki/#trening',choice:'area',requires:["unit.length","power.exp"]},
  'unit.volume':{name:'Jednostki — objętość',group:'Jednostki miar',url:'jednostki/#trening',choice:'volume',requires:["unit.length","power.exp"]},
