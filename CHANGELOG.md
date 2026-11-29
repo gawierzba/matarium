@@ -1,5 +1,8 @@
 # Historia zmian
 
+## 1.15.2 — STATISTICA 2: integracja z bankiem zadań
+- Cztery rodziny EXAM/TUTOR/kart pracy: kąt wycinka, liczebność na podstawie kąta, średnia po połączeniu grup, porównanie rozstępów. Łącznie 100 rodzin EXAM. Zadania banku sprawdzają rachunek, nie samodzielny rysunek.
+
 ## 1.15.1 — STATISTICA 2: czytelność i kontrola wykresów
 - Poprawna ramka SVG przy zmianie diagramu na wykres, czytelne etykiety, poprawny wykres po ocenie, czyszczenie niepoprawnego podglądu. Skrócona oś w laboratorium rzeczywiście zaczyna się powyżej zera.
 

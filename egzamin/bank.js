@@ -13,6 +13,16 @@ const open=(question,steps,diagram='',proof='')=>({question,steps,diagram,proof,
 const romanNum=n=>[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].map(([v,t])=>{let k=Math.floor(n/v);n%=v;return t.repeat(k)}).join('');
 const families={
  ...(function families(rand,closed){
+ const F={};function add(id,skill,name,make){F[id]={name:"STATISTICA 2 — "+name,kind:"closed",skill:"st2."+skill,make}}
+ function Q(t,n,w,why,k){return closed(t,n,w.map(v=>[v,"Sprawdź dane i sposób obliczenia."]),why,"st2."+k)}
+ add("st2Pie","pie","kąt wycinka",l=>{let total=[20,30,40][(l||1)-1],n=rand(2,total-2),a=n*360/total;return Q(`W ankiecie zebrano ${total} odpowiedzi. Kategorię A wybrało ${n} osób (każda osoba oddała jedną odpowiedź). Ile stopni ma odpowiadający jej wycinek diagramu kołowego?`,a,[a+1,a-1,a+2],`${n} / ${total} × 360° = ${a}°. `,"pie")});
+ add("st2Share","share","liczebność z kąta",l=>{let total=[20,30,40][(l||1)-1],n=rand(2,total-4),a=n*360/total;return Q(`Diagram kołowy przedstawia ${total} odpowiedzi. Kategorii A odpowiada wycinek o kącie ${a}°. Ile odpowiedzi przypada na tę kategorię?`,n,[n+1,n-1,n+2],`${a}° / 360° × ${total} = ${n}.`,"share")});
+ add("st2Mean","mean","średnia dwóch grup",l=>{let n=rand(2,7),m=n*(l+1),a=rand(3,10),b=a+(l+2)*rand(1,3),v=(n*a+m*b)/(n+m);return Q(`Grupa A: ${n} osób, średnia punktów ${a}. Grupa B: ${m} osób, średnia punktów ${b}. Oblicz średnią liczbę punktów wszystkich osób.`,v,[v+1,v-1,v+2],`(${n} × ${a} + ${m} × ${b}) / (${n} + ${m}) = ${v}.`,"mean")});
+ add("st2Compare","compare","porównanie rozstępów",()=>{let a=rand(1,10),b=a+rand(2,8),c=rand(1,10),d=c+(b-a)+rand(2,7),v=(d-c)-(b-a);return Q(`Najmniejsza i największa wartość zestawu A to ${a} i ${b}, a zestawu B to ${c} i ${d}. O ile rozstęp zestawu B jest większy od rozstępu zestawu A?`,v,[v+1,v-1,v+2],`Rozstępy: A = ${b-a}, B = ${d-c}. Różnica: ${v}.`,"compare")});
+ return F
+})(rand,closed),
+
+ ...(function families(rand,closed){
  let F={},fmt=(w,a,d)=>w+" "+a+"/"+d;
  for(let k of ["improper","mixed","add","sub","mul","div"]){let id="mix"+k[0].toUpperCase()+k.slice(1),skill="mix."+k;F[id]={name:"FRACTIO 2 — "+({improper:"ułamek niewłaściwy",mixed:"liczba mieszana",add:"dodawanie",sub:"odejmowanie",mul:"mnożenie",div:"dzielenie"}[k]),kind:"closed",skill,make(l){
  let d=rand(2,l===1?6:10),e=rand(2,l===1?6:10),w=rand(1,4),v=rand(1,4),a=rand(1,d-1),b=rand(1,e-1),x=w*d+a,y=v*e+b,question,n,why;

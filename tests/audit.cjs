@@ -3,6 +3,10 @@ function integrationOracle(q){let z=(q.question.replace(/−/g,'-').replace(/-\s
 case 'mixImproper':return a*c+b;
 case 'mixMixed':return Math.floor(a/b);
 case 'mixAdd':case 'mixSub':case 'mixMul':case 'mixDiv':{let v=(q.question.match(/\d+/g)||[]).map(Number),[w,n,d,u,m,e]=v,X=w+n/d,Y=u+m/e;return q.id==='mixAdd'?X+Y:q.id==='mixSub'?X-Y:q.id==='mixMul'?X*Y:X/Y}
+case 'st2Pie':return 360*b/a;
+case 'st2Share':return a*b/360;
+case 'st2Mean':return (a*b+c*d)/(a+c);
+case 'st2Compare':return (d-c)-(b-a);
 case 'scriptAdd':return a+b;
 case 'scriptSub':return a-Math.abs(b);
 case 'scriptMul':return a*b;

@@ -192,3 +192,5 @@ Dział VII–VIII III–IV: wyrażenia algebraiczne, redukcja, działania na sum
 - Porównywanie zestawów danych: st2.compare, tests/statistica2.cjs.
 - Rozpoznawanie mylących wykresów: st2.scale, tests/statistica2.cjs.
 Dział IV–VI XIII, VII–VIII XIII: odczyt, interpretacja i prezentacja danych, średnia arytmetyczna. Średnia po połączeniu grup i krytyczna analiza osi jako zastosowania tych umiejętności.
+
+Powiązania EXAM/TUTOR/karty pracy: st2Pie, st2Share, st2Mean, st2Compare (kontrola obliczeń).
