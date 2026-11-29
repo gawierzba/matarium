@@ -35,3 +35,39 @@ Nie jest to kompletna macierz wymagań CKE. Wymaga porównania z dokumentami źr
 | Punkty kratowe na odcinku | analytica/#kratowe | ana.lattice | tests/analytica.cjs |
 | Drzewa możliwości | analytica/#drzewa | ana.tree | tests/analytica.cjs |
 | Zliczanie z warunkami | analytica/#drzewa | ana.count | tests/analytica.cjs |
+
+## Powiązania INTEGRATIO
+
+| Umiejętność CORE | Rodzina EXAM / TUTOR / karty pracy | Zakres |
+|---|---|---|
+| poly.mono | polyMono | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
+| poly.reduce | polyReduce | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
+| poly.distribute | polyDistribute | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
+| poly.product | polyProduct | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
+| poly.evaluate | polyEvaluate | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
+| poly.verify | polyVerify | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
+| con.triangle | conTriangle | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
+| con.sss | conCongruence | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
+| con.perp | conPerp | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
+| con.bisect | conBisect | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
+| con.build | conBuild | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
+| con.proof | conProof | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
+| s2.recognize | s2Recognize | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
+| s2.prism | s2Prism | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
+| s2.pyramid | s2Pyramid | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
+| s2.round | s2Round | Rozszerzenie, wybór tematyczny |
+| s2.net | s2Net | Rozszerzenie, wybór tematyczny |
+| s2.section | s2Section | Rozszerzenie, wybór tematyczny |
+| prac.clock | pracClock | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
+| prac.calendar | pracCalendar | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
+| prac.temperature | pracTemp | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
+| prac.shopping | pracShopping | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
+| prac.estimate | pracEstimate | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
+| prac.travel | pracTravel | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
+| prac.recipe | pracRecipe | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
+| ana.chart | anaChart | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
+| ana.read | anaRead | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
+| ana.inequality | anaIneq | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
+| ana.lattice | anaLattice | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
+| ana.tree | anaTree | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |
+| ana.count | anaCount | Ćwiczenie liczbowe / punkt kontrolny; zgodność z CKE do recenzji |

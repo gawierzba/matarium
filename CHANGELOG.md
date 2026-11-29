@@ -1,5 +1,13 @@
 # Historia zmian
 
+## 1.9.2 — INTEGRATIO
+- 31 nowych rodzin liczbowych w EXAM, TUTOR i kartach pracy (82 rodziny banku łącznie). Każda nowa umiejętność ma własną rodzinę. Są to zadania liczbowe i punkty kontrolne, nie automatyczna ocena pełnego dowodu, konstrukcji lub rysunku.
+- Trzy rodziny dotyczące obliczeń brył obrotowych oznaczono jako rozszerzenia; nie trafiają do automatycznego doboru EXAM, pełnego symulatora ani przekrojowych kart pracy. Dostępne przez wybór tematu. Zakres pozostałych wymaga recenzji względem CKE.
+- Osiem nowych wzorców DIAGNOSTICS (40 łącznie). Sygnały z konkretnych błędnych odpowiedzi EXAM/TUTOR; błędy nowych laboratoriów nadal rejestrowane także jako ogólne.
+- Zachowane 20/21 zadań, 30 punktów, 125 minut i sześć otwartych zadań w symulatorze; zróżnicowane rodziny zamknięte.
+- Poziom, identyfikator i źródło próby w historii CORE (maksymalnie 200 zdarzeń), bez zmiany wersji formatu profilu; zapis w nowych pracowniach, EXAM, TUTOR i symulatorze. Metadane opcjonalne, stare dane pozostają ważne.
+- Audyt integracji: 16 400 wariantów EXAM, 27 000 niezależnie przeliczanych wartości, 300 pełnych arkuszy, 190 kart pracy, 1000 ćwiczeń naprawczych, 95 umiejętności CORE. Testy automatyczne nie zastępują przeglądu nauczyciela i testu przeglądarek.
+
 ## 1.8.1 — ANALYTICA
 - Weryfikator samodzielnej listy ciągów: braki, niedozwolone wyniki i duplikaty. Dopasowanie zakresu odcinków do siatki, stała skala wykresu w zadaniach odczytu.
 
