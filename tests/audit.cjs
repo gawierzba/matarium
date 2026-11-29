@@ -1,0 +1,78 @@
+/* Independent numerical oracles from question data; not a certification of pedagogy. */
+function run(read){
+let mem=new Map(),env={localStorage:{getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v),removeItem:k=>mem.delete(k)}};
+for(let p of ['assets/core.js','assets/diagnostics.js','egzamin/bank.js','assets/simulator.js','assets/roman.js','assets/units.js','assets/tutor-engine.js','assets/worksheets.js','assets/algebra-engine.js','assets/backup.js'])new Function('globalThis',read(p))(env);
+let E=env.MatariumExam,S=env.MatariumSimulator,C=env.MatariumCore,D=env.MatariumDiagnostics,T=env.MatariumTutor,W=env.MatariumWorksheets,U=env.MatariumUnits,R=env.MatariumRoman,B=env.MatariumBackup;
+const assert=(ok,msg)=>{if(!ok)throw Error(msg)},value=v=>Array.isArray(v)?v[0]/v[1]:v,close=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=1e-8*Math.max(1,Math.abs(a));
+function oracle(q){
+ const z=(q.question.replace(/−/g,'-').replace(/-\s+(?=\d)/g,'-').match(/-?\d+(?:[,.]\d+)?/g)||[]).map(x=>Number(x.replace(',','.'))),[a,b,c,d,e,f,g,h]=z;
+ const roman=s=>{let m={I:1,V:5,X:10,L:50,C:100,D:500,M:1000};return [...s].reduce((n,x,i)=>n+(m[x]<m[s[i+1]]?-m[x]:m[x]),0)};
+ switch(q.id){
+ case 'unitLength':case 'unitMass':return [a*100];
+ case 'unitArea':return [a*10000];case 'unitVolume':case 'unitCapacity':return [a*1000];case 'unitTime':return [a*60];case 'unitSpeed':return [a/3.6];
+ case 'romanRead':return [roman(q.question.match(/\b[IVXLCDM]+\b/)[0])];case 'romanUse':{let [x,y]=q.question.match(/\b[IVXLCDM]+\b/g);return [roman(x)-roman(y)]}
+ case 'logicConsecutive':return [a,a*(a-1)/2,(a-1)/2];case 'logicAngle':return [180,180-a-b,a+b];case 'logicCounter':return [a];
+ case 'strategyTravel':return [a*b+d*e,60*(a+d)+c,(a*b+d*e)/(a+d+c/60)];
+ case 'strategyFloor':{let P=c*d*(b/100)**2;return [P,P*(1+e/100),P*(1+e/100)*f]}
+ case 'strategyGarden':return [2*(a+b)*c,Math.hypot(a,b)*d,2*(a+b)*c+Math.hypot(a,b)*d];
+ case 'statsChart':{let [x,y,w]=q.diagram.match(/pieszo (\d+), rower (\d+), autobus (\d+)/).slice(1).map(Number);return [x+y+w,100*y/(x+y+w),y+w]}
+ case 'statsCombined':return [a*b,a*b+c*d,(a*b+c*d)/(a+c)];
+ case 'probTickets':return [(a-b)/a];case 'probCode':return [(z.length-1)**2];
+ case 'coordRectangle':return [c-a,(c-a)*(d-b),2*(c-a+d-b)];
+ case 'coordTriangle':{let x=c-a,y=f-d,L=Math.hypot(x,y);return [L,x*y/2,x+y+L]}
+ case 'coordAxis':return [Math.abs(b)];
+ case 'solidTank':return [a*b*c,a*b*c/1000,a*b*c/1000*(1-d/100)];
+ case 'solidPyramid':{let l=Math.hypot(a/2,b);return [l,2*a*l,a*a+2*a*l]}
+ case 'solidCut':return [2*a*a];
+ case 'pythRhomb':{let x=Math.sqrt(a*a-b*b/4);return [x,2*x,b*x]}
+ case 'pythRoute':{let x=Math.hypot(a,b);return [x*x,x,a+b-x]}
+ case 'pythEquilateral':return [a*a/4];
+ case 'geometryAngles':{let x=(180-c)/6;return [x,2*x,3*x+c]}
+ case 'geometryGarden':return [d*e,a*b-d*e,2*(a+b+e)];
+ case 'geometryCircle':return [a*a];
+ case 'algebraAge':{let x=(c-(b-1)*a)/(b+1);return [b+1,x,c-x]}
+ case 'algebraPerimeter':{let x=(b/2-a)/3,y=2*x+a;return [x,y,x*y]}
+ case 'proportion':{let x=a/(b+c+d);return [x,c*x,(c-b)*x]}
+ case 'floorplan':{let x=c*b/100,y=d*b/100;return [x,x*y,x*y*e]}
+ case 'science':{let x=a*d,p=Math.floor(Math.log10(x));return [x,x/10**p,c+f+p]}
+ case 'radical':return [b/a,Math.sqrt(b/a)];
+ case 'fraction':return [a/b+c*d/e];
+ case 'power':return [a**b*c**d/e**f+Math.sqrt(g)-Math.cbrt(h)];
+ case 'percent':return [a*(1-b/100)*(1+c/100)];
+ case 'algebra':return [(d-a*b)/(a-c)];
+ case 'probability':return [(a+c)/(a+b+c)];
+ case 'coordinate':return [(c-a)*(f-d)/2];
+ case 'statistics':return [5*e-a-b-c-d];
+ case 'time':return [a*b/60];
+ case 'reverse':{let x=c/(1+b/100),y=x/(1-a/100);return [x,y,y-x]}
+ case 'trapezoid':{let x=(b-a)/2,y=Math.sqrt(c*c-x*x);return [x,y,(a+b)*y/2]}
+ case 'solid':{let x=Math.hypot(a,b);return [x,Math.hypot(x,c),2*(a*b+a*c+b*c)]}
+ case 'tickets':{let x=(a*c-d)/(c-b);return [a*c,x,a-x]}
+ case 'fractions':{let first=a/c,second=(a-first)/e;return [first,second,a-first-second]}
+ case 'scale':return [c+d,(c+d)*b/100000,(c+d)*b/100000/e*60];
+ default:throw Error(q.id);
+ }}
+let stats={families:Object.keys(E.families).length,examVariants:0,expectedValues:0,simulators:0,worksheets:0,roman:0,unitVariants:0,repairVariants:0,coreSkills:C.active.length};
+for(let id of Object.keys(E.families))for(let i=0;i<200;i++){
+ let q=E.build(id,1+i%3),closed=q.kind==='closed',actual=closed?[q.answer]:q.steps.map(s=>s.answer),expected=oracle(q);
+ assert(actual.length===expected.length&&actual.every((x,j)=>close(value(x),expected[j])),id+' '+q.question+' actual '+actual.map(value)+' expected '+expected);
+ stats.expectedValues+=expected.length;
+ let ans=closed?[q.options.findIndex(x=>x.ok)]:actual.map(E.str);
+ assert(E.grade(q,ans).points===q.points&&E.grade(q,ans.map(()=>'' )).points===0,id+' score');
+ if(closed){assert(C.active.includes(q.skill),id+' missing skill');assert(q.options.length===4&&q.options.filter(x=>x.ok).length===1,id+' options');assert(q.options.every((x,j)=>q.options.every((y,k)=>j===k||!E.equal(E.str(x.v),y.v))),id+' duplicate')}
+ stats.examVariants++;
+}
+let proofs=new Set();for(let i=0;i<300;i++){let p=S.build(i%2?20:21);assert(S.valid(p)&&p.tasks.length===p.format&&p.tasks.reduce((n,q)=>n+q.points,0)===30,'paper');assert(p.tasks.filter(q=>q.kind==='open').length===6,'open count');assert(S.report(p).closed===0&&S.report(p).pending===6,'blank paper');proofs.add(p.tasks.at(-1).id);for(let j=0;j<p.tasks.length;j++){let q=p.tasks[j];if(q.kind==='open'){assert(q.rubric.length===q.points+1,'rubric');p.manual[j]=q.points}else{let a=q.format==='single'?q.options.findIndex(x=>x.ok):q.format==='tf'?q.stat.map(s=>s.ok):q.parts.map(x=>x.options.indexOf(x.answer));assert(S.closedGrade(q,a)===1,'closed grade');p.answers[j]=a}}assert(S.report(p).graded===30&&S.report(p).complete,'total');stats.simulators++}assert(proofs.size===3,'proof diversity');stats.proofTypes=proofs.size;
+for(let k of W.groups)for(let i=0;i<10;i++){let w=W.build({mode:'topic',group:k,count:20});assert(W.valid(w)&&new Set(w.tasks.map(q=>q.question)).size===20,'worksheet '+k);assert(w.tasks.every(q=>W.solution(q).steps.length>0),'key');stats.worksheets++}
+for(let n=1;n<=3999;n++){let x=R.inspect(R.encode(n));assert(x.ok&&x.value===n,'roman '+n);stats.roman++}
+for(let s of ['IIII','VV','IL','IC','IIV','MMMM','0'])assert(!R.inspect(s).ok,'invalid roman '+s);
+for(let [k,a,b,x,y] of [['length','km','mm','1','1000000'],['area','ha','m²','1','10000'],['area','m²','cm²','1','10000'],['volume','m³','cm³','1','1000000'],['capacity','cm³','ml','1','1'],['time','d','s','1','86400'],['speed','km/h','m/s','72','20'],['speed','m/s','km/h','1','3,6'],['mass','kg','dag','1','100']])assert(U.eq(U.convert(k,a,b,x),U.parse(y)),'unit '+k);
+for(let k of Object.keys(U.groups))for(let l=1;l<=3;l++)for(let i=0;i<100;i++){let q=U.make(k,l);assert(U.check(q,U.format(q.answer)),'unit answer');stats.unitVariants++}
+for(let k of Object.keys(D.catalog)){let ids=new Set();for(let i=0;i<25;i++){let q=D.build(k,i);assert(D.eq(D.parse(D.str(q.answer)),q.answer),'repair '+k);ids.add(q.task);stats.repairVariants++}assert(ids.size>=3,'repair variety')}
+for(let [s,a] of [['2/3+1/4','11/12'],['-2^2','-4'],['(-2)^2','4'],['2^-3','1/8'],['2^3^2','512']])assert(T.arithmetic(s).answer===a,'arithmetic '+s);
+let visited=new Set(),stack=new Set();function visit(k){assert(!stack.has(k),'cycle '+k);if(visited.has(k))return;assert(C.active.includes(k),'missing prerequisite '+k);stack.add(k);for(let p of C.graph[k].requires)visit(p);stack.delete(k);visited.add(k)}C.active.forEach(visit);
+C.record('frac.add',{ok:false,error:'frac-components'});let d=C.diagnostics()[0];assert(d.code==='frac-components','record');let a=D.build(d.code,0),b=D.build(d.code,1),c=D.build(d.code,2);for(let q of [a,a,b,c])C.repair(d.skill,d.code,{ok:true,task:q.task});assert(C.diagnostics()[0].streak===3,'repair progression');let saved=B.exportData();C.reset();B.restore(JSON.stringify(saved));assert(C.summary().tries===1&&C.diagnostics()[0].streak===3,'backup');
+let sw=read('sw.js'),list=JSON.parse(sw.match(/const FILES=(\[[^\n]+\]);/)[1]);stats.offlineFiles=list.length;assert(new Set(list).size===list.length,'duplicate file');
+return stats;
+}
+if(typeof module!=='undefined'&&require.main===module){let fs=require('node:fs'),path=require('node:path');console.log(JSON.stringify(run(p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8')),null,2))}
