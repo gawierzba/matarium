@@ -1,5 +1,9 @@
 # Historia zmian
 
+## 1.14.0 — POLYNOMIA 2
+- Dokładny rachunek wymierny BigInt w wielomianach z czterema zmiennymi, redukcja, mnożenie, wartości i równoważność; osobna pracownia, sześć umiejętności CORE.
+- Zapis dziesiętny lub ułamkowy, dzielenie tylko przez stałe, kontrola zredukowanej postaci. Ograniczony stopień i rozmiar wyrażeń. Testy obliczeniowe, bez testu na fizycznym telefonie.
+
 ## 1.13.1 — FRACTIO 2: integracja i skala modeli
 - Stała szerokość jednostek na podzielonych paskach (cztery kolumny na szerokim ekranie, dwie na telefonie), dostępne etykiety, czytelne oznaczenia skali dużych wartości.
 - Sześć rodzin EXAM/TUTOR/kart pracy (96 łącznie). Porównywanie liczb mieszanych pozostaje w pracowni. Zadania zamiany sprawdzają punkt kontrolny, nie cały zapis.

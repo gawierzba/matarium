@@ -16,7 +16,7 @@ function reduced(s){s=String(s).trim().replace(/−/g,'-').replace(/[,]/g,'.').r
 function equation(s){let p=String(s).split('=');if(p.length!==2)throw Error('Równanie musi mieć dokładnie jeden znak =.');return [parse(p[0]),parse(p[1])]}
 function solve(e){let [a,b]=minus(e[0],e[1]);return zero(a)?{kind:zero(b)?'all':'none'}:{kind:'one',x:div(neg(b),a)}}
 function equivalent(e,f){let a=solve(e),b=solve(f);return a.kind===b.kind&&(a.kind!=='one'||eq(a.x,b.x))}
-function affine(a){let [x,b]=a,s='';if(!zero(x)){s=eq(x,R(1))?'x':eq(x,R(-1))?'-x':(x[1]===1n?str(x):'('+str(x)+')')+'x'}if(!zero(b)||!s)s+=s?(b[0]<0n?' - '+str(neg(b)):' + '+str(b)):str(b);return s}
+function affine(a){let [x,b]=a,s='';if(!zero(x)){s=eq(x,R(1))?'x':eq(x,R(-1))?'-x':(x[1]===1n?str(x):x[0]<0n?'-('+str(neg(x))+')':'('+str(x)+')')+'x'}if(!zero(b)||!s)s+=s?(b[0]<0n?' - '+str(neg(b)):' + '+str(b)):str(b);return s}
 const equationText=e=>affine(e[0])+' = '+affine(e[1]);
 function operate(e,op,v){if(op==='add')return e.map(a=>plus(a,v));if(op==='sub')return e.map(a=>minus(a,v));if(!zero(v[0]))throw Error('Mnożenie i dzielenie obu stron tylko przez liczbę.');if(zero(v[1]))throw Error('Nie wolno mnożyć ani dzielić obu stron przez zero.');if(op==='mul')return e.map(a=>scale(a,v[1]));if(op==='div')return e.map(a=>scale(a,div(R(1),v[1])));throw Error('Nieznane działanie.')}
 root.MatariumAlgebra=Object.freeze({R,add,sub,mul,div,eq,str,zero,A,plus,minus,scale,same,parse,equation,solve,equivalent,affine,equationText,operate,reduced});

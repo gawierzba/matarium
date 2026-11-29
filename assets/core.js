@@ -3,6 +3,12 @@
 'use strict';
 const DAY=86400000, KEY='matarium-core-v1', OLD='matarium-fractions-v1';
 const graph={
+ 'ratpoly.mono':{name:"Jednomiany ze współczynnikami wymiernymi",group:'Algebra',url:'polynomia2/#trening',choice:'mono',requires:["poly.mono","frac.add","frac.mul"]},
+ 'ratpoly.reduce':{name:"Redukcja współczynników ułamkowych",group:'Algebra',url:'polynomia2/#trening',choice:'reduce',requires:["poly.reduce","frac.add","frac.mul"]},
+ 'ratpoly.distribute':{name:"Usuwanie nawiasów",group:'Algebra',url:'polynomia2/#trening',choice:'distribute',requires:["poly.distribute","frac.add","frac.mul"]},
+ 'ratpoly.product':{name:"Mnożenie sum",group:'Algebra',url:'polynomia2/#trening',choice:'product',requires:["poly.product","frac.add","frac.mul"]},
+ 'ratpoly.evaluate':{name:"Wartość wyrażenia wymiernego",group:'Algebra',url:'polynomia2/#trening',choice:'evaluate',requires:["poly.evaluate","frac.add","frac.mul"]},
+ 'ratpoly.verify':{name:"Sprawdzanie równości",group:'Algebra',url:'polynomia2/#trening',choice:'verify',requires:["poly.verify","frac.add","frac.mul"]},
  'mix.improper':{name:"Liczba mieszana na ułamek",group:'Ułamki',url:'fractio2/#trening',choice:'improper',requires:["frac.eq"]},
  'mix.mixed':{name:"Ułamek na liczbę mieszaną",group:'Ułamki',url:'fractio2/#trening',choice:'mixed',requires:["mix.improper"]},
  'mix.compare':{name:"Porównywanie liczb mieszanych",group:'Ułamki',url:'fractio2/#trening',choice:'compare',requires:["mix.improper","frac.cmp"]},

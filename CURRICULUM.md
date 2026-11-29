@@ -172,3 +172,13 @@ Powiązania EXAM/TUTOR/karty pracy: decScriptAdd, decScriptSub, decScriptMul, de
 Dział IV–VI IV–V: zamiana, porównywanie i działania na liczbach mieszanych. Pracownia nie obejmuje wyników ujemnych, które ćwiczy podstawowy moduł ułamków.
 
 Powiązania EXAM/TUTOR/karty pracy: mixImproper, mixMixed, mixAdd, mixSub, mixMul, mixDiv.
+
+
+### POLYNOMIA 2 — współczynniki wymierne
+- Jednomiany ze współczynnikami wymiernymi: ratpoly.mono, tests/polynomia2.cjs.
+- Redukcja współczynników ułamkowych: ratpoly.reduce, tests/polynomia2.cjs.
+- Usuwanie nawiasów: ratpoly.distribute, tests/polynomia2.cjs.
+- Mnożenie sum: ratpoly.product, tests/polynomia2.cjs.
+- Wartość wyrażenia wymiernego: ratpoly.evaluate, tests/polynomia2.cjs.
+- Sprawdzanie równości: ratpoly.verify, tests/polynomia2.cjs.
+Dział VII–VIII III–IV: wyrażenia algebraiczne, redukcja, działania na sumach i wartości. Stopnie wyższe niż potrzebne w podstawie dostępne w laboratorium własnym.
