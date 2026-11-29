@@ -1,5 +1,8 @@
 # Historia zmian
 
+## 1.14.2 — POLYNOMIA 2: oznaczenie wydania w stopce
+- Ujednolicono oznaczenie wersji nowej pracowni; sprawdzono symulowany przebieg porównania, odrzucenia dzielenia przez zero i zapisu wyniku CORE.
+
 ## 1.14.1 — POLYNOMIA 2: dodatkowa kontrola wymierna
 - Akceptacja dokładnych zer zapisanych dziesiętnie i ułamkowo. Niezależne testy sum, iloczynów i rozwijania nawiasów na wymiernych podstawieniach. Korekta zapisu ujemnego współczynnika także w starszej algebrze liniowej.
 
